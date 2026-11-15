@@ -2730,6 +2730,18 @@
       {
         "h": "Clipped or boxed? Troubleshoot before you panic",
         "p": "The same glitch string can look different on your phone and your friend's: Android, iOS and Windows each render stacked marks their own way, and the amount of overflow differs. If Instagram crops the top or bottom of your bio, the fix is always to lower the intensity and repost — never raise it. Seeing boxes □ means the device's fonts are missing some combining marks (usually an old phone); switch to Light or view it on a newer device."
+      },
+      {
+        "h": "Shuffle is your best friend: re-roll until it looks right",
+        "p": "The marks are picked at random for every letter, so the same word at the same intensity looks different every time you press Shuffle (🎲). If a stack looks ugly, clips into the line above, or turns into boxes on your phone, don't rewrite your text — hit Shuffle a few times and pick the roll that reads best. Light has the fewest marks, so it re-rolls into something clean fastest."
+      },
+      {
+        "h": "Glitch text eats your character budget: count the marks",
+        "p": "Every mark is a character that counts toward the limit. Light adds 2 marks per letter, Medium adds 7, Heavy adds 14 — so a 10-letter word becomes about 30 characters at Light, 80 at Medium and 150 at Heavy (spaces stay clean). A Heavy nickname will blow past Discord's 32-character nickname limit and eat a big chunk of X's 280. Keep the phrase short, and check the length with this site's character counter before you paste."
+      },
+      {
+        "h": "Where glitch text shines: Halloween, horror games and creepypasta",
+        "p": "The tool's default example is “Happy Halloween” for a reason — Halloween captions, party invites and spooky profile names are the number-one use. It also works for horror game names, Discord spooky roles, creepypasta and ARG stories, and scary chat messages where the corrupted look is the point. For anything people need to read quickly or search later — an address, a price, a contact — keep it in plain text and save the glitch for the decoration."
       }
     ],
     "faqEn": [
@@ -2744,6 +2756,18 @@
       {
         "q": "Can screen readers read glitch text?",
         "a": "No. Screen readers announce every combining mark one by one, so visually impaired readers hear a wall of noise instead of your message. Keep addresses, prices, contact details and anything important in plain text — glitch text is decoration, not communication."
+      },
+      {
+        "q": "Can I use glitch text in my Discord nickname or game username?",
+        "a": "Usually yes for a Discord display name or server nickname — Light works best, and Heavy may get clipped. Your Discord username (the @handle) is different: it only allows letters, numbers, underscores and periods, so glitch marks get rejected. Game usernames vary a lot — many games strip or reject combining marks — so test the name in the game's chat box before you spend a rename card."
+      },
+      {
+        "q": "I lost the original text — how do I remove the glitch marks?",
+        "a": "The tool doesn't save your original text, so keep a copy before you copy the glitched version. If it's already lost, strip the combining marks (Unicode U+0300–U+036F) with a regex in an editor, or paste the text into a zalgo-remover / remove-diacritics tool — the base letters underneath are untouched, so the clean text comes back exactly."
+      },
+      {
+        "q": "Can I glitch Chinese or Japanese text?",
+        "a": "Yes — the tool adds marks to any character except spaces, including Chinese and Japanese. CJK glyphs are wider, so the marks can overlap the neighbouring character and look messier than on Latin letters; Light is usually the cleanest choice. As always, preview it in the app where you'll post it, because rendering varies by device."
       }
     ]
   },
