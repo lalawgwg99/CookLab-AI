@@ -1402,6 +1402,18 @@
       {
         "h": "IG 個人檔案簡介怎麼置中排版？",
         "p": "IG 簡介編輯框會自動把文字靠左對齊，想做出置中效果：在文字前面貼上數個 U+2800 點字空格，利用它的固定寬度把文字往右推；換行處也用空白字元代替一般空格，避免送出時被吃掉。可以搭配本站的 IG 換行排版工具先預覽、再一次複製貼上。"
+      },
+      {
+        "h": "Discord 空白顯示名稱怎麼做？先分清三種名字",
+        "p": "Discord 有三種名字，規則完全不同，貼錯欄位一定被擋。@帳號名稱是全站唯一的身分，只能用小寫英文字母、數字、底線和句點，2 到 32 個字，空白字元放不進去，不可能全空白。能變空白的是顯示名稱（1 到 32 個字，聊天室和成員清單看到的就是它）和伺服器暱稱（只在那個伺服器有效）。做法：本站選「通用空白」U+3164 複製 1 個，電腦版到使用者設定 → 個人檔案，把顯示名稱清掉貼上後儲存；手機版點頭像 → 編輯個人檔案，同樣貼上儲存。想只在某個伺服器隱形，就在成員清單對自己的名字按右鍵 → 更改暱稱。被擋下來就換「段落空白」U+2800 再試一次；動手前先把原本的名字記下來，隨時可以改回去。"
+      },
+      {
+        "h": "WhatsApp 空白訊息、TikTok 隱形內文怎麼貼？",
+        "p": "WhatsApp 不接受只打一般空格的訊息，送出鍵根本按不下去，但點字空白 U+2800 會被當成真正的字元，貼一個送出，對方就會收到一顆空白訊息泡泡。TikTok 則是顯示名稱比較寬鬆：先用通用空白 U+3164 貼進「名字」欄位，@使用者名稱只接受英文字母、數字、底線和句點，空白放不進去。想讓影片內文看起來是空的，可以在內文欄位貼 3 個零寬空白 U+200B 再發佈。這些都是平台目前常見的做法，不是保證：各家過濾規則會改，今天能用不代表下個月也能用，第一次先用小帳或不重要的欄位測試，確認顯示正常再正式使用。"
+      },
+      {
+        "h": "貼上變成方框 □ 或問號怎麼辦？",
+        "p": "空白字元在你的手機上看不見，不代表在別人手機上也看不見。方框 □ 是字型缺字的 fallback：對方的系統或字型沒有收錄這個字元，就會用方框代替，舊手機、舊版系統和部分遊戲最常見。先換最通用的 U+3164 試一次，它是三種字元裡支援最廣的；再貼到本站的貼上測試區，游標有移動、字元數有增加，就代表字元本身沒問題，問題出在對方裝置。最後請朋友截圖給你確認實際長相。如果換了字元、對方更新系統後還是方框，就代表那個平台或裝置不吃這套，改回正常名字最省事，不要一直換字元硬試。"
       }
     ],
     "faqZh": [
@@ -1436,6 +1448,22 @@
       {
         "q": "空白文字會被平台偵測或封鎖嗎？",
         "a": "不會。這些都是合法的 Unicode 字元，不是外掛或漏洞。不過極少數遊戲或 App 會把零寬字元（U+200B）過濾掉，遇到時換成 U+3164 或 U+2800 通常就能解決。"
+      },
+      {
+        "q": "Discord 的 @帳號名稱可以全空白嗎？",
+        "a": "不行。@帳號名稱是 Discord 全站唯一的身分識別，只能用小寫英文字母、數字、底線和句點，長度 2 到 32 個字，空白字元放不進去。能做成空白的是顯示名稱和伺服器暱稱：顯示名稱 1 到 32 個字，貼一個 U+3164 就能隱形；伺服器暱稱只在該伺服器有效，換個伺服器要重設一次。"
+      },
+      {
+        "q": "空白訊息真的能傳出去嗎？",
+        "a": "可以。Discord 和 WhatsApp 的訊息框都會擋下只含一般空格的訊息，但貼一個通用空白 U+3164 或點字空白 U+2800 再按送出，訊息就會以空白泡泡的形式傳出去，對方只看到一個空的訊息框。如果送不出去，先換另一種空白字元試試；還是不行就是該平台最近把過濾收緊了，改天再試或改用正常文字。"
+      },
+      {
+        "q": "TikTok 名字用空白字元會被鎖帳號嗎？",
+        "a": "不會因此被鎖。空白字元是 Unicode 正式收錄的字元，不是外掛也不是漏洞，貼進顯示名稱欄位只是讓名字看起來是空的。但要注意兩點：平台規則會變，今天接受的字元明天可能被擋；有些欄位本來就不接受，例如 @使用者名稱只接受英文字母、數字、底線和句點。被拒絕時換一種字元或改回正常名字就好，不需要擔心帳號安全。"
+      },
+      {
+        "q": "為什麼別人手機上我的空白名字變成方框？",
+        "a": "那是對方手機的字型沒有收錄這個字元，系統用方框 □ 代替顯示。最常見於舊手機、舊版系統和部分遊戲。解法是先換成支援最廣的通用空白 U+3164，再請對方截圖確認；如果對方更新系統後還是方框，代表那個裝置或平台不支援，改回正常名字最實際。動手前先用本站的貼上測試區確認字元有確實複製到，避免把「沒複製到」誤認成「被擋下」。"
       }
     ],
     "guideEn": [
@@ -1466,6 +1494,18 @@
       {
         "h": "How to center an Instagram bio with blank characters",
         "p": "Instagram's bio editor left-aligns everything — there is no center button. To fake a centered look, paste a few Braille Pattern Blanks (U+2800) in front of each line: each one has a fixed width, so it pushes the text right. Use the length presets (1, 3, 5, 10) or the stepper (1–30) to tune the offset line by line, and check the result on your phone, because character widths render differently across devices. Use a blank character instead of a normal space on empty lines too, or the app may collapse them when you save. Keep the whole bio within Instagram's 150-character limit — every blank character counts."
+      },
+      {
+        "h": "How to make an invisible Discord display name: know the three name fields first",
+        "p": "Discord has three different names, and each follows different rules — paste into the wrong field and it will always be rejected. The @username is your unique account identity: only lowercase letters, numbers, underscores and periods, 2 to 32 characters, so it can never be blank. The fields that can look blank are the display name (1 to 32 characters — this is what people see in chats and member lists) and the per-server nickname (only works in that one server). Copy 1 Universal blank (U+3164) here, then on desktop go to User Settings → Profiles, clear the display name, paste and save; on mobile, tap your avatar → Edit Profile and do the same. To stay invisible in just one server, right-click your name in the member list and choose Change Nickname. If it gets rejected, try the Paragraph blank (U+2800) instead — and write down your old name first so you can always change it back."
+      },
+      {
+        "h": "How to send a blank WhatsApp message and hide a TikTok caption",
+        "p": "WhatsApp will not send a message that contains only regular spaces — the send button simply stays disabled — but the Braille blank (U+2800) counts as a real character, so pasting one and sending delivers an empty message bubble. On TikTok, the display name is the flexible field: paste the Universal blank (U+3164) into the Name field first, while the @username only accepts letters, numbers, underscores and periods and cannot be blank. To make a video caption look empty, paste 3 Zero-width spaces (U+200B) into the caption field before posting. These are the methods people commonly use today, not guarantees: every platform updates its filters, so what works now may stop working later. Test on a secondary account or an unimportant field first, and only use it for real once you have confirmed it displays correctly."
+      },
+      {
+        "h": "Pasted blank shows as a box □ or a question mark — what to do",
+        "p": "An invisible character looking blank on your phone does not mean it looks blank on someone else's. A box □ is the missing-glyph fallback: the other person's system or font does not include that character, so it draws a box instead. Old phones, outdated systems and some games are the most common cases. Switch to the Universal blank (U+3164) first — it has the widest support of the three characters — then paste into the paste-test area on this page: if the cursor moves and the character count goes up, the character copied fine and the problem is on the other device. Ask a friend to send you a screenshot to confirm how it actually looks. If it is still a box after switching characters and updating the system, that platform or device simply does not accept it — going back to a normal name saves more time than endlessly trying other characters."
       }
     ],
     "faqEn": [
@@ -1500,6 +1540,22 @@
       {
         "q": "Will a platform detect or ban invisible text?",
         "a": "These are ordinary Unicode characters, not a hack or exploit. A small number of games or apps do filter out the zero-width character (U+200B) — if that happens, switch to U+3164 or U+2800, which usually gets through. Filters change over time, so re-test after an app update, and do not use blank characters to impersonate someone or dodge moderation: most platforms treat that as a rules violation."
+      },
+      {
+        "q": "Can my Discord @username be completely blank?",
+        "a": "No. The @username is Discord's unique account identifier: only lowercase letters, numbers, underscores and periods, 2 to 32 characters — invisible characters cannot go in it. What can look blank is the display name (1 to 32 characters — paste one U+3164 and it turns invisible) and the per-server nickname, which only applies inside that server and must be set again elsewhere."
+      },
+      {
+        "q": "Can I really send a blank message?",
+        "a": "Yes. Discord and WhatsApp both block messages that contain only regular spaces, but pasting one Universal blank (U+3164) or Braille blank (U+2800) into the message box and hitting send delivers an empty bubble — the other person just sees a blank message. If it does not send, try the other blank character; if it still fails, the platform has likely tightened its filter recently, so try again later or use normal text."
+      },
+      {
+        "q": "Will TikTok ban my account for an invisible name?",
+        "a": "No. Invisible characters are standard Unicode characters, not a hack or an exploit — pasting one into the display name field only makes the name look empty. Two things to keep in mind, though: platform rules change, so a character accepted today may be rejected tomorrow; and some fields never accept them at all, such as the @username, which only allows letters, numbers, underscores and periods. If it gets rejected, switch characters or go back to a normal name — there is no account-safety risk."
+      },
+      {
+        "q": "Why does my blank name show as a box on someone else's phone?",
+        "a": "Their phone's font does not include that character, so the system draws a box □ in its place. It happens most on old phones, outdated systems and some games. Fix it by switching to the Universal blank (U+3164), which has the widest support, and asking the other person to send a screenshot to confirm. Use the paste-test area on this page first to confirm the character actually copied — otherwise you may mistake 'nothing copied' for 'the platform blocked it.' If it is still a box after that, the device or platform does not support it, and a normal name is the practical choice."
       }
     ]
   },
