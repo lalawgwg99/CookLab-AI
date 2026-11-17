@@ -2694,6 +2694,14 @@
       {
         "h": "Threads' 500-character trap: emoji and CJK eat your budget",
         "p": "Threads' official API docs count post length in UTF-8 bytes — one emoji costs 4 bytes — not in the characters you see; the app itself may count differently again. Rule of thumb: if your post is emoji-heavy or near the limit, treat ~450 as the real ceiling and keep a 10–15% buffer, or it gets rejected at publish time. Check the total in the counter before posting."
+      },
+      {
+        "h": "One draft, three platforms: trimming for Threads 500 / IG 2200 / X 280",
+        "p": "When one announcement has to go out on three platforms, write the full version first — Instagram's 2200 characters give you room to tell the story — then cut down. The Threads version goes under 450 characters to leave room for emoji byte-counting, and long lists become \"details in the comments\". The X version goes under 280: one sentence plus a link. Cut in this order: examples first, adjectives second, the core message and the link last. Check every cut version in the counter instead of guessing."
+      },
+      {
+        "h": "X counts differently: a link costs 23, an emoji costs 2",
+        "p": "X (Twitter) does not count what you see. Its weighted counting treats every link as 23 characters, and emoji plus many non-Latin characters as 2 each — a post that reads 200 characters can be over 280 on X. This counter counts plain characters, so for X, budget one link as 23 and each emoji as 2 by hand, and leave a margin before you post."
       }
     ],
     "faqEn": [
@@ -2712,6 +2720,14 @@
       {
         "q": "Do hashtags in comments count toward the 30-hashtag limit?",
         "a": "The 30-hashtag cap applies per post, combining caption and comments — wherever you put them, they eat the quota. Hashtags stuffed mid-caption also break up your sentences, so put them at the end or in the first comment for cleaner reading. The counter only counts what you paste, so include the comment text too."
+      },
+      {
+        "q": "Why is the IG row higher than the total?",
+        "a": "The total counts what you see — one emoji is one character. The IG rows count in UTF-16 units, the way Instagram does: one emoji is 2. So a caption with five emoji can read 5 higher on the IG rows. Trust the IG row when you are checking an IG post, and the total when you are counting plain characters."
+      },
+      {
+        "q": "Do line breaks and blank lines count?",
+        "a": "Yes — a line break is a character too, on Instagram, Threads and X, and blank lines in a 150-character IG bio eat the budget fast. If your bio looks short but reads over 150, count the blank lines. Keep bios tight, and check the bio row before saving."
       }
     ]
   },
