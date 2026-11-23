@@ -1,5 +1,6 @@
-// Text-generation-only, entry-level 8B model. No image model or image endpoint is configured.
-const MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8" as const;
+// Text-generation-only, entry-level model. No image model or image endpoint is configured.
+// 2026-11-20 起 llama-3.1-8b-instruct-fp8 在 Workers AI 持續 502（TaiCalc 端已換新模型驗證通過），本函式同步換成同一顆。
+const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast" as const;
 const USER_DAILY_LIMIT = 10;
 const GLOBAL_DAILY_LIMIT = 200;
 const MAX_INPUT_LENGTH = 1_000;

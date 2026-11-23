@@ -71,13 +71,29 @@ const tools: Tool[] = [
 const t = (language: Language, zh: string, en: string) => language === "zh-TW" ? zh : en;
 
 /** 安全讀 localStorage JSON：損毀或隱私模式時回 fallback，不讓整頁白屏 */
-function safeParse<T>(key: string, fallback: T): T {
+function safeParse<T>(key: string, fallback: T, validate?: (v: unknown) => v is T): T {
   try {
     const raw = localStorage.getItem(key);
     if (raw == null) return fallback;
-    return JSON.parse(raw) as T;
+    const parsed: unknown = JSON.parse(raw);
+    if (validate && !validate(parsed)) return fallback;
+    return parsed as T;
   } catch {
     return fallback;
+  }
+}
+
+/** 驗證器：字串陣列（最近使用／收藏／複製歷史） */
+function isStringArray(v: unknown): v is string[] {
+  return Array.isArray(v) && v.every((x) => typeof x === "string");
+}
+
+/** 安全刪 localStorage：隱私模式拋錯時靜默忽略 */
+function safeRemove(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // ignore
   }
 }
 
@@ -556,8 +572,8 @@ function SymbolsTool({ copied, setCopied, language }: { copied: string; setCopie
   const [query, setQuery] = useState("");
   const initialCategory = (window.location.hash.split("/")[1] || new URLSearchParams(window.location.search).get("category") || window.location.pathname.split("/")[2] || "all");
   const [category, setCategoryState] = useState(symbolGroups.some((group) => group.id === initialCategory) ? initialCategory : "all");
-  const [recent, setRecent] = useState<string[]>(() => safeParse("textlab.recentSymbols", []));
-  const [favorites, setFavorites] = useState<string[]>(() => safeParse("textlab.favoriteSymbols", []));
+  const [recent, setRecent] = useState<string[]>(() => safeParse("textlab.recentSymbols", [], isStringArray));
+  const [favorites, setFavorites] = useState<string[]>(() => safeParse("textlab.favoriteSymbols", [], isStringArray));
   const [selected, setSelected] = useState("");
   
   const [frameTitle, setFrameTitle] = useState("MY DAILY LOG");
@@ -675,7 +691,7 @@ function SymbolsTool({ copied, setCopied, language }: { copied: string; setCopie
     <div className="symbol-category-nav" aria-label={t(language, "符號分類", "Symbol categories")}><button className={category === "all" && !query ? "active" : ""} onClick={() => setCategory("all")}>{t(language, "全部", "All")}</button>{symbolGroups.map((group) => <button className={category === group.id && !query ? "active" : ""} key={group.id} onClick={() => setCategory(group.id)}>{t(language, group.shortName, symbolEnglish[group.id].short)}<small>{group.items.length}</small></button>)}</div>
     <div className="helper-row"><span>{query ? t(language, `搜尋「${query}」`, `Search: “${query}”`) : activeGroup ? t(language, activeGroup.description, symbolEnglish[activeGroup.id].description) : t(language, "點一下複製，按愛心加入收藏", "Click to copy, or tap the heart to save")}</span><span>{`${resultCount} ${t(language, "個結果", "results")}`}</span></div>
     {!query && category === "all" && <div className="personal-symbols">
-      {!!recent.length && <section className="symbol-section"><div className="section-title-row"><div><span className="section-kicker">YOUR HISTORY</span><h2>{t(language, "最近使用", "Recently used")}</h2></div><button className="text-button" onClick={() => { setRecent([]); localStorage.removeItem("textlab.recentSymbols"); }}>{t(language, "清除", "Clear")}</button></div><SymbolTiles items={recent} favorites={favorites} copied={copied} onCopy={choose} onFavorite={toggleFavorite} /></section>}
+      {!!recent.length && <section className="symbol-section"><div className="section-title-row"><div><span className="section-kicker">YOUR HISTORY</span><h2>{t(language, "最近使用", "Recently used")}</h2></div><button className="text-button" onClick={() => { setRecent([]); safeRemove("textlab.recentSymbols"); }}>{t(language, "清除", "Clear")}</button></div><SymbolTiles items={recent} favorites={favorites} copied={copied} onCopy={choose} onFavorite={toggleFavorite} /></section>}
       {!!favorites.length && <section className="symbol-section"><div className="section-title-row"><div><span className="section-kicker">SAVED</span><h2>{t(language, "我的收藏", "Favorites")}</h2></div></div><SymbolTiles items={favorites} favorites={favorites} copied={copied} onCopy={choose} onFavorite={toggleFavorite} /></section>}
       <section className="symbol-section"><div className="section-title-row"><div><span className="section-kicker">QUICK PICKS</span><h2>{t(language, "熱門符號", "Popular symbols")}</h2></div></div><SymbolTiles items={popularSymbols} favorites={favorites} copied={copied} onCopy={choose} onFavorite={toggleFavorite} /></section>
     </div>}
@@ -687,7 +703,7 @@ function SymbolsTool({ copied, setCopied, language }: { copied: string; setCopie
 function EmojiTool({ copied, setCopied, language }: { copied: string; setCopied: (v: string) => void; language: Language }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("popular");
-  const [recent, setRecent] = useState<string[]>(() => safeParse("textlab.recentEmoji", []));
+  const [recent, setRecent] = useState<string[]>(() => safeParse("textlab.recentEmoji", [], isStringArray));
   const activeCategory = emojiCategories.find((item) => item.id === category) || emojiCategories[0];
   const normalizedQuery = query.trim().toLowerCase();
   const source = query ? allEmoji.filter((emoji) => {
@@ -697,7 +713,7 @@ function EmojiTool({ copied, setCopied, language }: { copied: string; setCopied:
   }) : activeCategory.items;
   const choose = (emoji: string) => { copyText(emoji, setCopied); const next = [emoji, ...recent.filter((x) => x !== emoji)].slice(0, 12); setRecent(next); safeSet("textlab.recentEmoji", JSON.stringify(next)); };
   return <><ToolIntro tool={tools.find((t) => t.id === "emoji")!} language={language} /><div className="emoji-summary"><strong>{allEmoji.length}</strong><span>Emoji</span><i>·</i><strong>{emojiCategories.length}</strong><span>{t(language, "個分類", "categories")}</span></div><SearchInput value={query} onChange={setQuery} placeholder={t(language, "搜尋 Emoji，例如：感動、咖啡、台灣、完成…", "Search emoji: touched, coffee, Taiwan, done…")} />
-    {!!recent.length && !query && <section className="compact-section"><div className="section-title-row"><h2>{t(language, "最近使用", "Recently used")}</h2><button className="text-button" onClick={() => { setRecent([]); localStorage.removeItem("textlab.recentEmoji"); }}>{t(language, "清除", "Clear")}</button></div><div className="emoji-grid recent-grid">{recent.map((emoji) => <button key={emoji} onClick={() => choose(emoji)} aria-label={`${t(language, "複製", "Copy")} ${emoji}`}>{emoji}</button>)}</div></section>}
+    {!!recent.length && !query && <section className="compact-section"><div className="section-title-row"><h2>{t(language, "最近使用", "Recently used")}</h2><button className="text-button" onClick={() => { setRecent([]); safeRemove("textlab.recentEmoji"); }}>{t(language, "清除", "Clear")}</button></div><div className="emoji-grid recent-grid">{recent.map((emoji) => <button key={emoji} onClick={() => choose(emoji)} aria-label={`${t(language, "複製", "Copy")} ${emoji}`}>{emoji}</button>)}</div></section>}
     {!query && category === "popular" && (
       <section className="compact-section">
         <div className="section-title-row">
@@ -736,7 +752,7 @@ function EmojiTool({ copied, setCopied, language }: { copied: string; setCopied:
 
 function KaomojiTool({ copied, setCopied, language }: { copied: string; setCopied: (v: string) => void; language: Language }) {
   const [query, setQuery] = useState("");
-  const [favorites, setFavorites] = useState<string[]>(() => safeParse("textlab.kaomojiFavorites", []));
+  const [favorites, setFavorites] = useState<string[]>(() => safeParse("textlab.kaomojiFavorites", [], isStringArray));
   
   const [leftArm, setLeftArm] = useState("(");
   const [eyes, setEyes] = useState("•̀_•́");
@@ -1028,11 +1044,15 @@ function LayoutTool({ copied, setCopied, language }: { copied: string; setCopied
   const [text, setText] = useState(() => language === "zh-TW" ? templates[0].text : templates[0].textEn);
 
   useEffect(() => {
-    const saved = localStorage.getItem("textlab.layoutInput");
-    if (saved) {
-      // 草稿復原要寫進 textarea 綁定的 text（之前誤寫進無用的 input state）
-      setText(saved);
-      localStorage.removeItem("textlab.layoutInput");
+    try {
+      const saved = localStorage.getItem("textlab.layoutInput");
+      if (saved) {
+        // 草稿復原要寫進 textarea 綁定的 text（之前誤寫進無用的 input state）
+        setText(saved);
+        safeRemove("textlab.layoutInput");
+      }
+    } catch {
+      // 儲存不可用（隱私模式）時忽略，不讓整樹卸載
     }
   }, []);
   const [style, setStyle] = useState("invisible");
@@ -1062,6 +1082,7 @@ function LayoutTool({ copied, setCopied, language }: { copied: string; setCopied
     }
     const lines = raw.trim().split("\n").map((line) => line.replace(/\s+$/, "")).filter(Boolean);
     let formatted = spacing === "spacious" ? lines.join("\n\n") : spacing === "list" ? lines.map((line, index) => index === 0 ? line : `・${line}`).join("\n") : lines.join("\n");
+    if (!formatted) return "";
     const firstBreak = formatted.indexOf("\n");
     const title = firstBreak >= 0 ? formatted.slice(0, firstBreak) : formatted;
     const body = firstBreak >= 0 ? formatted.slice(firstBreak) : "";
@@ -2524,7 +2545,7 @@ function DeaiTool({ copied, setCopied, language }: { copied: string; setCopied: 
     if (!result) return null;
     const segments: { text: string; hit: boolean }[] = [];
     let cursor = 0;
-    for (const f of result.findings) {
+    for (const f of displayFindings) {
       if (f.start > cursor) segments.push({ text: checkedText.slice(cursor, f.start), hit: false });
       segments.push({ text: checkedText.slice(f.start, f.end), hit: true });
       cursor = f.end;
@@ -2544,6 +2565,14 @@ function DeaiTool({ copied, setCopied, language }: { copied: string; setCopied: 
   };
 
   const band = result ? scoreBand(result.score) : null;
+  // 命中太多時只渲染前 100 處，避免上萬張建議卡卡死瀏覽器
+  const displayFindings = result ? result.findings.slice(0, 100) : [];
+  // 規則全是中文：純英文輸入拿 0 分是假合格，要明講不支援英文
+  const isEnglishOnly =
+    !!result &&
+    result.findings.length === 0 &&
+    !/[\u4e00-\u9fff]/.test(checkedText) &&
+    /[a-zA-Z]{10,}/.test(checkedText);
 
   return (
     <div className="tool-card">
@@ -2589,7 +2618,9 @@ function DeaiTool({ copied, setCopied, language }: { copied: string; setCopied: 
             <span style={{ fontSize: "12px", fontWeight: 700, color: result.score > 50 ? "#dc2626" : "#16a34a" }}>
               {result.findings.length > 0
                 ? t(language, `AI 味分數 ${result.score} 分（${band?.zh}）・共命中 ${result.findings.length} 處`, `AI flavor score ${result.score} (${band?.en}) · ${result.findings.length} hits`)
-                : t(language, "沒有命中任何 AI 寫作壞習慣", "No AI writing habits found")}
+                : isEnglishOnly
+                  ? t(language, "目前僅支援中文檢查：這段是英文，0 分不代表沒有 AI 味", "Chinese only for now: this text is in English, so a score of 0 does not mean it is AI-free")
+                  : t(language, "沒有命中任何 AI 寫作壞習慣", "No AI writing habits found")}
             </span>
           </div>
           <p style={{ fontSize: "11px", color: "var(--muted)", margin: "0 0 10px", lineHeight: 1.6 }}>
@@ -2610,9 +2641,14 @@ function DeaiTool({ copied, setCopied, language }: { copied: string; setCopied: 
               {renderHighlighted()}
             </div>
           )}
+          {result.findings.length > 100 && (
+            <p style={{ fontSize: "11px", color: "var(--muted)", margin: "0 0 10px", lineHeight: 1.6 }}>
+              {t(language, `命中太多，僅顯示前 100 處（共 ${result.findings.length} 處）。`, `Too many hits — showing the first 100 of ${result.findings.length}.`)}
+            </p>
+          )}
           {result.findings.length > 0 && (
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "12px" }}>
-              {result.findings.map((f, i) => (
+              {displayFindings.map((f, i) => (
                 <div key={`${f.ruleId}-${f.start}`} style={{ padding: "10px 12px", borderRadius: "8px", background: "var(--canvas)", border: "1px solid var(--line)" }}>
                   <div style={{ fontSize: "12px", fontWeight: 700, marginBottom: "4px" }}>
                     {i + 1}. {language === "zh-TW" ? f.label : f.labelEn}
@@ -2948,14 +2984,13 @@ function AIPostTool({ copied, setCopied, language, selectTool }: { copied: strin
   const [output, setOutput] = useState("");
   const [carouselOpen, setCarouselOpen] = useState(false);
   const [personaOpen, setPersonaOpen] = useState(false);
-  const [persona, setPersona] = useState<BrandPersona>(() => {
-    try {
-      const raw = localStorage.getItem("textlab.brand_persona");
-      return raw ? JSON.parse(raw) : { enabled: false, brandName: "", targetAudience: "", customSlogan: "", customHashtags: "" };
-    } catch {
-      return { enabled: false, brandName: "", targetAudience: "", customSlogan: "", customHashtags: "" };
-    }
-  });
+  const [persona, setPersona] = useState<BrandPersona>(() =>
+    safeParse(
+      "textlab.brand_persona",
+      { enabled: false, brandName: "", targetAudience: "", customSlogan: "", customHashtags: "" },
+      (v): v is BrandPersona => typeof v === "object" && v !== null,
+    ),
+  );
 
   const savePersona = (updated: BrandPersona) => {
     setPersona(updated);
@@ -3598,9 +3633,7 @@ export default function App() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   // 最近複製抽屜（學韓國 LOVELETTER）：記錄全站複製歷史
-  const [copyHistory, setCopyHistory] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem("textlab.copyHistory") || "[]"); } catch { return []; }
-  });
+  const [copyHistory, setCopyHistory] = useState<string[]>(() => safeParse("textlab.copyHistory", [], isStringArray));
   const [historyOpen, setHistoryOpen] = useState(false);
   const handleCopied = (value: string) => {
     setCopied(value);
@@ -3893,7 +3926,7 @@ export default function App() {
           <div className="history-header">
             <strong>🕘 {t(language, "最近複製", "Copy history")}</strong>
             <div>
-              <button className="text-button" onClick={() => { setCopyHistory([]); try { localStorage.removeItem("textlab.copyHistory"); } catch {} }}>{t(language, "清除", "Clear")}</button>
+              <button className="text-button" onClick={() => { setCopyHistory([]); safeRemove("textlab.copyHistory"); }}>{t(language, "清除", "Clear")}</button>
               <button className="guide-close" onClick={() => setHistoryOpen(false)} aria-label={t(language, "關閉", "Close")}>×</button>
             </div>
           </div>

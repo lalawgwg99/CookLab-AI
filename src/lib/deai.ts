@@ -56,6 +56,10 @@ interface RuleDef extends DeaiRule {
   pattern: RegExp;
   /** 僅在命中數達到門檻時才成立（例如破折號需 2 處以上才算濫用） */
   minCount?: number;
+  /** 僅在句首（全文開頭或句號／驚嘆號／問號／換行之後）命中才成立（開場套話專用） */
+  anchorStart?: boolean;
+  /** 命中詞需達到幾種不同寫法才成立（例如「首先…其次…最後」需至少兩種序號詞共現） */
+  minDistinct?: number;
 }
 
 const RULES: RuleDef[] = [
@@ -76,16 +80,16 @@ const RULES: RuleDef[] = [
     suggestion: "刪掉套式，直接寫結論：把「更是」後面的重點提前當第一句。",
     suggestionEn: "Drop the formula and lead with the point after “更是”.",
     weight: 2,
-    pattern: /不僅[^。；\n]{0,30}更(?:是|加|為)/g,
+    pattern: /不僅[^。；\n]{0,30}更(?:是|加|為)|不僅如此/g,
   },
   {
     id: "zhide",
-    label: "「值得一提的是」",
-    labelEn: "“Worth mentioning”",
+    label: "「值得一提／注意的是」",
+    labelEn: "“Worth mentioning/noting”",
     suggestion: "刪掉，直接寫重點。",
     suggestionEn: "Delete it and state the point directly.",
     weight: 2,
-    pattern: /值得一提的是/g,
+    pattern: /(值得一提的是|值得注意的是|需要注意的是)/g,
     safeDelete: true,
   },
   {
@@ -95,7 +99,7 @@ const RULES: RuleDef[] = [
     suggestion: "刪掉，或改寫成一句你自己的結論。",
     suggestionEn: "Delete it, or rewrite the conclusion in your own words.",
     weight: 1,
-    pattern: /(總而言之|綜上所述|總的來說|總之)/g,
+    pattern: /(總而言之|綜上所述|總的來說|總之|歸根結底|一言以蔽之)/g,
     safeDelete: true,
   },
   {
@@ -125,6 +129,7 @@ const RULES: RuleDef[] = [
     weight: 1,
     pattern: /隨著[^，。；\n]{1,20}(的發展|的到來|的推進|的普及)/g,
     safeDelete: true,
+    anchorStart: true,
   },
   {
     id: "dangjin",
@@ -135,6 +140,7 @@ const RULES: RuleDef[] = [
     weight: 1,
     pattern: /在(當今|這個|如今)[^，。；\n]{0,12}時代/g,
     safeDelete: true,
+    anchorStart: true,
   },
   {
     id: "wuyi",
@@ -143,7 +149,7 @@ const RULES: RuleDef[] = [
     suggestion: "刪掉，讓論點自己說話。",
     suggestionEn: "Delete it and let the argument speak for itself.",
     weight: 1,
-    pattern: /(毫無疑問|不可否認的是|毋庸置疑)/g,
+    pattern: /(毫無疑問|不可否認的是|毋庸置疑|顯而易見)/g,
     safeDelete: true,
   },
   {
@@ -154,6 +160,7 @@ const RULES: RuleDef[] = [
     suggestionEn: "Drop the numbering words; use subheadings or paragraphs instead.",
     weight: 1,
     pattern: /(首先|其次|最後)/g,
+    minDistinct: 2,
   },
   {
     id: "huanyan",
@@ -181,7 +188,7 @@ const RULES: RuleDef[] = [
     suggestion: "刪掉，直接寫內容。",
     suggestionEn: "Delete it and write the content directly.",
     weight: 1,
-    pattern: /讓我們一起[^，。；\n]{0,12}/g,
+    pattern: /讓我們一起/g,
     safeDelete: true,
   },
   {
@@ -191,7 +198,7 @@ const RULES: RuleDef[] = [
     suggestion: "刪掉開場白，直接進主題。",
     suggestionEn: "Delete the preamble and start with the topic.",
     weight: 1,
-    pattern: /(在)?本文(中)?(將|會)?(探討|分析|介紹|討論)/g,
+    pattern: /(在)?本文(中)?(將|會)?(探討|分析|介紹|討論)(了)?/g,
     safeDelete: true,
   },
 ];
@@ -222,10 +229,22 @@ export function analyzeDeai(input: string): DeaiResult {
 
   for (const rule of RULES) {
     rule.pattern.lastIndex = 0;
-    const matches = [...input.matchAll(rule.pattern)];
+    let matches = [...input.matchAll(rule.pattern)];
+    // 開場套話只認句首命中：句中出現（例如「我們生活在這個時代」）不是套話，不計
+    if (rule.anchorStart) {
+      matches = matches.filter((m) => {
+        let j = (m.index ?? 0) - 1;
+        while (j >= 0 && /\s/.test(input[j])) j--;
+        return j < 0 || "。！？\n".includes(input[j]);
+      });
+    }
+    // 列舉需至少兩種序號詞共現：單獨一個「最後」只是正常敘述，不計
+    if (rule.minDistinct !== undefined) {
+      const distinct = new Set(matches.map((m) => m[0]));
+      if (distinct.size < rule.minDistinct) continue;
+    }
     if (rule.minCount !== undefined && matches.length < rule.minCount) continue;
     rawCount += matches.length;
-    total += matches.length * rule.weight;
     for (const m of matches) {
       const start = m.index ?? 0;
       raw.push({
@@ -259,6 +278,10 @@ export function analyzeDeai(input: string): DeaiResult {
     else perRuleMap.set(f.ruleId, { ruleId: f.ruleId, label: f.label, labelEn: f.labelEn, count: 1 });
   }
   const perRule = [...perRuleMap.values()].sort((a, b) => b.count - a.count);
+
+  // 加權命中數改用「去重後」的命中計算：重疊命中只顯示一條，分數也不應雙計
+  const weightById = new Map(RULES.map((r) => [r.id, r.weight]));
+  total = findings.reduce((sum, f) => sum + (weightById.get(f.ruleId) ?? 1), 0);
 
   // 分數：加權命中密度（每千字）× 4，上限 100。
   // 字數以 300 字為下限，避免短文因分母太小被灌爆分數。

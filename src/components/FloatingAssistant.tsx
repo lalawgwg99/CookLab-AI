@@ -68,12 +68,15 @@ export default function FloatingAssistant() {
     setInput('');
     setError('');
     setLoading(true);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
     try {
       const history = next.slice(-6).map((m) => ({ role: m.role, content: m.content }));
       const res = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Origin': ORIGIN },
         body: JSON.stringify({ task: 'chat-cooklab', payload: { messages: history } }),
+        signal: controller.signal,
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'failed');
@@ -81,6 +84,7 @@ export default function FloatingAssistant() {
     } catch {
       setError('連線有點不穩，稍後再試一次。');
     } finally {
+      clearTimeout(timer);
       setLoading(false);
     }
   };
