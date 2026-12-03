@@ -1275,3 +1275,32 @@ footer small { text-align: right; color: var(--subtle); }
   .tool-heading h1 { font-size: 26px; }
   .tool-heading p { font-size: 14px; }
 }
+
+/* ===== 手機複驗修正（2026-12-03：kaomoji chip 列溢出、blank 編號與測試框）===== */
+/* blank-use-cases / blank-tester / blank-guide 步驟清單原本完全沒有樣式：
+   編號與標題黏在一起、ol 預設編號與手寫編號重複、測試輸入框是原生小框。補開放式排版（不加容器框）。 */
+.blank-use-cases { display: grid; gap: 18px; margin: 28px 0; }
+.blank-use-cases article span { color: var(--purple); font-weight: 700; margin-right: 10px; }
+.blank-use-cases article strong { font-size: 15px; }
+.blank-use-cases article p { color: var(--muted); margin: 6px 0 0; line-height: 1.7; }
+.blank-guide ol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.blank-guide li { display: flex; gap: 10px; align-items: baseline; line-height: 1.7; }
+.blank-guide li span { color: var(--purple); font-weight: 700; flex: 0 0 auto; }
+.blank-tester { margin-top: 28px; }
+.blank-tester input {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.blank-tester input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(110, 86, 207, 0.12); }
+.blank-tester > span { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+@media (max-width: 768px) {
+  .layout-tag-btn { min-height: 40px; }
+  .slot-options button { width: 40px; height: 40px; }
+}
