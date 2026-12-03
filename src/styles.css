@@ -1231,3 +1231,47 @@ footer small { text-align: right; color: var(--subtle); }
 .explainer-icon { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--purple); color: #fff; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .blank-explainer h2 { font-size: 14px; margin: 0 0 6px; color: var(--ink); }
 .blank-explainer p { font-size: 13px; line-height: 1.7; color: var(--muted); margin: 0; }
+
+/* ===== 手機去框化（2026-12-03 榮德：太多框、整個手機介面變好小）===== */
+/* 根因：tool-surface 邊距＋卡片 padding＋輸入框 padding 三層嵌套，390px 螢幕實際打字寬只剩約 280px（72%），
+   加上選項列／標籤列／動作列各一個邊框盒，畫面被框切碎。手機改單層 16px 邊距，容器卡片去框去影靠間距分區，
+   輸入框保留一層底色當操作區、結果區保留淡紫底當唯一提示區。桌機不動。 */
+@media (max-width: 768px) {
+  .tool-surface { width: 100%; padding: 20px 16px 80px; }
+  .mobile-tool-picker { padding: 12px 16px 0; }
+  .mobile-tool-picker select { min-height: 48px; font-size: 15px; }
+  .input-card, .generator-card, .blank-card, .option-card {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 24px;
+  }
+  .input-card.result-card {
+    background: var(--purple-soft);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .input-card textarea, textarea { border-radius: 14px; padding: 16px; min-height: 200px; }
+  .layout-options-bar, .layout-tags-bar, .layout-action, .symbol-summary, .blank-explainer {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 20px;
+  }
+  .layout-action { margin-top: 20px; }
+  .symbol-summary p { border-top: 0; padding-top: 0; }
+  .helper-row { font-size: 12px; }
+  .result-name, .copy-mark { font-size: 12px; }
+  .primary-button { min-height: 52px; font-size: 16px; }
+  .category-tabs button, .emoji-category-tabs button { min-height: 44px; }
+  .layout-tag-btn { min-height: 36px; padding: 8px 12px; font-size: 12px; }
+  .layout-checkbox-label { min-height: 44px; font-size: 14px; }
+  .search-box { min-height: 56px; }
+  .search-box input { font-size: 16px; }
+  .tool-heading h1 { font-size: 26px; }
+  .tool-heading p { font-size: 14px; }
+}
