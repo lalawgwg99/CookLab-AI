@@ -1304,3 +1304,15 @@ footer small { text-align: right; color: var(--subtle); }
   .layout-tag-btn { min-height: 40px; }
   .slot-options button { width: 40px; height: 40px; }
 }
+
+/* ===== 手機去框補強（2026-12-03：inline style 面板與清單列）===== */
+/* App.tsx 內 9 個 inline style 白卡面板（結果區/條款區/設定區）CSS 類別規則蓋不到，
+   已加 class 標記；手機上結果區改無邊框色塊、其餘容器全拆框。!important 蓋 inline style。 */
+@media (max-width: 768px) {
+  .inline-panel { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+  .inline-result { border: 0 !important; border-radius: 14px !important; background: var(--purple-soft) !important; box-shadow: none !important; padding: 16px !important; }
+  .related-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 14px 2px; }
+  .history-item { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 12px 2px; }
+  .guide-steps { grid-template-columns: 1fr; }
+  .guide-steps article { border: 0; background: transparent; padding: 8px 0; }
+}

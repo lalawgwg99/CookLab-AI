@@ -1919,7 +1919,7 @@ function DealTool({ copied, setCopied, language }: { copied: string; setCopied: 
       </div>
 
       {/* 防客訴條款勾選區 */}
-      <div style={{ padding: "12px 14px", borderRadius: "10px", background: "var(--paper)", border: "1px solid var(--line)", marginBottom: "16px" }}>
+      <div className="inline-panel" style={{ padding: "12px 14px", borderRadius: "10px", background: "var(--paper)", border: "1px solid var(--line)", marginBottom: "16px" }}>
         <span style={{ fontSize: "11px", color: "var(--purple)", fontWeight: 700, display: "block", marginBottom: "8px" }}>
           🛡️ 防客訴與交易保障條款（自動生成至文案末端，杜絕買賣糾紛）：
         </span>
@@ -2104,7 +2104,7 @@ function SwipeFileTool({ copied, setCopied, language }: { copied: string; setCop
       </div>
 
       {/* 展開編輯與套用 */}
-      <div style={{ padding: "16px", borderRadius: "14px", background: "var(--paper)", border: "1px solid var(--line)" }}>
+      <div className="inline-panel" style={{ padding: "16px", borderRadius: "14px", background: "var(--paper)", border: "1px solid var(--line)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
           <strong style={{ fontSize: "13px", color: "var(--ink)" }}>📋 目前選擇：{selectedTemplate.title}</strong>
           <span style={{ fontSize: "11px", color: "var(--muted)" }}>可直接複製或替換主詞後發文</span>
@@ -2253,7 +2253,7 @@ function LocalizeTool({ copied, setCopied, language }: { copied: string; setCopi
 
       {/* 成果與一鍵複製 */}
       {!!output && (
-        <div style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
+        <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>✓ 轉換完成：已完全消除大陸支語與法規罰款雷區</span>
           </div>
@@ -2382,7 +2382,7 @@ function SubtitleTwTool({ copied, setCopied, language }: { copied: string; setCo
       </button>
 
       {!!output && lastResult && (
-        <div style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
+        <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>
               {t(language, `校正完成：用語 ${lastResult.totalTermFixes} 處、簡轉繁 ${lastResult.charFixes} 字${lastResult.isSrt ? `、時間碼 ${lastResult.timecodeLines} 行原樣保留` : ""}`, `Done: ${lastResult.totalTermFixes} term fixes, ${lastResult.charFixes} chars converted${lastResult.isSrt ? `, ${lastResult.timecodeLines} timecode lines untouched` : ""}`)}
@@ -2475,7 +2475,7 @@ function TypesetTool({ copied, setCopied, language }: { copied: string; setCopie
       </button>
 
       {!!output && lastResult && (
-        <div style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
+        <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>
               {lastResult.total > 0
@@ -2613,7 +2613,7 @@ function DeaiTool({ copied, setCopied, language }: { copied: string; setCopied: 
       </button>
 
       {!!result && (
-        <div style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
+        <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: result.score > 50 ? "#dc2626" : "#16a34a" }}>
               {result.findings.length > 0
@@ -2762,7 +2762,7 @@ function TranscriptTool({ copied, setCopied, language }: { copied: string; setCo
       </button>
 
       {!!output && lastResult && (
-        <div style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
+        <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>
               {t(language, `清理完成：移除贅詞 ${lastResult.removedFillers} 處、補標點 ${lastResult.addedPunct} 處、共 ${lastResult.paragraphs} 段`, `Done: ${lastResult.removedFillers} fillers removed, ${lastResult.addedPunct} punctuation added, ${lastResult.paragraphs} paragraphs`)}
@@ -2871,7 +2871,7 @@ function DedupTool({ copied, setCopied, language }: { copied: string; setCopied:
       </button>
 
       {!!output && lastResult && (
-        <div style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
+        <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>
               {t(language, `去重完成：原 ${lastResult.originalLines} 行 → 剩 ${lastResult.resultLines} 行，刪了 ${lastResult.removedLines} 行`, `Done: ${lastResult.originalLines} lines → ${lastResult.resultLines} lines, ${lastResult.removedLines} removed`)}
@@ -3316,7 +3316,7 @@ function AIPostTool({ copied, setCopied, language, selectTool }: { copied: strin
         </div>
 
         {personaOpen && (
-          <div style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)", marginBottom: "16px" }}>
+          <div className="inline-panel" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)", marginBottom: "16px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
               <strong style={{ fontSize: "12px", color: "var(--ink)" }}>{t(language, "品牌檔案設定", "Brand Persona Settings")}</strong>
               <label style={{ fontSize: "11px", display: "flex", alignItems: "center", gap: "6px", cursor: "pointer" }}>
