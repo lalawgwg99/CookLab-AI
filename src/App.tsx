@@ -450,15 +450,23 @@ const fontVariants = (text: string) => [
 ];
 
 let currentActiveTool = "layout";
+let lastCopyTrack = { value: "", at: 0 };
+let copyClearTimer = 0;
 
 function copyText(value: string, onCopied: (value: string) => void, toolId?: string) {
+  if (!value) return; // 空結果不複製、不計數、不顯示已複製
   const done = (ok: boolean) => {
     // 失敗時不顯示「已複製」，避免誤導（原本無論成功失敗都顯示成功）
     if (ok) {
       onCopied(value);
-      // 明確傳入 tool id，避免 clipboard 非同步完成時已切換工具而記錯
-      trackCopyAction(toolId ?? currentActiveTool);
-      window.setTimeout(() => onCopied(""), 1500);
+      // 連點同一內容 1.5 秒內只計一次，避免 telemetry 灌水
+      const now = Date.now();
+      if (lastCopyTrack.value !== value || now - lastCopyTrack.at > 1500) {
+        trackCopyAction(toolId ?? currentActiveTool);
+        lastCopyTrack = { value, at: now };
+      }
+      window.clearTimeout(copyClearTimer);
+      copyClearTimer = window.setTimeout(() => onCopied(""), 1500);
     }
   };
   if (navigator.clipboard?.writeText) {
@@ -554,7 +562,7 @@ function SearchInput({ value, onChange, placeholder }: { value: string; onChange
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
-  return <label className="search-box"><span>⌕</span><input ref={inputRef} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} /><kbd>⌘ K</kbd></label>;
+  return <label className="search-box"><span>⌕</span><input ref={inputRef} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} /><kbd>⌘ K</kbd></label>;
 }
 
 function SymbolTiles({ items, favorites, copied, onCopy, onFavorite }: { items: string[]; favorites: string[]; copied: string; onCopy: (item: string) => void; onFavorite: (item: string) => void }) {
@@ -658,7 +666,7 @@ function SymbolsTool({ copied, setCopied, language }: { copied: string; setCopie
             <button
               key={p.id}
               onClick={() => setFramePattern(p.id)}
-              style={{ padding: "5px 10px", borderRadius: "8px", border: "1px solid var(--line)", background: framePattern === p.id ? "var(--purple)" : "var(--paper)", color: framePattern === p.id ? "#fff" : "var(--ink)", fontSize: "11px", cursor: "pointer", whiteSpace: "nowrap" }}
+              style={{ padding: "5px 10px", borderRadius: "8px", border: "1px solid var(--line)", background: framePattern === p.id ? "var(--purple)" : "var(--paper)", color: framePattern === p.id ? "var(--paper)" : "var(--ink)", fontSize: "11px", cursor: "pointer", whiteSpace: "nowrap" }}
             >
               {p.name}
             </button>
@@ -687,7 +695,7 @@ function SymbolsTool({ copied, setCopied, language }: { copied: string; setCopie
       </section>
     )}
 
-    <SearchInput value={query} onChange={setQuery} placeholder={t(language, "搜尋符號，例如：愛心、星星、打勾、數學…", "Search symbols: heart, star, check, math…")} />
+    <SearchInput value={query} onChange={setQuery} aria-label={t(language, "搜尋符號，例如：愛心、星星、打勾、數學…", "Search symbols: heart, star, check, math…")} placeholder={t(language, "搜尋符號，例如：愛心、星星、打勾、數學…", "Search symbols: heart, star, check, math…")} />
     <div className="symbol-category-nav" aria-label={t(language, "符號分類", "Symbol categories")}><button className={category === "all" && !query ? "active" : ""} onClick={() => setCategory("all")}>{t(language, "全部", "All")}</button>{symbolGroups.map((group) => <button className={category === group.id && !query ? "active" : ""} key={group.id} onClick={() => setCategory(group.id)}>{t(language, group.shortName, symbolEnglish[group.id].short)}<small>{group.items.length}</small></button>)}</div>
     <div className="helper-row"><span>{query ? t(language, `搜尋「${query}」`, `Search: “${query}”`) : activeGroup ? t(language, activeGroup.description, symbolEnglish[activeGroup.id].description) : t(language, "點一下複製，按愛心加入收藏", "Click to copy, or tap the heart to save")}</span><span>{`${resultCount} ${t(language, "個結果", "results")}`}</span></div>
     {!query && category === "all" && <div className="personal-symbols">
@@ -810,7 +818,7 @@ function KaomojiTool({ copied, setCopied, language }: { copied: string; setCopie
             <span style={{ color: "var(--muted)", fontWeight: 650, display: "block", marginBottom: "4px" }}>{t(language, "左手 / 臉框：", "Left Arm / Frame:")}</span>
             <div style={{ display: "flex", gap: "6px", overflowX: "auto", paddingBottom: "4px", maxWidth: "100%", minWidth: 0 }}>
               {armsLeftOptions.map((opt) => (
-                <button key={opt} onClick={() => setLeftArm(opt)} style={{ padding: "8px 12px", minHeight: "40px", flex: "0 0 auto", borderRadius: "8px", border: "1px solid var(--line)", background: leftArm === opt ? "var(--purple)" : "var(--paper)", color: leftArm === opt ? "#fff" : "var(--ink)", cursor: "pointer" }}>{opt}</button>
+                <button key={opt} onClick={() => setLeftArm(opt)} style={{ padding: "8px 12px", minHeight: "40px", flex: "0 0 auto", borderRadius: "8px", border: "1px solid var(--line)", background: leftArm === opt ? "var(--purple)" : "var(--paper)", color: leftArm === opt ? "var(--paper)" : "var(--ink)", cursor: "pointer" }}>{opt}</button>
               ))}
             </div>
           </div>
@@ -818,7 +826,7 @@ function KaomojiTool({ copied, setCopied, language }: { copied: string; setCopie
             <span style={{ color: "var(--muted)", fontWeight: 650, display: "block", marginBottom: "4px" }}>{t(language, "表情 / 眼睛：", "Eyes / Expressions:")}</span>
             <div style={{ display: "flex", gap: "6px", overflowX: "auto", paddingBottom: "4px", maxWidth: "100%", minWidth: 0 }}>
               {eyesOptions.map((opt) => (
-                <button key={opt} onClick={() => setEyes(opt)} style={{ padding: "8px 12px", minHeight: "40px", flex: "0 0 auto", borderRadius: "8px", border: "1px solid var(--line)", background: eyes === opt ? "var(--purple)" : "var(--paper)", color: eyes === opt ? "#fff" : "var(--ink)", cursor: "pointer" }}>{opt}</button>
+                <button key={opt} onClick={() => setEyes(opt)} style={{ padding: "8px 12px", minHeight: "40px", flex: "0 0 auto", borderRadius: "8px", border: "1px solid var(--line)", background: eyes === opt ? "var(--purple)" : "var(--paper)", color: eyes === opt ? "var(--paper)" : "var(--ink)", cursor: "pointer" }}>{opt}</button>
               ))}
             </div>
           </div>
@@ -826,7 +834,7 @@ function KaomojiTool({ copied, setCopied, language }: { copied: string; setCopie
             <span style={{ color: "var(--muted)", fontWeight: 650, display: "block", marginBottom: "4px" }}>{t(language, "右手 / 結尾：", "Right Arm / Frame:")}</span>
             <div style={{ display: "flex", gap: "6px", overflowX: "auto", paddingBottom: "4px", maxWidth: "100%", minWidth: 0 }}>
               {armsRightOptions.map((opt) => (
-                <button key={opt} onClick={() => setRightArm(opt)} style={{ padding: "8px 12px", minHeight: "40px", flex: "0 0 auto", borderRadius: "8px", border: "1px solid var(--line)", background: rightArm === opt ? "var(--purple)" : "var(--paper)", color: rightArm === opt ? "#fff" : "var(--ink)", cursor: "pointer" }}>{opt}</button>
+                <button key={opt} onClick={() => setRightArm(opt)} style={{ padding: "8px 12px", minHeight: "40px", flex: "0 0 auto", borderRadius: "8px", border: "1px solid var(--line)", background: rightArm === opt ? "var(--purple)" : "var(--paper)", color: rightArm === opt ? "var(--paper)" : "var(--ink)", cursor: "pointer" }}>{opt}</button>
               ))}
             </div>
           </div>
@@ -880,7 +888,7 @@ function FontsTool({ copied, setCopied, language }: { copied: string; setCopied:
           <button
             key={item.id}
             onClick={() => setWrapper(item.id as any)}
-            style={{ border: "1px solid var(--line)", background: wrapper === item.id ? "var(--purple)" : "var(--canvas)", color: wrapper === item.id ? "#fff" : "var(--ink)", borderRadius: "6px", padding: "4px 8px", fontSize: "11px", cursor: "pointer" }}
+            style={{ border: "1px solid var(--line)", background: wrapper === item.id ? "var(--purple)" : "var(--canvas)", color: wrapper === item.id ? "var(--paper)" : "var(--ink)", borderRadius: "6px", padding: "4px 8px", fontSize: "11px", cursor: "pointer" }}
           >
             {item.label}
           </button>
@@ -944,12 +952,12 @@ function CounterTool({ copied, setCopied, language }: { copied: string; setCopie
   const [text, setText] = useState("");
   const len = Array.from(text).length; // Unicode 字元數（使用者認知的「字」）
   const ulen = text.length; // UTF-16 單位：IG 的實際算法（一個 emoji 算 2 字），與排版工具一致
-  const tagCount = (text.match(/#[^\s#.,!?;:，。！？；：、]+/gu) || []).length;
+  const tagCount = (text.match(/(?:^|\s)#(?![0-9]+(?:\s|$))[^\s#.,!?;:，。！？；：、)\]}"']+/gu) || []).length;
   const rows: { name: string; value: number; limit: number | null; hint: string }[] = [
     { name: t(language, "總字數", "Total characters"), value: len, limit: null, hint: t(language, "含標點與空格", "Including punctuation and spaces") },
     { name: "IG 貼文", value: ulen, limit: 2200, hint: t(language, "超過會被截斷", "Gets cut off when exceeded") },
     { name: t(language, "IG 自介", "IG bio"), value: ulen, limit: 150, hint: t(language, "個人檔案簡介上限", "Profile bio limit") },
-    { name: "Hashtag", value: tagCount, limit: 30, hint: t(language, "只計算 # 開頭的詞", "Only counts words starting with #") },
+    { name: "Hashtag", value: tagCount, limit: 30, hint: t(language, "只計算半形 # 開頭的詞（全形＃在 IG 不會變標籤）", "Only halfwidth # tags count (fullwidth ＃ does not link on IG)") },
   ];
   return <><ToolIntro tool={tools.find((t) => t.id === "counter")!} language={language} />
     <div className="input-card">
@@ -992,7 +1000,7 @@ function HorrorTool({ copied, setCopied, language }: { copied: string; setCopied
       <input id="horror-input" className="large-input" value={text} onChange={(e) => setText(e.target.value)} placeholder={t(language, "萬聖節快樂", "Happy Halloween")} />
       <div style={{ marginTop: "12px", display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
         <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--muted)" }}>{t(language, "恐怖強度：", "Intensity:")}</span>
-        {levels.map((l) => <button key={l.id} onClick={() => setLevel(l.id)} style={{ minHeight: "44px", border: "1px solid var(--line)", background: level === l.id ? "var(--purple)" : "var(--canvas)", color: level === l.id ? "#fff" : "var(--ink)", borderRadius: "8px", padding: "8px 16px", fontSize: "14px", cursor: "pointer" }}>{l.name}</button>)}
+        {levels.map((l) => <button key={l.id} onClick={() => setLevel(l.id)} style={{ minHeight: "44px", border: "1px solid var(--line)", background: level === l.id ? "var(--purple)" : "var(--canvas)", color: level === l.id ? "var(--paper)" : "var(--ink)", borderRadius: "8px", padding: "8px 16px", fontSize: "14px", cursor: "pointer" }}>{l.name}</button>)}
         <button onClick={() => setNonce((n) => n + 1)} style={{ minHeight: "44px", border: "1px solid var(--line)", background: "var(--canvas)", color: "var(--purple)", borderRadius: "8px", padding: "8px 16px", fontSize: "14px", cursor: "pointer" }}>🎲 {t(language, "換一種", "Shuffle")}</button>
       </div>
     </div>
@@ -1022,7 +1030,7 @@ function LimbsTool({ copied, setCopied, language }: { copied: string; setCopied:
       <input id="limbs-input" className="large-input" value={text} onChange={(e) => setText(e.target.value)} placeholder={t(language, "加油", "Fighting")} />
       <div style={{ marginTop: "12px", display: "flex", gap: "8px", flexWrap: "wrap" }}>
         {[{ id: "perchar", name: t(language, "每字舉手", "Arms per char") }, { id: "whole", name: t(language, "整句擁抱", "Hug the sentence") }].map((s) => (
-          <button key={s.id} onClick={() => setStyle(s.id as any)} style={{ minHeight: "44px", border: "1px solid var(--line)", background: style === s.id ? "var(--purple)" : "var(--canvas)", color: style === s.id ? "#fff" : "var(--ink)", borderRadius: "8px", padding: "8px 16px", fontSize: "14px", cursor: "pointer" }}>{s.name}</button>
+          <button key={s.id} onClick={() => setStyle(s.id as any)} style={{ minHeight: "44px", border: "1px solid var(--line)", background: style === s.id ? "var(--purple)" : "var(--canvas)", color: style === s.id ? "var(--paper)" : "var(--ink)", borderRadius: "8px", padding: "8px 16px", fontSize: "14px", cursor: "pointer" }}>{s.name}</button>
         ))}
       </div>
     </div>
@@ -1069,8 +1077,6 @@ function LayoutTool({ copied, setCopied, language }: { copied: string; setCopied
   };
 
   const currentLimit = platformLimits[platform];
-  const isOverLimit = text.length > currentLimit.limit;
-  const isFolded = platform === "ig" && text.length > 125;
 
   const result = useMemo(() => {
     let raw = text;
@@ -1080,7 +1086,8 @@ function LayoutTool({ copied, setCopied, language }: { copied: string; setCopied
       raw = raw.replace(/([\u4e00-\u9fa5])(\p{Extended_Pictographic})/gu, "$1 $2");
       raw = raw.replace(/(\p{Extended_Pictographic})([\u4e00-\u9fa5])/gu, "$1 $2");
     }
-    const lines = raw.trim().split("\n").map((line) => line.replace(/\s+$/, "")).filter(Boolean);
+    const rawLines = raw.trim().split(/\r\n|\r|\n/).map((line) => line.replace(/\s+$/, ""));
+    const lines = spacing === "compact" ? rawLines : rawLines.filter(Boolean);
     let formatted = spacing === "spacious" ? lines.join("\n\n") : spacing === "list" ? lines.map((line, index) => index === 0 ? line : `・${line}`).join("\n") : lines.join("\n");
     if (!formatted) return "";
     const firstBreak = formatted.indexOf("\n");
@@ -1098,8 +1105,12 @@ function LayoutTool({ copied, setCopied, language }: { copied: string; setCopied
     return formatted;
   }, [cjkSpacing, decoration, spacing, style, text]);
 
+  // 上限看「複製出去的結果」字數，不是輸入（裝飾/隱形空行會讓結果更長）
+  const isOverLimit = result.length > currentLimit.limit;
+  const isFolded = platform === "ig" && result.length > 125;
+
   const insertTag = (tag: string) => {
-    setText((prev) => (prev ? `${prev}\n\n${tag}` : tag));
+    setText((prev) => (prev.includes(tag) ? prev : prev ? `${prev}\n\n${tag}` : tag));
   };
 
   return (
@@ -1160,7 +1171,7 @@ function LayoutTool({ copied, setCopied, language }: { copied: string; setCopied
           <span>{t(language, "自動補齊中英／Emoji 呼吸空格", "Auto-space CJK, English & Emoji")}</span>
         </label>
         <div className="layout-char-count">
-          <span className={isOverLimit ? "count-warning" : ""}>{text.length} / {`${currentLimit.limit} ${t(language, "字", "chars")}`}</span>
+          <span className={isOverLimit ? "count-warning" : ""}>{result.length} / {`${currentLimit.limit} ${t(language, "字（排版後）", "chars (formatted)")}`}</span>
           {isFolded && <span className="fold-tag">⚠️ {t(language, ">125字：IG 將在此處摺疊顯示「...更多」", ">125 chars: IG folds here")}</span>}
         </div>
       </div>
@@ -1257,7 +1268,7 @@ function NicknameTool({ copied, setCopied, language }: { copied: string; setCopi
   </div>
   {mode === "build" ? (
     <div className="generator-card">
-      <label>{t(language, "你的名字", "Your name")}<input value={seed} maxLength={12} onChange={(e) => setSeed(e.target.value)} placeholder={t(language, "例如：小安", "e.g. Mia")} /></label>
+      <label>{t(language, "你的名字", "Your name")}<input value={seed} maxLength={12} onChange={(e) => setSeed(e.target.value)} aria-label={t(language, "例如：小安", "e.g. Mia")} placeholder={t(language, "例如：小安", "e.g. Mia")} /></label>
       <div className="build-preview">
         <strong>{builtName}</strong>
         <button className="primary-button" onClick={() => copyText(builtName, setCopied)}>{copied === builtName ? t(language, "已複製 ✓", "Copied ✓") : t(language, "複製暱稱", "Copy name")}</button>
@@ -1273,7 +1284,7 @@ function NicknameTool({ copied, setCopied, language }: { copied: string; setCopi
       ))}
     </div>
   ) : (
-  <><div className="generator-card"><label>{t(language, "放入一個名字或關鍵字", "Enter a name or keyword")}<input value={seed} maxLength={12} onChange={(e) => setSeed(e.target.value)} placeholder={t(language, "例如：小安、咖啡、旅行", "e.g. Mia, coffee, travel")} /></label><label>{t(language, "要用在哪裡？", "Where to use?")}<div className="category-tabs left-tabs">{["遊戲", "社群", "公會"].map((name) => <button key={name} className={purpose === name ? "active" : ""} onClick={() => setPurpose(name)}>{t(language, name, purposeNames[name])}</button>)}</div></label><label>{t(language, "想要的風格", "Choose a style")}<div className="category-tabs left-tabs">{["日系清新", "可愛甜系", "極簡質感"].map((name) => <button key={name} className={style === name ? "active" : ""} onClick={() => setStyle(name)}>{t(language, name, styleNames[name])}</button>)}</div></label><button className="primary-button" onClick={() => setRound((x) => x + 1)}>↻ {t(language, "再產生一組", "Generate more")}</button></div><div className="nickname-grid">{results.map((name) => <button key={name} onClick={() => copyText(name, setCopied)}><strong>{name}</strong><span>{copied === name ? t(language, "已複製 ✓", "Copied ✓") : t(language, "複製", "Copy")}</span></button>)}</div></>
+  <><div className="generator-card"><label>{t(language, "放入一個名字或關鍵字", "Enter a name or keyword")}<input value={seed} maxLength={12} onChange={(e) => setSeed(e.target.value)} aria-label={t(language, "例如：小安、咖啡、旅行", "e.g. Mia, coffee, travel")} placeholder={t(language, "例如：小安、咖啡、旅行", "e.g. Mia, coffee, travel")} /></label><div><span>{t(language, "要用在哪裡？", "Where to use?")}</span><div className="category-tabs left-tabs">{["遊戲", "社群", "公會"].map((name) => <button key={name} className={purpose === name ? "active" : ""} onClick={() => setPurpose(name)}>{t(language, name, purposeNames[name])}</button>)}</div></div><div><span>{t(language, "想要的風格", "Choose a style")}</span><div className="category-tabs left-tabs">{["日系清新", "可愛甜系", "極簡質感"].map((name) => <button key={name} className={style === name ? "active" : ""} onClick={() => setStyle(name)}>{t(language, name, styleNames[name])}</button>)}</div></div><button className="primary-button" onClick={() => setRound((x) => x + 1)}>↻ {t(language, "再產生一組", "Generate more")}</button></div><div className="nickname-grid">{results.map((name) => <button key={name} onClick={() => copyText(name, setCopied)}><strong>{name}</strong><span>{copied === name ? t(language, "已複製 ✓", "Copied ✓") : t(language, "複製", "Copy")}</span></button>)}</div></>
   )}</>;
 }
 
@@ -1293,7 +1304,7 @@ function BlankTool({ copied, setCopied, language }: { copied: string; setCopied:
     <div className="blank-use-cases"><article><span>01</span><strong>{t(language, "IG 精選名稱", "Instagram highlight names")}</strong><p>{t(language, "讓精選動態只顯示封面，不顯示文字。", "Show only the cover without a visible label.")}</p></article><article><span>02</span><strong>{t(language, "遊戲空白暱稱", "Blank game names")}</strong><p>{t(language, "建立看起來沒有文字的名稱或加入隱形間距。", "Create a name that appears empty or add hidden spacing.")}</p></article><article><span>03</span><strong>{t(language, "社群空白行", "Blank lines in posts")}</strong><p>{t(language, "避免平台自動吃掉貼文中的段落空行。", "Keep paragraph spacing when platforms remove empty lines.")}</p></article></div>
     <div className="blank-workbench"><div className="blank-main"><div className="blank-type-list"><span className="field-title">1. {t(language, "選擇空白類型", "Choose a blank type")}</span>{blankTypes.map((item) => <button className={type === item.id ? "active" : ""} key={item.id} onClick={() => setType(item.id)}><span className="blank-swatch">{item.value}</span><span><strong>{t(language, item.name, item.nameEn)}</strong><small>{item.code} · {t(language, `適合 ${item.best}`, `Best for ${item.bestEn}`)}</small></span><i>{type === item.id ? "✓" : ""}</i></button>)}</div><div className="blank-count"><span className="field-title">2. {t(language, "選擇長度", "Choose a length")}</span><div className="blank-presets">{[1, 3, 5, 10].map((value) => <button className={count === value ? "active" : ""} key={value} onClick={() => setCount(value)}>{`${value} ${t(language, "個", "chars")}`}</button>)}</div><div className="stepper"><button onClick={() => setCount(Math.max(1, count - 1))}>−</button><strong>{count}</strong><button onClick={() => setCount(Math.min(30, count + 1))}>＋</button></div></div><button className="primary-button wide" onClick={() => copyText(blank, setCopied)}>{copied === blank ? t(language, "空白文字已複製 ✓", "Invisible text copied ✓") : t(language, `複製 ${count} 個${selectedType.name}`, `Copy ${count} ${selectedType.nameEn}`)}</button></div>
       <aside className="blank-guide"><span className="section-kicker">HOW TO USE</span><h2>{t(language, "使用方式", "How to use")}</h2><ol><li><span>1</span>{t(language, "選擇適合的平台類型", "Choose the best character type")}</li><li><span>2</span>{t(language, "按下「複製空白文字」", "Tap the copy button")}</li><li><span>3</span>{t(language, "到目標欄位長按貼上", "Paste it into your target field")}</li></ol><div className="blank-example"><small>{t(language, "使用範例", "Example")}</small><p>{t(language, "原本：小安", "Before: Mia")}</p><p>{t(language, "貼上後：小安", "After: Mia")}<span>{selectedType.value.repeat(3)}</span>{t(language, "日記", "Diary")}</p></div><p className="compatibility-note">{t(language, "提示：不同平台的過濾規則可能改變；如果第一種無效，可改用「段落空白」。", "Tip: Platform filters change. If the first type fails, try Paragraph blank instead.")}</p></aside></div>
-    <section className="blank-tester"><div><span className="section-kicker">PASTE TEST</span><h2>{t(language, "貼上測試區", "Paste test")}</h2><p>{t(language, "複製後貼到下方，游標有移動就代表空白字元存在。", "Paste below. If the cursor moves, the invisible characters are there.")}</p></div><input value={testText} onChange={(event) => setTestText(event.target.value)} placeholder={t(language, "在這裡貼上空白文字測試…", "Paste invisible text here to test…")} /><span>{`${Array.from(testText).length} ${t(language, "個字元", "characters")}`}</span></section></>;
+    <section className="blank-tester"><div><span className="section-kicker">PASTE TEST</span><h2>{t(language, "貼上測試區", "Paste test")}</h2><p>{t(language, "複製後貼到下方，游標有移動就代表空白字元存在。", "Paste below. If the cursor moves, the invisible characters are there.")}</p></div><input value={testText} onChange={(event) => setTestText(event.target.value)} aria-label={t(language, "在這裡貼上空白文字測試…", "Paste invisible text here to test…")} placeholder={t(language, "在這裡貼上空白文字測試…", "Paste invisible text here to test…")} /><span>{`${Array.from(testText).length} ${t(language, "個字元", "characters")}`}</span></section></>;
 }
 
 function BlankIdTool({ copied, setCopied, language }: { copied: string; setCopied: (v: string) => void; language: Language }) {
@@ -1341,7 +1352,7 @@ function BlankIdTool({ copied, setCopied, language }: { copied: string; setCopie
       <p className="compatibility-note">{t(language, "提示：各遊戲的過濾規則不同，被擋下就換「混合配方」再試一次。", "Tip: Game filters differ. If blocked, retry with the Mixed recipe.")}</p>
     </aside></div>
     <section className="blank-tester"><div><span className="section-kicker">PASTE TEST</span><h2>{t(language, "貼上測試區", "Paste test")}</h2><p>{t(language, "把複製的隱形名字貼到下方，字元數會顯示出來。", "Paste the generated name below; the character count will show.")}</p></div>
-      <input value={testName} onChange={(event) => setTestName(event.target.value)} placeholder={t(language, "在這裡貼上隱形名字測試…", "Paste the invisible name here to test…")} /><span>{`${Array.from(testName).length} ${t(language, "個字元", "characters")}`}</span></section>
+      <input value={testName} onChange={(event) => setTestName(event.target.value)} aria-label={t(language, "在這裡貼上隱形名字測試…", "Paste the invisible name here to test…")} placeholder={t(language, "在這裡貼上隱形名字測試…", "Paste the invisible name here to test…")} /><span>{`${Array.from(testName).length} ${t(language, "個字元", "characters")}`}</span></section>
   </>;
 }
 
@@ -1418,10 +1429,10 @@ function BioTool({ copied, setCopied, language }: { copied: string; setCopied: (
         </div>
 
         <div style={{ display: "grid", gap: "10px", marginBottom: "14px" }}>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t(language, "1. 姓名 / 稱呼 (例：An ✦)", "1. Name (e.g. An ✦)")} style={{ padding: "10px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", fontSize: "13px" }} />
-          <input value={tagline} onChange={(e) => setTagline(e.target.value)} placeholder={t(language, "2. 身份 / 定位 (例：☁️ Slow living)", "2. Role (e.g. ☁️ Slow living)")} style={{ padding: "10px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", fontSize: "13px" }} />
-          <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t(language, "3. 城市 / 標籤 (例：📍 Taipei, TW)", "3. Location (e.g. 📍 Taipei, TW)")} style={{ padding: "10px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", fontSize: "13px" }} />
-          <input value={cta} onChange={(e) => setCta(e.target.value)} placeholder={t(language, "4. 行動呼籲 / 連結提示 (例：👇🏼 Read more)", "4. Call to Action (e.g. 👇🏼 Read more)")} style={{ padding: "10px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", fontSize: "13px" }} />
+          <input value={name} onChange={(e) => setName(e.target.value)} aria-label={t(language, "1. 姓名 / 稱呼 (例：An ✦)", "1. Name (e.g. An ✦)")} placeholder={t(language, "1. 姓名 / 稱呼 (例：An ✦)", "1. Name (e.g. An ✦)")} style={{ padding: "10px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", fontSize: "13px" }} />
+          <input value={tagline} onChange={(e) => setTagline(e.target.value)} aria-label={t(language, "2. 身份 / 定位 (例：☁️ Slow living)", "2. Role (e.g. ☁️ Slow living)")} placeholder={t(language, "2. 身份 / 定位 (例：☁️ Slow living)", "2. Role (e.g. ☁️ Slow living)")} style={{ padding: "10px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", fontSize: "13px" }} />
+          <input value={location} onChange={(e) => setLocation(e.target.value)} aria-label={t(language, "3. 城市 / 標籤 (例：📍 Taipei, TW)", "3. Location (e.g. 📍 Taipei, TW)")} placeholder={t(language, "3. 城市 / 標籤 (例：📍 Taipei, TW)", "3. Location (e.g. 📍 Taipei, TW)")} style={{ padding: "10px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", fontSize: "13px" }} />
+          <input value={cta} onChange={(e) => setCta(e.target.value)} aria-label={t(language, "4. 行動呼籲 / 連結提示 (例：👇🏼 Read more)", "4. Call to Action (e.g. 👇🏼 Read more)")} placeholder={t(language, "4. 行動呼籲 / 連結提示 (例：👇🏼 Read more)", "4. Call to Action (e.g. 👇🏼 Read more)")} style={{ padding: "10px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", fontSize: "13px" }} />
         </div>
 
         <button className="primary-button wide" onClick={() => copyText(builtBio, setCopied)}>
@@ -1528,16 +1539,16 @@ function HookTool({ copied, setCopied, language }: { copied: string; setCopied: 
           type="text"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          placeholder={t(language, "例如：把心態放慢之後，工作效率反而變高了", "e.g. Slowing down increased my productivity")}
+          aria-label={t(language, "例如：把心態放慢之後，工作效率反而變高了", "e.g. Slowing down increased my productivity")} placeholder={t(language, "例如：把心態放慢之後，工作效率反而變高了", "e.g. Slowing down increased my productivity")}
           style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", color: "var(--ink)", fontSize: "14px", outline: "none", marginBottom: "12px" }}
         />
 
         <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-          <button onClick={() => setActiveCategory("all")} style={{ border: "1px solid var(--line)", background: activeCategory === "all" ? "var(--purple)" : "var(--paper)", color: activeCategory === "all" ? "#fff" : "var(--ink)", borderRadius: "8px", padding: "6px 12px", fontSize: "11px", cursor: "pointer", fontWeight: 650 }}>
+          <button onClick={() => setActiveCategory("all")} style={{ border: "1px solid var(--line)", background: activeCategory === "all" ? "var(--purple)" : "var(--paper)", color: activeCategory === "all" ? "var(--paper)" : "var(--ink)", borderRadius: "8px", padding: "6px 12px", fontSize: "11px", cursor: "pointer", fontWeight: 650 }}>
             全部分類 (All)
           </button>
           {hookCategories.map((cat) => (
-            <button key={cat.id} onClick={() => setActiveCategory(cat.id)} style={{ border: "1px solid var(--line)", background: activeCategory === cat.id ? "var(--purple)" : "var(--paper)", color: activeCategory === cat.id ? "#fff" : "var(--ink)", borderRadius: "8px", padding: "6px 12px", fontSize: "11px", cursor: "pointer", fontWeight: 650 }}>
+            <button key={cat.id} onClick={() => setActiveCategory(cat.id)} style={{ border: "1px solid var(--line)", background: activeCategory === cat.id ? "var(--purple)" : "var(--paper)", color: activeCategory === cat.id ? "var(--paper)" : "var(--ink)", borderRadius: "8px", padding: "6px 12px", fontSize: "11px", cursor: "pointer", fontWeight: 650 }}>
               {cat.name}
             </button>
           ))}
@@ -1601,7 +1612,7 @@ function TitleTool({ copied, setCopied, language }: { copied: string; setCopied:
           type="text"
           value={titleText}
           onChange={(e) => setTitleText(e.target.value)}
-          placeholder={t(language, "例如：MY DAILY LOG、今日社畜日記...", "e.g. MY DAILY LOG, WEEKEND VIBES...")}
+          aria-label={t(language, "例如：MY DAILY LOG、今日社畜日記...", "e.g. MY DAILY LOG, WEEKEND VIBES...")} placeholder={t(language, "例如：MY DAILY LOG、今日社畜日記...", "e.g. MY DAILY LOG, WEEKEND VIBES...")}
           style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", color: "var(--ink)", fontSize: "14px", outline: "none" }}
         />
       </div>
@@ -1668,7 +1679,7 @@ function CarouselModal({ text, language, onClose, onCopy }: { text: string; lang
   return (
     <div className="guide-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <section className="guide-modal" role="dialog" aria-modal="true" style={{ maxWidth: "600px" }}>
-        <button className="guide-close" onClick={onClose}>×</button>
+        <button className="guide-close" onClick={onClose} aria-label={t(language, "關閉", "Close")}>×</button>
         <div className="guide-hero">
           <span className="tool-icon">📑</span>
           <div>
@@ -1974,6 +1985,7 @@ function DealTool({ copied, setCopied, language }: { copied: string; setCopied: 
       {/* 產出預覽與一鍵複製 */}
       <div style={{ position: "relative" }}>
         <textarea
+          aria-label={t(language, "結果", "Result")}
           readOnly
           rows={10}
           value={generatedCopy}
@@ -1984,7 +1996,7 @@ function DealTool({ copied, setCopied, language }: { copied: string; setCopied: 
 
           <button
             onClick={handleCopy}
-            style={{ padding: "10px 20px", borderRadius: "10px", border: "none", background: "var(--purple)", color: "#ffffff", fontSize: "13px", fontWeight: 650, cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}
+            style={{ padding: "10px 20px", borderRadius: "10px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}
           >
             {copied === generatedCopy ? "已複製 ✓" : "一鍵複製爆單文案"}
           </button>
@@ -2119,7 +2131,7 @@ function SwipeFileTool({ copied, setCopied, language }: { copied: string; setCop
           <span style={{ fontSize: "12px", color: "var(--muted)" }}>可直接複製套用</span>
           <button
             onClick={() => handleCopy(selectedTemplate.template)}
-            style={{ padding: "10px 20px", borderRadius: "10px", border: "none", background: "var(--purple)", color: "#fff", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+            style={{ padding: "10px 20px", borderRadius: "10px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
           >
             {copied === selectedTemplate.template ? "已複製 ✓" : "一鍵複製爆款文案"}
           </button>
@@ -2246,7 +2258,7 @@ function LocalizeTool({ copied, setCopied, language }: { copied: string; setCopi
 
       <button
         onClick={handleConvert}
-        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "#fff", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
+        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "var(--paper)", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
       >
         ⚡ 一鍵轉為 100% 正統台灣繁體質感合規文案
       </button>
@@ -2258,6 +2270,7 @@ function LocalizeTool({ copied, setCopied, language }: { copied: string; setCopi
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>✓ 轉換完成：已完全消除大陸支語與法規罰款雷區</span>
           </div>
           <textarea
+            aria-label={t(language, "結果", "Result")}
             readOnly
             rows={5}
             value={output}
@@ -2267,7 +2280,7 @@ function LocalizeTool({ copied, setCopied, language }: { copied: string; setCopi
             <span style={{ fontSize: "12px", color: "var(--muted)" }}>台灣正體與合規文案</span>
             <button
               onClick={handleCopy}
-              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "#fff", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
             >
               {copied === output ? "已複製 ✓" : "一鍵複製合規文案"}
             </button>
@@ -2306,12 +2319,15 @@ function SubtitleTwTool({ copied, setCopied, language }: { copied: string; setCo
 
   const detection = useMemo(() => detectSubtitles(input), [input]);
 
+  const [emptyHint, setEmptyHint] = useState(false);
   const handleConvert = () => {
     if (!input.trim()) {
       setOutput("");
       setLastResult(null);
+      setEmptyHint(true);
       return;
     }
+    setEmptyHint(false);
     const result = convertSubtitles(input);
     setLastResult(result);
     setOutput(result.output);
@@ -2360,28 +2376,29 @@ function SubtitleTwTool({ copied, setCopied, language }: { copied: string; setCo
           <label style={{ fontSize: "12px", color: "var(--ink)", fontWeight: 600 }}>
             {t(language, "貼上字幕內容，或開啟 .srt／.txt 檔案：", "Paste subtitle content, or open an .srt / .txt file:")}
           </label>
-          <label style={{ fontSize: "12px", fontWeight: 650, color: "var(--purple)", cursor: "pointer" }}>
+          <label className="file-open-label" style={{ fontSize: "12px", fontWeight: 650, color: "var(--purple)", cursor: "pointer", minHeight: "44px", display: "inline-flex", alignItems: "center" }}>
             {t(language, "開啟檔案", "Open file")}
-            <input type="file" accept=".srt,.txt,text/plain" style={{ display: "none" }} onChange={(e) => handleFile(e.target.files?.[0])} />
+            <input type="file" accept=".srt,.txt,text/plain" className="visually-hidden-input" onChange={(e) => handleFile(e.target.files?.[0])} />
           </label>
         </div>
         <textarea
           rows={9}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={t(language, "貼上 SRT 字幕或文字…", "Paste SRT subtitles or text...")}
+          aria-label={t(language, "貼上 SRT 字幕或文字…", "Paste SRT subtitles or text...")} placeholder={t(language, "貼上 SRT 字幕或文字…", "Paste SRT subtitles or text...")}
           style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "13px", color: "var(--ink)", lineHeight: 1.6, fontFamily: "ui-monospace, monospace" }}
         />
       </div>
 
       <button
         onClick={handleConvert}
-        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "#fff", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
+        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "var(--paper)", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
       >
         {t(language, "開始校正", "Convert")}
       </button>
 
-      {!!output && lastResult && (
+      {emptyHint && <p role="status" style={{ fontSize: "13px", color: "var(--muted)", marginBottom: "12px" }}>{t(language, "請先貼上內容再去重。", "Paste some content first.")}</p>}
+      {lastResult !== null && (
         <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>
@@ -2398,6 +2415,7 @@ function SubtitleTwTool({ copied, setCopied, language }: { copied: string; setCo
             </div>
           )}
           <textarea
+            aria-label={t(language, "結果", "Result")}
             readOnly
             rows={9}
             value={output}
@@ -2412,7 +2430,7 @@ function SubtitleTwTool({ copied, setCopied, language }: { copied: string; setCo
             </button>
             <button
               onClick={() => downloadTextFile(`subtitle-tw.${ext}`, output)}
-              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "#fff", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
             >
               {t(language, `下載 .${ext}`, `Download .${ext}`)}
             </button>
@@ -2431,12 +2449,15 @@ function TypesetTool({ copied, setCopied, language }: { copied: string; setCopie
   const [output, setOutput] = useState("");
   const [lastResult, setLastResult] = useState<ReturnType<typeof fixTypesetting> | null>(null);
 
+  const [emptyHint, setEmptyHint] = useState(false);
   const handleConvert = () => {
     if (!input.trim()) {
       setOutput("");
       setLastResult(null);
+      setEmptyHint(true);
       return;
     }
+    setEmptyHint(false);
     const result = fixTypesetting(input);
     setLastResult(result);
     setOutput(result.output);
@@ -2462,19 +2483,20 @@ function TypesetTool({ copied, setCopied, language }: { copied: string; setCopie
           rows={8}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={t(language, "貼上文字…", "Paste text...")}
+          aria-label={t(language, "貼上文字…", "Paste text...")} placeholder={t(language, "貼上文字…", "Paste text...")}
           style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "13px", color: "var(--ink)", lineHeight: 1.6 }}
         />
       </div>
 
       <button
         onClick={handleConvert}
-        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "#fff", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
+        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "var(--paper)", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
       >
         {t(language, "開始校正", "Fix typesetting")}
       </button>
 
-      {!!output && lastResult && (
+      {emptyHint && <p role="status" style={{ fontSize: "13px", color: "var(--muted)", marginBottom: "12px" }}>{t(language, "請先貼上內容再去重。", "Paste some content first.")}</p>}
+      {lastResult !== null && (
         <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>
@@ -2493,6 +2515,7 @@ function TypesetTool({ copied, setCopied, language }: { copied: string; setCopie
             </div>
           )}
           <textarea
+            aria-label={t(language, "結果", "Result")}
             readOnly
             rows={8}
             value={output}
@@ -2507,7 +2530,7 @@ function TypesetTool({ copied, setCopied, language }: { copied: string; setCopie
             </button>
             <button
               onClick={() => copyText(output, setCopied, "typeset")}
-              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "#fff", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
             >
               {copied === output ? t(language, "已複製 ✓", "Copied ✓") : t(language, "複製結果", "Copy result")}
             </button>
@@ -2600,14 +2623,14 @@ function DeaiTool({ copied, setCopied, language }: { copied: string; setCopied: 
           rows={8}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={t(language, "貼上文字…", "Paste text...")}
+          aria-label={t(language, "貼上文字…", "Paste text...")} placeholder={t(language, "貼上文字…", "Paste text...")}
           style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "13px", color: "var(--ink)", lineHeight: 1.6 }}
         />
       </div>
 
       <button
         onClick={handleCheck}
-        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "#fff", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
+        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "var(--paper)", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
       >
         {t(language, "開始檢查", "Check AI flavor")}
       </button>
@@ -2690,7 +2713,7 @@ function DeaiTool({ copied, setCopied, language }: { copied: string; setCopied: 
                 </button>
                 <button
                   onClick={() => copyText(result.cleaned, setCopied, "deai")}
-                  style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "#fff", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+                  style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
                 >
                   {copied === result.cleaned ? t(language, "已複製 ✓", "Copied ✓") : t(language, "複製結果", "Copy result")}
                 </button>
@@ -2712,12 +2735,15 @@ function TranscriptTool({ copied, setCopied, language }: { copied: string; setCo
   const [output, setOutput] = useState("");
   const [lastResult, setLastResult] = useState<ReturnType<typeof cleanTranscript> | null>(null);
 
+  const [emptyHint, setEmptyHint] = useState(false);
   const handleConvert = () => {
     if (!input.trim()) {
       setOutput("");
       setLastResult(null);
+      setEmptyHint(true);
       return;
     }
+    setEmptyHint(false);
     const result = cleanTranscript(input);
     setLastResult(result);
     setOutput(result.output);
@@ -2749,19 +2775,20 @@ function TranscriptTool({ copied, setCopied, language }: { copied: string; setCo
           rows={8}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={t(language, "貼上逐字稿…", "Paste transcript...")}
+          aria-label={t(language, "貼上逐字稿…", "Paste transcript...")} placeholder={t(language, "貼上逐字稿…", "Paste transcript...")}
           style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "13px", color: "var(--ink)", lineHeight: 1.6 }}
         />
       </div>
 
       <button
         onClick={handleConvert}
-        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "#fff", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
+        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "var(--paper)", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
       >
         {t(language, "開始清理", "Clean transcript")}
       </button>
 
-      {!!output && lastResult && (
+      {emptyHint && <p role="status" style={{ fontSize: "13px", color: "var(--muted)", marginBottom: "12px" }}>{t(language, "請先貼上內容再去重。", "Paste some content first.")}</p>}
+      {lastResult !== null && (
         <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>
@@ -2778,6 +2805,7 @@ function TranscriptTool({ copied, setCopied, language }: { copied: string; setCo
             </div>
           )}
           <textarea
+            aria-label={t(language, "結果", "Result")}
             readOnly
             rows={8}
             value={output}
@@ -2792,7 +2820,7 @@ function TranscriptTool({ copied, setCopied, language }: { copied: string; setCo
             </button>
             <button
               onClick={() => copyText(output, setCopied, "transcript")}
-              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "#fff", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
             >
               {copied === output ? t(language, "已複製 ✓", "Copied ✓") : t(language, "複製結果", "Copy result")}
             </button>
@@ -2810,12 +2838,15 @@ function DedupTool({ copied, setCopied, language }: { copied: string; setCopied:
   const [trimWs, setTrimWs] = useState(false);
   const [lastResult, setLastResult] = useState<ReturnType<typeof dedupLines> | null>(null);
 
+  const [emptyHint, setEmptyHint] = useState(false);
   const handleConvert = () => {
     if (!input.trim()) {
       setOutput("");
       setLastResult(null);
+      setEmptyHint(true);
       return;
     }
+    setEmptyHint(false);
     const result = dedupLines(input, { ignoreCase, trim: trimWs });
     setLastResult(result);
     setOutput(result.output);
@@ -2840,10 +2871,11 @@ function DedupTool({ copied, setCopied, language }: { copied: string; setCopied:
       </div>
 
       <div style={{ marginBottom: "12px" }}>
-        <label style={{ fontSize: "12px", color: "var(--ink)", fontWeight: 600, display: "block", marginBottom: "6px" }}>
+        <label htmlFor="dedup-input" style={{ fontSize: "12px", color: "var(--ink)", fontWeight: 600, display: "block", marginBottom: "6px" }}>
           {t(language, "貼上清單或文本（每行一筆）：", "Paste your list or text (one item per line):")}
         </label>
         <textarea
+          id="dedup-input"
           rows={8}
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -2865,12 +2897,13 @@ function DedupTool({ copied, setCopied, language }: { copied: string; setCopied:
 
       <button
         onClick={handleConvert}
-        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "#fff", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
+        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "var(--paper)", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
       >
         {t(language, "一鍵去重", "Remove duplicates")}
       </button>
 
-      {!!output && lastResult && (
+      {emptyHint && <p role="status" style={{ fontSize: "13px", color: "var(--muted)", marginBottom: "12px" }}>{t(language, "請先貼上內容再去重。", "Paste some content first.")}</p>}
+      {lastResult !== null && (
         <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
             <span style={{ fontSize: "12px", fontWeight: 700, color: "#16a34a" }}>
@@ -2878,6 +2911,7 @@ function DedupTool({ copied, setCopied, language }: { copied: string; setCopied:
             </span>
           </div>
           <textarea
+            aria-label={t(language, "結果", "Result")}
             readOnly
             rows={8}
             value={output}
@@ -2892,7 +2926,7 @@ function DedupTool({ copied, setCopied, language }: { copied: string; setCopied:
             </button>
             <button
               onClick={() => copyText(output, setCopied, "dedup")}
-              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "#fff", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+              style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
             >
               {copied === output ? t(language, "已複製 ✓", "Copied ✓") : t(language, "複製結果", "Copy result")}
             </button>
@@ -3244,7 +3278,7 @@ function AIPostTool({ copied, setCopied, language, selectTool }: { copied: strin
               style={{
                 border: "1px solid var(--line)",
                 background: selectedTone === tItem.id ? "var(--purple)" : "var(--paper)",
-                color: selectedTone === tItem.id ? "#fff" : "var(--ink)",
+                color: selectedTone === tItem.id ? "var(--paper)" : "var(--ink)",
                 borderRadius: "10px",
                 padding: "8px 12px",
                 fontSize: "12px",
@@ -3267,7 +3301,7 @@ function AIPostTool({ copied, setCopied, language, selectTool }: { copied: strin
         <textarea
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
-          placeholder={t(language, "例如：極簡涼感風扇開箱、大安區古宅咖啡廳探店、或是想聊聊的心情...", "e.g. Minimalist cooling fan unboxing, vintage cafe log, or a thought to share...")}
+          aria-label={t(language, "例如：極簡涼感風扇開箱、大安區古宅咖啡廳探店、或是想聊聊的心情...", "e.g. Minimalist cooling fan unboxing, vintage cafe log, or a thought to share...")} placeholder={t(language, "例如：極簡涼感風扇開箱、大安區古宅咖啡廳探店、或是想聊聊的心情...", "e.g. Minimalist cooling fan unboxing, vintage cafe log, or a thought to share...")}
           rows={4}
           style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", color: "var(--ink)", fontSize: "13px", lineHeight: 1.5, resize: "vertical", outline: "none", marginBottom: "12px" }}
         />
@@ -3309,6 +3343,7 @@ function AIPostTool({ copied, setCopied, language, selectTool }: { copied: strin
           <button
             type="button"
             onClick={() => setPersonaOpen(!personaOpen)}
+            aria-expanded={personaOpen}
             style={{ border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", borderRadius: "8px", padding: "5px 10px", fontSize: "11px", cursor: "pointer", fontWeight: 600 }}
           >
             {personaOpen ? t(language, "收合設定", "Collapse") : t(language, "⚙️ 設定品牌聲線", "⚙️ Configure")}
@@ -3482,7 +3517,7 @@ function BrandLogo() {
   return (
     <svg width="38" height="38" viewBox="0 0 128 128" style={{ borderRadius: "10px", flexShrink: 0, display: "block" }}>
       <rect width="128" height="128" rx="28" fill="#6e56cf" />
-      <text x="64" y="86" textAnchor="middle" fontFamily="'Noto Sans TC', system-ui, sans-serif" fontWeight="900" fontSize="64" fill="#ffffff">字</text>
+      <text x="64" y="86" textAnchor="middle" fontFamily="'Noto Sans TC', system-ui, sans-serif" fontWeight="900" fontSize="64" fill="var(--paper)">字</text>
       <path d="M 96 24 Q 96 32 104 32 Q 96 32 96 40 Q 96 32 88 32 Q 96 32 96 24 Z" fill="#e5e5ea" />
     </svg>
   );
@@ -3549,7 +3584,7 @@ function BopomofoTool({ copied, setCopied, language }: { copied: string; setCopi
             <button
               key={item.id}
               onClick={() => item.set(!item.on)}
-              style={{ border: "1px solid var(--line)", background: item.on ? "var(--purple)" : "var(--canvas)", color: item.on ? "#fff" : "var(--ink)", borderRadius: "6px", padding: "4px 10px", fontSize: "11px", cursor: "pointer" }}
+              style={{ border: "1px solid var(--line)", background: item.on ? "var(--purple)" : "var(--canvas)", color: item.on ? "var(--paper)" : "var(--ink)", borderRadius: "6px", padding: "4px 10px", fontSize: "11px", cursor: "pointer" }}
             >{item.on ? "✓ " : ""}{item.label}</button>
           ))}
         </div>
@@ -3765,6 +3800,7 @@ export default function App() {
           className={`mobile-menu-trigger ${mobileMenuOpen ? "active" : ""}`}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={t(language, "開關選單", "Toggle menu")}
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? "✕" : "☰"}
         </button>
@@ -3777,7 +3813,7 @@ export default function App() {
         <div className="mobile-drawer-sheet" onClick={(e) => e.stopPropagation()}>
           <div className="mobile-drawer-header">
             <span>{t(language, "系統選單與設定", "Menu & Settings")}</span>
-            <button onClick={() => setMobileMenuOpen(false)}>✕</button>
+            <button onClick={() => setMobileMenuOpen(false)} aria-label={t(language, "關閉選單", "Close menu")}>✕</button>
           </div>
 
           <div className="mobile-drawer-section">
@@ -3851,7 +3887,7 @@ export default function App() {
                       <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         <strong>{t(language, tool.name, tool.nameEn)}</strong>
                         {(tool.id === "layout" || tool.id === "localize" || tool.id === "bio") && (
-                          <span style={{ fontSize: "10px", fontWeight: 700, color: "#fff", background: "var(--purple)", borderRadius: "999px", padding: "2px 7px", whiteSpace: "nowrap" }}>✨ AI</span>
+                          <span style={{ fontSize: "10px", fontWeight: 700, color: "var(--paper)", background: "var(--purple)", borderRadius: "999px", padding: "2px 7px", whiteSpace: "nowrap" }}>✨ AI</span>
                         )}
                       </span>
                       <small>{t(language, tool.short, tool.shortEn)}</small>

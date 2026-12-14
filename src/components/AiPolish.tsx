@@ -165,7 +165,7 @@ export default function AiPolish({ text, onApply, language = "zh-TW" }: Props) {
                   <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--muted)", letterSpacing: "0.04em" }}>{v.label}</span>
                   <button
                     onClick={() => apply(v)}
-                    style={{ padding: "6px 14px", borderRadius: "8px", border: "none", background: appliedKey === v.key ? "#16a34a" : "var(--purple)", color: "#fff", fontSize: "12px", fontWeight: 650, cursor: "pointer" }}
+                    style={{ padding: "6px 14px", borderRadius: "8px", border: "none", background: appliedKey === v.key ? "#16a34a" : "var(--purple)", color: "var(--paper)", fontSize: "12px", fontWeight: 650, cursor: "pointer" }}
                   >
                     {appliedKey === v.key ? (zh ? "已套用 ✓" : "Applied ✓") : zh ? "套用" : "Apply"}
                   </button>

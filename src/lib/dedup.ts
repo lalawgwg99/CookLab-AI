@@ -32,8 +32,11 @@ export function dedupLines(input: string, options: DedupOptions): DedupResult {
     seen.add(key);
     out.push(cleaned);
   }
+  let output = out.join("\n");
+  // 結尾換行如實反映（連續空行已去重為一個）：原文以換行結尾、輸出沒有就補回
+  if (/[\r\n]$/.test(input) && output && !output.endsWith("\n")) output += "\n";
   return {
-    output: out.join("\n"),
+    output,
     originalLines: lines.length,
     resultLines: out.length,
     removedLines: lines.length - out.length,

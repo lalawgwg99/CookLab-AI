@@ -3,7 +3,7 @@
 :root {
   --ink: #1d1d1f;
   --muted: #6e6e73;
-  --subtle: #86868b;
+  --subtle: #6e6e73;
   --line: #e5e5ea;
   --paper: #ffffff;
   --canvas: #f5f5f7;
@@ -50,7 +50,7 @@
 [data-theme="light"] {
   --ink: #1d1d1f;
   --muted: #6e6e73;
-  --subtle: #86868b;
+  --subtle: #6e6e73;
   --line: #e5e5ea;
   --paper: #ffffff;
   --canvas: #f5f5f7;
@@ -303,10 +303,10 @@ kbd { border: 1px solid var(--line); background: var(--canvas); color: var(--mut
 .symbol-category-nav button.active {
   background: var(--purple);
   border-color: var(--purple);
-  color: white;
+  color: var(--paper);
   font-weight: 600;
 }
-.symbol-category-nav button.active small { color: rgba(255, 255, 255, 0.8); }
+.symbol-category-nav button.active small { color: var(--paper); opacity: 0.85; }
 
 .symbol-sections, .personal-symbols { display: grid; gap: 28px; }
 .personal-symbols { margin-bottom: 32px; }
@@ -353,15 +353,16 @@ kbd { border: 1px solid var(--line); background: var(--canvas); color: var(--mut
 .symbol-card:hover .symbol-cell span {
   transform: scale(1.15);
 }
-.symbol-card:hover .symbol-favorite, .symbol-favorite.saved { opacity: 1; }
+.symbol-card:hover .symbol-favorite, .symbol-card:focus-within .symbol-favorite, .symbol-favorite.saved { opacity: 1; }
 .symbol-cell span { font-size: 22px; line-height: 1; transition: transform 0.12s ease; }
 .symbol-cell small { color: var(--subtle); font-size: 8px; letter-spacing: 0.05em; min-height: 8px; }
 .symbol-favorite {
   position: absolute;
-  right: 2px;
-  top: 2px;
-  width: 22px;
-  height: 22px;
+  right: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0 4px 22px 22px;
   border: 0;
   background: transparent;
   color: var(--subtle);
@@ -497,10 +498,6 @@ kbd { border: 1px solid var(--line); background: var(--canvas); color: var(--mut
 }
 .input-card textarea:focus {
   box-shadow: 0 0 0 2px var(--purple);
-}
-  line-height: 1.7;
-  font-size: 14px;
-  color: var(--ink);
 }
 .result-card { background: var(--purple-soft); border-color: transparent; }
 .preview-text {
@@ -1093,7 +1090,7 @@ footer small { text-align: right; color: var(--subtle); }
 
 /* iOS Safari 自動縮放修正：輸入框字級 <16px 會觸發畫面放大，手機版統一 16px */
 @media (max-width: 768px) {
-  input[type="text"], input[type="search"], input[type="number"], textarea, select {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select {
     font-size: 16px !important;
   }
 }
@@ -1144,7 +1141,7 @@ footer small { text-align: right; color: var(--subtle); }
 .build-preview strong { font-size: 20px; }
 .slot-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .slot-options button { width: 36px; height: 36px; font-size: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; }
-.slot-options button.active { border-color: var(--purple); background: var(--purple); color: #fff; }
+.slot-options button.active { border-color: var(--purple); background: var(--purple); color: var(--paper); }
 
 /* 空白ID產生器：手機版疏鬆排版 */
 .blank-type-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
@@ -1159,7 +1156,7 @@ footer small { text-align: right; color: var(--subtle); }
 .blank-count .field-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: block; }
 .blank-presets { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
 .blank-presets button { padding: 10px 18px; font-size: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); cursor: pointer; }
-.blank-presets button.active { border-color: var(--purple); background: var(--purple); color: #fff; }
+.blank-presets button.active { border-color: var(--purple); background: var(--purple); color: var(--paper); }
 .stepper { display: inline-flex; align-items: center; gap: 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
 .stepper button { width: 36px; height: 36px; font-size: 18px; border: none; border-radius: 8px; background: var(--canvas); cursor: pointer; }
 .stepper strong { font-size: 16px; min-width: 24px; text-align: center; }
@@ -1228,7 +1225,7 @@ footer small { text-align: right; color: var(--subtle); }
 
 /* ===== 恐怖文字／手腳文字說明盒（2026-10-12 補：f11118f 只寫了 markup，樣式從缺）===== */
 .blank-explainer { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); }
-.explainer-icon { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--purple); color: #fff; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.explainer-icon { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--purple); color: var(--paper); font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .blank-explainer h2 { font-size: 14px; margin: 0 0 6px; color: var(--ink); }
 .blank-explainer p { font-size: 13px; line-height: 1.7; color: var(--muted); margin: 0; }
 
@@ -1315,4 +1312,19 @@ footer small { text-align: right; color: var(--subtle); }
   .history-item { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 12px 2px; }
   .guide-steps { grid-template-columns: 1fr; }
   .guide-steps article { border: 0; background: transparent; padding: 8px 0; }
+}
+
+/* 2026-12-14 稽核：鍵盤焦點、減少動態、檔案鈕、手機觸控目標 */
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+.visually-hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.file-open-label:focus-within { outline: 2px solid var(--purple); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 768px) {
+  .symbol-category-nav button, .stepper button, .slot-options button, .layout-tag-btn,
+  .segmented-control button, .guide-close, .text-button, .share-category, .heart-button {
+    min-height: 44px;
+  }
+  .stepper button, .slot-options button, .guide-close, .heart-button { min-width: 44px; }
 }

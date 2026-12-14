@@ -31,64 +31,69 @@ whitespace: number;
 
 /** pangu：CJK 與英數字之間補空格 */
 function panguLine(line: string, counts: Counts): string {
-let out = "";
+// 用陣列＋prev 變數，避免 out[out.length-1] 讓 V8 每字攤平 cons-string（10 萬字單行 O(n²) 凍結）
+const parts: string[] = [];
+let prev: string | undefined;
 for (let i = 0; i < line.length; i++) {
 const ch = line[i];
-const prev = out[out.length - 1];
 if (prev && ((CJK_RE.test(prev) && isAlnum(ch)) || (isAlnum(prev) && CJK_RE.test(ch)))) {
-out += " ";
+parts.push(" ");
 counts.pangu += 1;
 }
-out += ch;
+parts.push(ch);
+prev = ch;
 }
-return out;
+return parts.join("");
 }
 
 /** 標點：中文語境半形轉全形（逐字掃描，用前後文判斷） */
 function punctLine(line: string, counts: Counts): string {
-let out = "";
+const parts: string[] = [];
+let prev: string | undefined;
+const push = (v: string) => { parts.push(v); prev = v[v.length - 1]; };
 let i = 0;
 while (i < line.length) {
 const ch = line[i];
-const prev = out[out.length - 1];
 const next = line[i + 1];
-const nextNonSpace = line.slice(i + 1).match(/\S/)?.[0];
+let nextNonSpace: string | undefined;
+if (ch === "," || ch === ";" || ch === "?") { for (let j = i + 1; j < line.length; j++) { if (!/\s/.test(line[j])) { nextNonSpace = line[j]; break; } } }
 
 // 省略號...（前文是中文語境才轉）
 if (ch === "." && next === "." && line[i + 2] === "." && isCjkContext(prev)) {
-out += "……";
+push("……");
 counts.punct += 1;
 i += 3;
 continue;
 }
 if (ch === "," && (isCjkContext(prev) || isCjkContext(nextNonSpace))) {
-out += "，"; counts.punct += 1; i += 1; continue;
+push("，"); counts.punct += 1; i += 1; continue;
 }
 if (ch === ";" && (isCjkContext(prev) || isCjkContext(nextNonSpace))) {
-out += "；"; counts.punct += 1; i += 1; continue;
+push("；"); counts.punct += 1; i += 1; continue;
 }
 if (ch === ":" && isCjkContext(prev)) {
-out += "："; counts.punct += 1; i += 1; continue;
+push("："); counts.punct += 1; i += 1; continue;
 }
 if (ch === "?" && (isCjkContext(prev) || isCjkContext(nextNonSpace))) {
-out += "？"; counts.punct += 1; i += 1; continue;
+push("？"); counts.punct += 1; i += 1; continue;
 }
 if (ch === "!" && (isCjkContext(prev) || isCjkContext(nextNonSpace))) {
-out += "！"; counts.punct += 1; i += 1; continue;
+push("！"); counts.punct += 1; i += 1; continue;
 }
 // 句點：前文中文、後文不是英數字（避開小數、網域、縮寫、英文句）
 if (ch === "." && isCjkContext(prev) &&!isAlnum(next)) {
-out += "。"; counts.punct += 1; i += 1; continue;
+push("。"); counts.punct += 1; i += 1; continue;
 }
 if (ch === "(" && (isCjkContext(next) || isCjkContext(prev))) {
-out += "（"; counts.punct += 1; i += 1; continue;
+push("（"); counts.punct += 1; i += 1; continue;
 }
 if (ch === ")" && (isCjkContext(prev) || isCjkContext(next))) {
-out += "）"; counts.punct += 1; i += 1; continue;
+push("）"); counts.punct += 1; i += 1; continue;
 }
-out += ch;
+push(ch);
 i += 1;
 }
+let out = parts.join("");
 // 引號配對：內容或外側含中文才換成「」『』
 out = out.replace(/"([^"\n]*)"/g, (m, inner: string, offset: number, whole: string) => {
 const before = whole[offset - 1];
@@ -152,9 +157,14 @@ function processLine(line: string, counts: Counts): string {
 if (CODE_LINE_RE.test(line)) return line;
 // 保護行內程式碼
 const spans: string[] = [];
+// 哨兵選原文沒出現的 PUA 字元，避免使用者原文的 \uE0000\uE001 被誤還原
+let sentinel = 0xe000;
+while (line.includes(String.fromCharCode(sentinel)) || line.includes(String.fromCharCode(sentinel + 1))) sentinel += 2;
+const open = String.fromCharCode(sentinel);
+const close = String.fromCharCode(sentinel + 1);
 let protectedLine = line.replace(INLINE_CODE_RE, (m) => {
 spans.push(m);
-return `\uE000${spans.length - 1}\uE001`;
+return `${open}${spans.length - 1}${close}`;
 });
 protectedLine = whitespaceLine(protectedLine, counts);
 protectedLine = panguLine(protectedLine, counts);
@@ -162,7 +172,7 @@ protectedLine = punctLine(protectedLine, counts);
 // 標點轉全形後再清一次：半形標點旁的空格在轉換前清不到
 protectedLine = whitespaceLine(protectedLine, counts);
 // 還原程式碼
-protectedLine = protectedLine.replace(/\uE000(\d+)\uE001/g, (m, idx: string) => spans[Number(idx)]?? m);
+protectedLine = protectedLine.replace(new RegExp(`${open}(\\d+)${close}`, "g"), (m, idx: string) => spans[Number(idx)] ?? m);
 return protectedLine;
 }
 

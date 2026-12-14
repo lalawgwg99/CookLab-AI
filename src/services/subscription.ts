@@ -7,7 +7,10 @@
 const keyFor = (date: string) => `textlab.ai_usage.${date}`;
 
 export function todayKey(): string {
-  return new Date().toISOString().slice(0, 10);
+  // 本地日期（UTC 會讓台北凌晨 0–8 點記到前一天）
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 /** How many AI generations this browser has done today. Never throws. */
