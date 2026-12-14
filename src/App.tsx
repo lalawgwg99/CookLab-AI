@@ -10,11 +10,9 @@ import { fixTypesetting } from "./lib/typeset";
 import { analyzeDeai, scoreBand } from "./lib/deai";
 import { cleanTranscript } from "./lib/transcript";
 import { dedupLines } from "./lib/dedup";
-import AiPolish from "./components/AiPolish";
 import AffiliateShelf from "./components/AffiliateShelf";
-import FloatingAssistant from "./components/FloatingAssistant";
 
-type ToolId = "layout" | "ai" | "deal" | "swipe" | "localize" | "subtitle-tw" | "typeset" | "deai" | "transcript" | "dedup" | "hook" | "title" | "bio" | "symbols" | "emoji" | "kaomoji" | "fonts" | "bopomofo" | "blank" | "blank-id" | "nickname" | "counter" | "horror" | "limbs";
+type ToolId = "layout" | "deal" | "swipe" | "localize" | "subtitle-tw" | "typeset" | "deai" | "transcript" | "dedup" | "hook" | "title" | "bio" | "symbols" | "emoji" | "kaomoji" | "fonts" | "bopomofo" | "blank" | "blank-id" | "nickname" | "counter" | "horror" | "limbs";
 type Language = "zh-TW" | "en";
 type ThemeMode = "system" | "light" | "dark";
 
@@ -51,7 +49,6 @@ const tools: Tool[] = [
   { id: "transcript", name: "逐字稿清理器", nameEn: "Transcript Cleaner", short: "去贅詞・分段・補標點", shortEn: "Remove fillers & reflow", icon: "稿" },
   { id: "dedup", name: "刪除重複行", nameEn: "Remove Duplicate Lines", short: "文字去重・一鍵刪重複行", shortEn: "Dedup lines, keep first occurrence", icon: "重" },
   { id: "deal", name: "電商開團爆單機", nameEn: "Group-Buy Deal Studio", short: "團購帶貨與防客訴規格", shortEn: "High-converting sales copy", icon: "🛒" },
-  { id: "ai", name: "AI 發文助手", nameEn: "AI Post Assistant", short: "智慧生成社群貼文", shortEn: "Social copywriting assistant", icon: "🪄" },
   { id: "hook", name: "爆款 Hook 產生器", nameEn: "Viral Hook Studio", short: "吸引點擊的開頭第一句", shortEn: "Caption hook formulas", icon: "⚡" },
   { id: "title", name: "風格花邊標題", nameEn: "Title Frame Studio", short: "日系風格標題邊框", shortEn: "Aesthetic header frames", icon: "✦" },
   { id: "bio", name: "個人檔案 Bio", nameEn: "Bio Designer", short: "IG / Threads 簡介排版", shortEn: "Profile intro builder", icon: "📇" },
@@ -495,9 +492,7 @@ function fallbackCopy(value: string, done: (ok: boolean) => void) {
 }
 
 function ToolIntro({ tool, language }: { tool: Tool; language: Language }) {
-  const privacyNote = tool.id === "ai"
-    ? t(language, "輸入想法，整理成可直接發布的社群貼文。", "Turn an idea into a ready-to-post social caption.")
-    : t(language, tool.short, tool.shortEn);
+  const privacyNote = t(language, tool.short, tool.shortEn);
   return <div className="tool-heading">
     <span className="tool-icon hero-icon">{tool.icon}</span>
     <div><h1>{t(language, tool.name, tool.nameEn)}</h1><p>{privacyNote}</p></div>
@@ -506,17 +501,16 @@ function ToolIntro({ tool, language }: { tool: Tool; language: Language }) {
 
 /** 工具間導流（學韓國 SNS Keyboard）：相關工具交叉連結 */
 const RELATED_TOOLS: Record<string, string[]> = {
-  layout: ["ai", "hook", "blank", "counter"],
-  swipe: ["hook", "ai", "deal"],
-  localize: ["ai", "layout", "subtitle-tw"],
+  layout: ["hook", "blank", "counter"],
+  swipe: ["hook", "deal"],
+  localize: ["layout", "subtitle-tw"],
   "subtitle-tw": ["localize", "typeset", "layout"],
   typeset: ["layout", "subtitle-tw", "transcript", "deai"],
   deai: ["typeset", "localize", "layout"],
   transcript: ["subtitle-tw", "typeset", "counter"],
   dedup: ["typeset", "transcript", "counter"],
-  deal: ["ai", "hook", "swipe"],
-  ai: ["hook", "layout", "localize"],
-  hook: ["ai", "title", "swipe"],
+  deal: ["hook", "swipe"],
+  hook: ["title", "swipe"],
   title: ["fonts", "symbols", "hook"],
   bio: ["fonts", "symbols", "nickname", "counter"],
   symbols: ["emoji", "fonts", "kaomoji"],
@@ -1183,7 +1177,6 @@ function LayoutTool({ copied, setCopied, language }: { copied: string; setCopied
             <span>{`${text.length} ${t(language, "字", "characters")}`}</span>
           </div>
           <textarea id="layout-input" value={text} onChange={(e) => setText(e.target.value)} />
-          <AiPolish text={text} onApply={setText} language={language} />
         </div>
         <div className="input-card result-card">
           <div className="field-label">
@@ -1438,7 +1431,6 @@ function BioTool({ copied, setCopied, language }: { copied: string; setCopied: (
         <button className="primary-button wide" onClick={() => copyText(builtBio, setCopied)}>
           {copied === builtBio ? t(language, "Bio 已複製 ✓", "Bio Copied ✓") : t(language, "複製 Bio 個人簡介", "Copy Bio Text")}
         </button>
-        <AiPolish text={tagline} onApply={setTagline} language={language} />
 
         <div style={{ marginTop: "20px" }}>
           <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--muted)", display: "block", marginBottom: "8px" }}>
@@ -2253,7 +2245,6 @@ function LocalizeTool({ copied, setCopied, language }: { copied: string; setCopi
           placeholder="貼上文字，系統將自動標記大陸支語與廣告違法詞彙..."
           style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "13px", color: "var(--ink)", lineHeight: 1.5 }}
         />
-        <AiPolish text={input} onApply={setInput} language={language} />
       </div>
 
       <button
@@ -2937,578 +2928,17 @@ function DedupTool({ copied, setCopied, language }: { copied: string; setCopied:
   );
 }
 
-function AIPostTool({ copied, setCopied, language, selectTool }: { copied: string; setCopied: (v: string) => void; language: Language; selectTool?: (id: ToolId) => void }) {
-  const tones = [
-    {
-      id: "auto",
-      name: "自動匹配（推薦）",
-      nameEn: "Auto match",
-      hint: "AI 自動深度分析主題，智慧選定 IG / FB / Threads / LINE / 小紅書最適體裁與排版",
-      promptSpec: "請對使用者輸入的主題進行深度意圖分析（判定是產品開箱、探店日誌、FB粉專觀點、職場心得、日常生活吐嘈、促銷團購或爆款討論），自動選擇最適合的社群平台體裁（IG 美學圖文 / FB 品牌粉專文 / Threads 爆款討論 / 小紅書種草提案 / LINE 社群特惠 / 職人觀點覆盤），並為其自動配上最適切的標題句型、精準 Emoji 與熱門黑標籤。"
-    },
-    {
-      id: "cozy",
-      name: "☁️ 文青質感",
-      nameEn: "Cozy & Aesthetic",
-      hint: "適合 IG 日常、咖啡探店、生活紀錄",
-      promptSpec: "文風溫柔感性、語氣舒緩不急躁。善用換行與精緻簡約的排版分隔線（如 ─── ⋆⋅☆⋅⋆ ───），搭配柔和 Emoji，並於末尾加上 3~5 個生活美學相關黑標籤 (#日常碎片 #生活美學 #質感隨筆)。"
-    },
-    {
-      id: "threads",
-      name: "💬 Threads 觀點",
-      nameEn: "Viral Threads Take",
-      hint: "適合 Threads 爆款短評、思考討論",
-      promptSpec: "Threads 爆款體裁。開頭用引人好奇的破題金句（例如『 關於最近的一個小思考 』），中間分段簡潔明快，結尾拋出引發留言討論的問題或觀點，並加上 3~5 個 Threads 流行標籤 (#Threads創作者 #觀點紀錄 #思考碎片)。"
-    },
-    {
-      id: "line",
-      name: "📢 LINE 社群團購",
-      nameEn: "LINE Deal Push",
-      hint: "適合 LINE 群組社群推播、團購優惠",
-      promptSpec: "LINE 社群/群組限定團購推播風格。開頭用火熱開團標題（如 🔥【LINE 社群限定｜獨享優惠】），列出清晰的好康重點條列（▪ 限量庫存、▪ 社群專屬價），附上下單預購連結範本（https://line.me/R/ti/p/@example），語氣親切熱情。"
-    },
-    {
-      id: "sales",
-      name: "🛍️ 商品促銷導購",
-      nameEn: "Sales & Promotion",
-      hint: "適合 電商促銷、引爆購買慾望",
-      promptSpec: "強導購電商風格。標題爆款搶眼（如 🛒【爆款限定促銷｜限時下殺】），強調產品三大必買理由與強烈誘因，製造倒數限量緊張感，末尾附上賣場購買連結（https://store.example.com），黑標籤包含促銷關鍵字 (#爆款推薦 #限時優惠 #搶購倒數)。"
-    },
-    {
-      id: "redbook",
-      name: "✨ 小紅書種草",
-      nameEn: "Redbook Lifestyle",
-      hint: "適合 探店提案、質感好物推薦",
-      promptSpec: "小紅書爆款種草體裁。標題帶有氛圍感（如 ✦ 氛圍感生活提案 ✦），內文包含評分指標（▪ 視覺氛圍：滿分 💯、▪ 出片指數：★★★★★），文字滿滿細節感與儀式感，結尾提醒點讚收藏，附上小紅書熱門標籤 (#小紅書文案 #氛圍感滿分 #種草日記)。"
-    },
-    {
-      id: "pro",
-      name: "💡 職人專業",
-      nameEn: "Professional",
-      hint: "適合 設計師心得、工作經驗分享",
-      promptSpec: "專業職人觀點覆盤。開頭標示專業主題（如 💡 職人筆記｜Insight & Growth），內文條理分明、邏輯清晰，總結 2~3 點工作心法或覆盤結論（01 / 保持專注、02 / 持續疊代），語氣專業嚴謹且謙遜，標籤包含 (#職人觀點 #設計思考 #經驗覆盤)。"
-    },
-    {
-      id: "humor",
-      name: "🫠 幽默社畜",
-      nameEn: "Humorous Casual",
-      hint: "適合 週五下班、生活吐嘈日記",
-      promptSpec: "充滿生活共鳴感與微幽默自嘲，開頭如 🫠 今日社畜心理狀態，結尾用語氣放鬆的下班儀式感金句與經典 Emoji（🏃‍♂️💨💼🍻），標籤包含 (#社畜日常 #優雅崩潰 #週五救星)。"
-    }
-  ];
-
-  const presets = [
-    { title: "風扇商品開團", titleEn: "Fan product launch", idea: "質感極簡風扇限時開團！雙重涼感極致靜音，原價 $1580 限時優惠折 $200", ideaEn: "A minimalist quiet cooling fan is launching for a limited time, with a practical dual-cooling design and a $200 introductory discount." },
-    { title: "古宅咖啡廳探店", titleEn: "Vintage café visit", idea: "今天去大安區古宅咖啡廳，抹茶拿鐵很香，窗邊陽光很美，適合獨處看書", ideaEn: "I visited a vintage café today. The matcha latte was fragrant, the window light was beautiful, and it felt perfect for reading alone." },
-    { title: "Threads 思考紀錄", titleEn: "Threads reflection", idea: "最近發現把心態放慢之後，工作效率反而變高了，想聊聊這個體悟", ideaEn: "I have noticed that slowing down mentally has actually made me more productive, and I want to share what changed." },
-    { title: "社畜下班吐嘈", titleEn: "After-work humor", idea: "改完第 5 版草稿，終於可以下班去吃麻辣鍋放空了", ideaEn: "After finishing the fifth revision, I can finally log off, get dinner, and let my brain rest." }
-  ];
-
-  const viralHooks = [
-    { zh: "🔥【千萬別再...】", en: "🔥 Stop doing this if you want to..." },
-    { zh: "💡【關於最近的一個小思考...】", en: "💡 A small thought I keep coming back to..." },
-    { zh: "✨【如果你也在經歷... 請花 1 分鐘看完】", en: "✨ If you are going through this too, read this..." },
-    { zh: "🛒【限時搶購倒數｜獨家優惠】", en: "🛒 Limited-time offer—here is what to know" },
-    { zh: "🫠【改了 5 版草稿之後，我悟出了一個道理...】", en: "🫠 After five revisions, I finally realized..." },
-    { zh: "✦【今天終於可以分享這個秘密了...】", en: "✦ I can finally share this little secret..." }
-  ];
-
-  const [selectedTone, setSelectedTone] = useState("auto");
-  const [idea, setIdea] = useState(() => t(language, "今天去大安區古宅咖啡廳，抹茶拿鐵很香，窗邊陽光很美，適合獨處看書", "I visited a vintage café today. The matcha latte was fragrant, the window light was beautiful, and it felt perfect for reading alone."));
-  const [output, setOutput] = useState("");
-  const [carouselOpen, setCarouselOpen] = useState(false);
-  const [personaOpen, setPersonaOpen] = useState(false);
-  const [persona, setPersona] = useState<BrandPersona>(() =>
-    safeParse(
-      "textlab.brand_persona",
-      { enabled: false, brandName: "", targetAudience: "", customSlogan: "", customHashtags: "" },
-      (v): v is BrandPersona => typeof v === "object" && v !== null,
-    ),
-  );
-
-  const savePersona = (updated: BrandPersona) => {
-    setPersona(updated);
-    try {
-      safeSet("textlab.brand_persona", JSON.stringify(updated));
-    } catch {}
-  };
-
-  const handleInsertDecoration = () => {
-    if (!output) return;
-    const lines = output.split("\n");
-    lines[0] = `✦ ─── ${lines[0]} ─── ✦`;
-    setOutput(lines.join("\n"));
-  };
-
-  const handleConvertTitleFont = () => {
-    if (!output) return;
-    const lines = output.split("\n");
-    lines[0] = toDoubleStruck(lines[0]);
-    setOutput(lines.join("\n"));
-  };
-
-  const handleAppendKaomoji = () => {
-    if (!output) return;
-    const kaomojis = ["(◡̈)", "( 🫠 )", "( 🥺 )", "( ✨ )", "( 🏃‍♂️💨 )"];
-    const picked = kaomojis[Math.floor(Math.random() * kaomojis.length)];
-    setOutput((prev) => `${prev}\n\n${picked}`);
-  };
-
-  const handleAppendHashtags = () => {
-    if (!output) return;
-    const tags = "\n\n#日常美學 #生活提案 #靈感隨筆 #Threads紀錄 #社群行銷";
-    if (!output.includes("#日常美學")) {
-      setOutput((prev) => `${prev}${tags}`);
-    }
-  };
-
-  const handleSendToLayout = () => {
-    if (!output || !selectTool) return;
-    safeSet("textlab.layoutInput", output);
-    selectTool("layout");
-  };
-
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [lastRequestKey, setLastRequestKey] = useState("");
-  const [cooldownSec, setCooldownSec] = useState(0);
-
-  // 冷卻倒數計時器
-  useEffect(() => {
-    if (cooldownSec <= 0) return;
-    const timer = setInterval(() => {
-      setCooldownSec((prev) => (prev <= 1 ? 0 : prev - 1));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [cooldownSec]);
-
-  const generatePost = async () => {
-    // 防連點與防空內容鎖定 (Anti-double click & cooldown guard)
-    if (!idea.trim()) {
-      setErrorMessage(t(language, "請先輸入主題，再點產生貼文。", "Please enter a topic first."));
-      return;
-    }
-    if (isGenerating || cooldownSec > 0) return;
-
-
-    // 重複請求攔截 (Deduplication Check)
-    const currentRequestKey = `${selectedTone}::${language}::${idea.trim()}`;
-    if (currentRequestKey === lastRequestKey && output) {
-      setErrorMessage(t(language, "💡 內容與風格沒有變更，已保留目前成果，避免重複使用免費額度。", "💡 Your content and style have not changed, so the current result is kept to save the free quota."));
-      return;
-    }
-
-    setIsGenerating(true);
-    setErrorMessage("");
-
-    // 優先使用 Cloudflare Workers AI 免費額度；失敗或達上限時自動改用本機產生器。
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 12_000);
-    try {
-      const response = await fetch("/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ task: "post", input: persona.enabled && persona.brandName ? `【品牌設定：${persona.brandName}｜受眾：${persona.targetAudience}｜Slogan：${persona.customSlogan}】\n${idea.trim()}` : idea.trim(), tone: selectedTone, language }),
-        signal: controller.signal
-      });
-      const data: unknown = await response.json();
-      if (response.ok && data && typeof data === "object" && "output" in data && typeof data.output === "string" && data.output.trim()) {
-        setOutput(data.output.trim());
-        incrementDailyAiUsage();
-        setLastRequestKey(currentRequestKey);
-        setIsGenerating(false);
-        setCooldownSec(3);
-        return;
-      }
-      throw new Error(`AI request failed: ${response.status}`);
-    } catch {
-      setErrorMessage(t(language, "免費 AI 暫時忙碌或今日額度已滿，已自動改用本機產生器，不會產生費用。", "Free AI is busy or today's quota is full. Switched to the local generator automatically—no charge."));
-    } finally {
-      window.clearTimeout(timeoutId);
-    }
-
-    setTimeout(() => {
-      let result = "";
-      const text = idea.trim() || "紀錄這份當下的美好。";
-      const timestampSeed = Date.now();
-      const variantIdx = timestampSeed % 3;
-
-      if (language === "en") {
-        const englishStyles: Record<string, { hooks: string[]; bridges: string[]; closings: string[]; tags: string }> = {
-          auto: {
-            hooks: ["✦ A thought worth sharing", "💬 Today’s small discovery", "✨ A moment I wanted to remember"],
-            bridges: ["Here’s what stood out to me:", "The detail that made the biggest difference:", "My honest takeaway:"],
-            closings: ["What would you add to this?", "Save this for later, and share it with someone who might relate.", "Sometimes the simplest moments leave the strongest impression."],
-            tags: "#DailyNotes #CreativeThoughts #LifeInspiration #SocialPost"
-          },
-          cozy: {
-            hooks: ["☁️ A quiet note from today", "🍃 Slow moments, soft thoughts", "✦ Finding beauty in the everyday"],
-            bridges: ["A small detail I want to hold onto:", "This was my reminder to slow down:", "Today felt a little softer because of this:"],
-            closings: ["Here’s to making room for more gentle moments.", "A little pause can change the whole rhythm of a day.", "Saving this feeling for the days that move too fast."],
-            tags: "#SlowLiving #CozyMoments #DailyJournal #SimpleJoy"
-          },
-          threads: {
-            hooks: ["A thought I can’t stop thinking about:", "Hot take—or maybe just an honest observation:", "Something clicked for me today:"],
-            bridges: ["The short version:", "Here’s why I think it matters:", "The part nobody talks about enough:"],
-            closings: ["Do you agree, or see it differently?", "Curious how this looks from your side.", "What has your experience been?"],
-            tags: "#Threads #ConversationStarter #Perspective #CreatorNotes"
-          },
-          line: {
-            hooks: ["📢 Community update", "⚡ Quick announcement", "✨ A helpful update for everyone"],
-            bridges: ["Here are the key details:", "What you need to know:", "Quick summary:"],
-            closings: ["Reply in the group if you have any questions.", "Please share this update with anyone who may need it.", "Save this message so you can find the details easily."],
-            tags: "#CommunityUpdate #Announcement #StayConnected"
-          },
-          sales: {
-            hooks: ["🛍️ A practical find worth a closer look", "✨ Why this stands out", "🔥 A timely pick for anyone who needs this"],
-            bridges: ["The value is in the details:", "Three reasons it may be a good fit:", "Here’s the benefit at a glance:"],
-            closings: ["Check the verified product details before ordering.", "Save this comparison for when you’re ready to decide.", "Choose based on what genuinely fits your needs."],
-            tags: "#ProductFind #SmartShopping #WorthConsidering #BuyerGuide"
-          },
-          redbook: {
-            hooks: ["✨ An aesthetic find I’d genuinely recommend", "✦ A little lifestyle upgrade", "♡ Saved to my inspiration list"],
-            bridges: ["What makes it memorable:", "The details I liked most:", "My honest experience:"],
-            closings: ["Save this idea for your next inspiration day.", "Would this make your list too?", "A simple idea, but the atmosphere makes all the difference."],
-            tags: "#LifestyleInspo #AestheticFinds #DailyDiscovery #Inspiration"
-          },
-          pro: {
-            hooks: ["💡 Professional note", "✦ A lesson from the work", "⚙️ A practical takeaway"],
-            bridges: ["The core observation:", "What the experience taught me:", "The principle worth keeping:"],
-            closings: ["01 / Clarify the real problem\n02 / Improve one step at a time", "01 / Focus on the useful signal\n02 / Review and refine", "01 / Keep the process simple\n02 / Measure what actually matters"],
-            tags: "#ProfessionalGrowth #WorkNotes #PracticalInsight #ContinuousImprovement"
-          },
-          humor: {
-            hooks: ["🫠 Today’s highly professional survival update", "☕ Current status: powered by deadlines", "💼 A small win from the corporate wilderness"],
-            bridges: ["The situation, in one sentence:", "Today’s plot twist:", "What happened next was extremely on-brand:"],
-            closings: ["Anyway, we survived—and that deserves a snack.", "Logging off before someone discovers another revision.", "Polite smile. Save file. Go home."],
-            tags: "#WorkHumor #OfficeLife #Relatable #AfterWork"
-          }
-        };
-        const style = englishStyles[selectedTone] || englishStyles.auto;
-        result = `${style.hooks[variantIdx]}\n\n${style.bridges[variantIdx]}\n${text}\n\n${style.closings[variantIdx]} ✨\n\n${style.tags}`;
-      } else if (selectedTone === "auto") {
-        const intros = ["✦ AI 智慧隨筆提案 ✦", "💬 社群話題靈感紀錄", "☁️ Daily Moments & Notes"];
-        const outros = [
-          "紀錄下這個美好的瞬間，分享當下的想法與視覺細節。✨\n\n─── ⋆⋅☆⋅⋆ ───\n#日常紀錄 #生活提案 #靈感隨筆 #Threads日常",
-          "把喜歡的瞬間定格，期待與更多同好一起交流想法 💬\n\n─── ♡ ───\n#觀點分享 #簡單生活 #日常美學 #心情日誌",
-          "原圖直出質感，把日子過成自己喜歡的模樣。🌸\n\n─── ⊹ ִ ֗ ☁️ ───\n#美學提案 #靈感集 #質感生活 #日常心情"
-        ];
-        result = `${intros[variantIdx]}\n\n${text}\n\n${outros[variantIdx]}`;
-      } else if (selectedTone === "cozy") {
-        const intros = ["☁️  Slow living & daily notes", "✦ 今日生活微光筆記 ☁️", "🍃 Cozy Moments · 靜心隨筆"];
-        const outros = [
-          "喜歡這種不急不躁的節奏，把日常的微光收進日子裡。✨\n\n─── ⋆⋅☆⋅⋆ ───\n#日常碎片 #生活美學 #質感隨筆 #Threads日常",
-          "在忙碌的日常裡，留給自己一段清空大腦的時光。☕️\n\n─── ♡ ───\n#生活美學 #靜心時刻 #質感生活 #日常紀錄",
-          "把喜歡的瞬間定格，這就是生活最溫柔的模樣。🌸\n\n─── ⊹ ִ ֗ ☁️ ───\n#簡單生活 #溫柔文案 #微光日子 #日常心情"
-        ];
-        result = `${intros[variantIdx]}\n\n${text}\n\n${outros[variantIdx]}`;
-      } else if (selectedTone === "threads") {
-        const intros = ["『 關於最近的一個小思考 』", "💬 Threads 爆款觀察：一個很有感的體悟", "✦ 聊天時間｜最近的這件事"];
-        const outros = [
-          "💬 大家的看法呢？歡迎留言分享你的視角 👇🏼\n\n#Threads創作者 #思考紀錄 #觀點分享 #生活視角",
-          "你也是這樣想的嗎？點個追蹤一起交流思考 💬\n\n#Threads熱門 #觀點紀錄 #個人成長 #創作者日常",
-          "如果也有同感，歡迎按讚收藏或轉發給朋友聊聊 👇🏼\n\n#思考碎片 #共鳴文案 #日常交流 #Threads靈感"
-        ];
-        result = `${intros[variantIdx]}\n\n${text}\n\n${outros[variantIdx]}`;
-      } else if (selectedTone === "line") {
-        const intros = ["🔥【LINE 社群限定｜社友獨享優惠】", "⚡️【LINE 群組特惠告急｜限時開團】", "📢【社群好友專屬】限時限量爆款提案"];
-        const outros = [
-          "📢 團購好康重點：\n▪ 限量庫存：搶完即止 ⚡️\n▪ 社群專屬價：輸入優惠碼即享折扣\n\n👇🏼 點擊下方連結立即下單預購：\nhttps://line.me/R/ti/p/@example\n\n💬 有任何問題，歡迎隨時在群裡發問！",
-          "⚡️ 優惠倒數：\n▪ 獨家下殺折價優惠中\n▪ 滿額再享免運直送\n\n👉🏼 入手連結：https://line.me/R/ti/p/@example\n\n快分享給身邊需要的朋友～",
-          "🛍️ 限時專屬福袋：\n▪ 今日結帳加碼贈送精美好禮\n▪ 限量 30 組售完不補\n\n👇🏼 點擊下方傳送門下單：\nhttps://line.me/R/ti/p/@example"
-        ];
-        result = `${intros[variantIdx]}\n\n${text}\n\n${outros[variantIdx]}`;
-      } else if (selectedTone === "sales") {
-        const intros = ["🛒【爆款限定促銷｜限時下殺】", "⚡️【現貨倒數】錯過不再補的熱門好物", "🛍️【限時特惠】這款真的必須入手！"];
-        const outros = [
-          "✨ 為什麼大家都在搶？\n▪ 必買理由 01：CP 值極高，口碑一致好評\n▪ 必買理由 02：限時特惠價，錯過不再有\n\n⏰ 現貨數量有限，搶完不補！\n👉🏼 點擊連結立即搶購：https://store.example.com\n\n#爆款推薦 #限時優惠 #必買好物 #搶購倒數",
-          "🔥 入手三大理由：\n▪ 品質質感滿分，用過就回不去\n▪ 今日下單享限定專屬折扣\n\n⏰ 倒數結帳中，限量現貨搶購！\n👉🏼 賣場連結：https://store.example.com\n\n#熱銷推薦 #促銷導購 #質感選物 #現貨不用等",
-          "💯 網友一致口碑推薦：\n▪ 實品比照片更有質感\n▪ 限時特惠即將結束\n\n👇🏼 點擊這裡帶回家：https://store.example.com\n\n#好物推薦 #熱銷爆款 #折扣進行中 #限時搶購"
-        ];
-        result = `${intros[variantIdx]}\n\n${text}\n\n${outros[variantIdx]}`;
-      } else if (selectedTone === "redbook") {
-        const intros = ["✦ 氛圍感生活提案 ✦", "✨ 小紅書熱門種草提案", "‧̍̊·̊⌖ 出片率 100% 的美學紀錄"];
-        const outros = [
-          "▪ 視覺氛圍：滿分 💯\n▪ 出片指數：★★★★★\n\n‧̍̊·̊⌖ 收藏這份美好提案 ‧̍̊·̊⌖\n#小紅書文案 #氛圍感 #質感生活 #靈感集",
-          "▪ 推薦指數：★★★★★\n▪ 質感細節：超級到位\n\n✦ 點讚收藏不迷路 ✦\n#種草日記 #氛圍感滿分 #美學提案 #極簡生活",
-          "▪ 視覺風格：溫柔質感\n▪ 必買出片靈感收錄\n\n♡ 喜歡別忘了點個讚唷 ♡\n#原圖直出 #質感視覺 #靈感隨筆 #小紅書熱門"
-        ];
-        result = `${intros[variantIdx]}\n\n${text}\n\n${outros[variantIdx]}`;
-      } else if (selectedTone === "pro") {
-        const intros = ["💡 職人筆記｜Insight & Growth", "✦ 專業觀點覆盤｜Design & Thought", "⚙️ 工作經驗談｜高效運作的核心"];
-        const outros = [
-          "01 / 保持專注\n02 / 覆盤與修正\n\n希望這段體驗對你也有幫助 ✦\n\n#職人觀點 #設計思考 #工作心得 #經驗分享",
-          "01 / 清晰定義問題\n02 / 持續疊代優化\n\n歡迎同行朋友留言討論交流 💡\n\n#專業心得 #職涯成長 #邏輯思考 #工作筆記",
-          "01 / 簡化繁瑣流程\n02 / 專注核心價值\n\n希望這篇分享能給你帶來一些靈感 ✦\n\n#知識分享 #職人思維 #經驗覆盤 #專業輸出"
-        ];
-        result = `${intros[variantIdx]}\n\n${text}\n\n${outros[variantIdx]}`;
-      } else {
-        const intros = ["🫠 今日社畜心理狀態", "💨 社畜下班後的微醺日記", "☕️ 平安下班的生存指南"];
-        const outros = [
-          "禮貌微笑，平安下班。🏃‍♂️💨💼🍻\n\n#社畜日常 #優雅崩潰 #週五救星 #日常開心",
-          "改完第 5 版草稿，終於可以下班吃大餐了！🫠\n\n#下班快樂 #社畜日常 #優雅崩潰 #薪水小偷",
-          "將工作留在公司，下班時間屬於自己！☕️\n\n#平安下班 #社畜日常 #續命咖啡 #心情紀錄"
-        ];
-        result = `${intros[variantIdx]}\n\n${text}\n\n${outros[variantIdx]}`;
-      }
-      setOutput(result);
-      setLastRequestKey(currentRequestKey);
-      setIsGenerating(false);
-      setCooldownSec(3); // 啟動 3 秒冷卻保護鎖
-    }, 400);
-  };
-
-  return (
-    <>
-      <ToolIntro tool={tools.find((t) => t.id === "ai")!} language={language} />
-
-      {/* 貼文發想卡片 */}
-      <div className="input-card" style={{ marginBottom: "20px" }}>
-        <div className="field-label">
-          <strong style={{ fontSize: "14px", color: "var(--purple)" }}>
-            {t(language, "1. 選擇發文風格語氣", "1. Select Vibe Tone")}
-          </strong>
-        </div>
-
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
-          {tones.map((tItem) => (
-            <button
-              key={tItem.id}
-              onClick={() => setSelectedTone(tItem.id)}
-              style={{
-                border: "1px solid var(--line)",
-                background: selectedTone === tItem.id ? "var(--purple)" : "var(--paper)",
-                color: selectedTone === tItem.id ? "var(--paper)" : "var(--ink)",
-                borderRadius: "10px",
-                padding: "8px 12px",
-                fontSize: "12px",
-                fontWeight: 600,
-                cursor: "pointer"
-              }}
-            >
-              {t(language, tItem.name, tItem.nameEn)}
-            </button>
-          ))}
-        </div>
-
-        <div className="field-label">
-          <strong style={{ fontSize: "14px", color: "var(--purple)" }}>
-            {t(language, "2. 輸入貼文想法 / 產品素材", "2. Type your post idea")}
-          </strong>
-          <span>{`${idea.length} ${t(language, "字", "chars")}`}</span>
-        </div>
-
-        <textarea
-          value={idea}
-          onChange={(e) => setIdea(e.target.value)}
-          aria-label={t(language, "例如：極簡涼感風扇開箱、大安區古宅咖啡廳探店、或是想聊聊的心情...", "e.g. Minimalist cooling fan unboxing, vintage cafe log, or a thought to share...")} placeholder={t(language, "例如：極簡涼感風扇開箱、大安區古宅咖啡廳探店、或是想聊聊的心情...", "e.g. Minimalist cooling fan unboxing, vintage cafe log, or a thought to share...")}
-          rows={4}
-          style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", color: "var(--ink)", fontSize: "13px", lineHeight: 1.5, resize: "vertical", outline: "none", marginBottom: "12px" }}
-        />
-
-        <div style={{ marginBottom: "12px" }}>
-          <span style={{ fontSize: "11px", color: "var(--purple)", width: "100%", fontWeight: 700, display: "block", marginBottom: "6px" }}>
-            {t(language, "🔥 一鍵套用社群爆款 Hook 勾魂開頭：", "🔥 Add a scroll-stopping hook:")}
-          </span>
-          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-            {viralHooks.map((hk) => {
-              const hookText = t(language, hk.zh, hk.en);
-              return (
-              <button
-                key={hk.zh}
-                type="button"
-                onClick={() => setIdea((prev) => `${hookText}\n${prev}`)}
-                style={{ border: "1px solid var(--purple-soft)", background: "var(--purple-soft)", color: "var(--purple-dark)", borderRadius: "6px", padding: "4px 8px", fontSize: "11px", cursor: "pointer", fontWeight: 600 }}
-              >
-                + {hookText}
-              </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 💼 品牌專屬聲線檔案室 */}
-        <div style={{ marginBottom: "14px", padding: "10px 14px", borderRadius: "10px", background: persona.enabled ? "var(--purple-soft)" : "var(--canvas)", border: "1px solid var(--line)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <span style={{ fontSize: "16px" }}>💼</span>
-            <div>
-              <strong style={{ fontSize: "12px", color: persona.enabled ? "var(--purple)" : "var(--ink)", display: "block" }}>
-                {t(language, "品牌專屬聲線", "Brand Voice Persona")}: {persona.enabled ? (persona.brandName || t(language, "已啟用", "Enabled")) : t(language, "未啟用 (點擊設定)", "Off (Click to setup)")}
-              </strong>
-              <span style={{ fontSize: "10px", color: "var(--muted)" }}>
-                {persona.enabled ? t(language, "發文將自動帶入品牌調性、受眾與專屬 Slogan", "Posts adapt to brand tone & audience") : t(language, "設定一次品牌受眾與語氣，AI 發文更有靈魂", "Personalize AI output with your voice")}
-              </span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setPersonaOpen(!personaOpen)}
-            aria-expanded={personaOpen}
-            style={{ border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", borderRadius: "8px", padding: "5px 10px", fontSize: "11px", cursor: "pointer", fontWeight: 600 }}
-          >
-            {personaOpen ? t(language, "收合設定", "Collapse") : t(language, "⚙️ 設定品牌聲線", "⚙️ Configure")}
-          </button>
-        </div>
-
-        {personaOpen && (
-          <div className="inline-panel" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)", marginBottom: "16px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-              <strong style={{ fontSize: "12px", color: "var(--ink)" }}>{t(language, "品牌檔案設定", "Brand Persona Settings")}</strong>
-              <label style={{ fontSize: "11px", display: "flex", alignItems: "center", gap: "6px", cursor: "pointer" }}>
-                <input
-                  type="checkbox"
-                  checked={persona.enabled}
-                  onChange={(e) => savePersona({ ...persona, enabled: e.target.checked })}
-                />
-                <span style={{ fontWeight: 600, color: persona.enabled ? "var(--purple)" : "var(--muted)" }}>
-                  {t(language, "啟用此品牌聲線", "Enable Brand Persona")}
-                </span>
-              </label>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "10px", marginBottom: "10px" }}>
-              <div>
-                <label style={{ fontSize: "10px", color: "var(--muted)", display: "block", marginBottom: "4px" }}>{t(language, "品牌 / 帳號名稱", "Brand Name")}</label>
-                <input
-                  type="text"
-                  value={persona.brandName}
-                  onChange={(e) => savePersona({ ...persona, brandName: e.target.value })}
-                  placeholder="例：拾光手作、小編日常"
-                  style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "12px", color: "var(--ink)" }}
-                />
-              </div>
-              <div>
-                <label style={{ fontSize: "10px", color: "var(--muted)", display: "block", marginBottom: "4px" }}>{t(language, "目標受眾群 (Audience)", "Target Audience")}</label>
-                <input
-                  type="text"
-                  value={persona.targetAudience}
-                  onChange={(e) => savePersona({ ...persona, targetAudience: e.target.value })}
-                  placeholder="例：注重生活儀式感的上班族"
-                  style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "12px", color: "var(--ink)" }}
-                />
-              </div>
-            </div>
-            <div style={{ marginBottom: "10px" }}>
-              <label style={{ fontSize: "10px", color: "var(--muted)", display: "block", marginBottom: "4px" }}>{t(language, "專屬結尾 Slogan 或金句", "Custom Slogan")}</label>
-              <input
-                type="text"
-                value={persona.customSlogan}
-                onChange={(e) => savePersona({ ...persona, customSlogan: e.target.value })}
-                placeholder="例：生活很難，但文字可以很溫柔。"
-                style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "12px", color: "var(--ink)" }}
-              />
-            </div>
-          </div>
-        )}
-
-        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "16px" }}>
-          <span style={{ fontSize: "11px", color: "var(--muted)", width: "100%", fontWeight: 650 }}>
-            {t(language, "💡 點選範例快速試用：", "💡 Try a sample idea:")}
-          </span>
-          {presets.map((p) => (
-            <button
-              key={p.title}
-              onClick={() => { setIdea(t(language, p.idea, p.ideaEn)); }}
-              style={{ border: "1px solid var(--line)", background: "var(--paper)", color: "var(--muted)", borderRadius: "8px", padding: "5px 9px", fontSize: "11px", cursor: "pointer" }}
-            >
-              {t(language, p.title, p.titleEn)}
-            </button>
-          ))}
-        </div>
-
-        {errorMessage && (
-          <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(220, 53, 69, 0.1)", border: "1px solid rgba(220, 53, 69, 0.3)", color: "#dc3545", fontSize: "12px", marginBottom: "14px" }}>
-            {errorMessage}
-          </div>
-        )}
-
-        <button className="primary-button wide" onClick={generatePost} disabled={isGenerating || cooldownSec > 0}>
-          {isGenerating
-            ? t(language, "正在整理…", "Writing…")
-            : cooldownSec > 0
-            ? t(language, `⏳ 冷卻保護中 (${cooldownSec}s)`, `⏳ Cooldown (${cooldownSec}s)`)
-            : t(language, "產生貼文", "Create post")}
-        </button>
-      </div>
-
-      {/* 生成結果卡片 */}
-      {!!output && (
-        <div className="input-card">
-          <div className="field-label">
-            <strong style={{ fontSize: "14px", color: "var(--purple)" }}>
-              {t(language, "貼文成果", "Your post")}
-            </strong>
-            <span>{`${output.length} ${t(language, "字", "chars")}`}</span>
-          </div>
-
-          {/* 📊 即時平台字數與排版提醒 */}
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "12px", fontSize: "11px", color: "var(--muted)" }}>
-            <span style={{ background: "var(--canvas)", padding: "4px 8px", borderRadius: "6px", border: "1px solid var(--line)" }}>
-              📱 IG 前 3 行預覽：{output.split("\n").slice(0, 3).join(" ").length} 字
-            </span>
-            <span style={{ background: "var(--canvas)", padding: "4px 8px", borderRadius: "6px", border: "1px solid var(--line)" }}>
-              💬 Threads：{output.length}/500 字
-            </span>
-            <span style={{ background: "var(--canvas)", padding: "4px 8px", borderRadius: "6px", border: "1px solid var(--line)" }}>
-              ✨ 小紅書標題：{output.split("\n")[0]?.length || 0}/20 字 (建議)
-            </span>
-          </div>
-
-          {/* 📝 貼文正文預覽 */}
-          <div className="preview-text" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginBottom: "12px", maxHeight: "320px", overflowY: "auto" }}>{output}</div>
-
-          {/* ⚡ 跨工具一鍵強化快捷工具列 */}
-          <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px dashed var(--line)", marginBottom: "14px" }}>
-            <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--purple)", display: "block", marginBottom: "8px" }}>
-              ⚡ 跨工具一鍵文案強化工作流：
-            </span>
-            <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-              <button type="button" onClick={handleInsertDecoration} style={{ border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", borderRadius: "8px", padding: "5px 9px", fontSize: "11px", cursor: "pointer" }}>
-                ✨ 加風格符號
-              </button>
-              <button type="button" onClick={handleConvertTitleFont} style={{ border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", borderRadius: "8px", padding: "5px 9px", fontSize: "11px", cursor: "pointer" }}>
-                𝓕 轉花式字體
-              </button>
-              <button type="button" onClick={handleAppendKaomoji} style={{ border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", borderRadius: "8px", padding: "5px 9px", fontSize: "11px", cursor: "pointer" }}>
-                (◡̈) 加顏文字
-              </button>
-              <button type="button" onClick={handleAppendHashtags} style={{ border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", borderRadius: "8px", padding: "5px 9px", fontSize: "11px", cursor: "pointer" }}>
-                #️⃣ 加熱門標籤
-              </button>
-                            <button type="button" onClick={() => setCarouselOpen(true)} style={{ border: "1px solid var(--purple)", background: "var(--purple-soft)", color: "var(--purple)", borderRadius: "8px", padding: "5px 9px", fontSize: "11px", cursor: "pointer", fontWeight: 650 }}>
-                📑 切為 IG 輪播字卡
-              </button>
-              <button type="button" onClick={handleSendToLayout} style={{ border: "1px solid var(--purple)", background: "var(--purple-soft)", color: "var(--purple-dark)", borderRadius: "8px", padding: "5px 9px", fontSize: "11px", cursor: "pointer", fontWeight: 650 }}>
-                ¶ 送去排版換行 ➔
-              </button>
-            </div>
-          </div>
-
-          <button className="primary-button wide" onClick={() => copyText(output, setCopied)}>
-            {copied === output ? t(language, "貼文已複製 ✓", "Post Copied ✓") : t(language, "一鍵複製完整貼文", "Copy Full Post")}
-          </button>
-        </div>
-      )}
-{carouselOpen && <CarouselModal text={output} language={language} onClose={() => setCarouselOpen(false)} onCopy={(val) => copyText(val, setCopied)} />}
-    </>
-  );
-}
-
 function EmptyState({ text }: { text: string }) { return <div className="empty-state"><span>⌕</span><p>{text}</p></div>; }
 
 function GuideModal({ language, onClose, onSelectTool }: { language: Language; onClose: () => void; onSelectTool: (id: ToolId) => void }) {
   return <div className="guide-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <section className="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
       <button className="guide-close" onClick={onClose} aria-label={t(language, "關閉使用指南", "Close guide")}>×</button>
-      <div className="guide-hero"><span className="tool-icon lilac">?</span><div><span className="section-kicker">QUICK START</span><h2 id="guide-title">{t(language, "第一次使用？30 秒快速上手", "New here? Get started in 30 seconds")}</h2><p>{t(language, "所有工具都不需登入，開啟即用。AI 貼文助手也已內建連線，無需任何設定。", "No sign-up required. The AI Post Assistant is ready to use right away — no setup needed.")}</p></div></div>
-      <div className="guide-steps"><article><span>1</span><div><strong>{t(language, "選擇工具", "Choose a tool")}</strong><p>{t(language, "從 AI 貼文助手、符號、Emoji 或其他工具開始。", "Start with the AI Post Assistant, symbols, emoji, or any other tool.")}</p></div></article><article><span>2</span><div><strong>{t(language, "輸入想法或搜尋", "Type your idea or search")}</strong><p>{t(language, "AI 工具直接輸入想法；其他工具可搜尋關鍵字或修改範本。", "For AI tools, type your idea. For others, search a keyword or edit a template.")}</p></div></article><article><span>3</span><div><strong>{t(language, "生成或複製", "Generate or copy")}</strong><p>{t(language, "點擊生成按鈕或一鍵複製，直接貼到 IG、FB、Threads 等平台。", "Click generate or copy in one click, then paste into IG, FB, Threads or anywhere.")}</p></div></article></div>
-      <div className="guide-section-title"><div><span className="section-kicker">AI 功能</span><h3>{t(language, "AI 社群貼文助手", "AI Social Post Assistant")}</h3></div></div>
-      <div style={{ padding: "14px 0 4px 0", fontSize: "13px", color: "var(--muted)", lineHeight: 1.7 }}>
-        <p style={{ marginBottom: "8px" }}>{t(language, "選擇「🤖 AI 智慧自動匹配」，AI 會根據你輸入的主題自動判定最適合的平台體裁，無需手動選擇風格。", "Choose 「🤖 AI Smart Match」and the AI will automatically pick the best platform format based on your input — no manual tone selection needed.")}</p>
-        <p style={{ marginBottom: "0" }}>{t(language, "支援 IG 美學圖文、FB 粉專文、Threads 爆款討論、LINE 社群推播、小紅書種草等平台風格自動生成。", "Supports auto-generation for IG aesthetic posts, FB brand posts, Threads viral takes, LINE community pushes, and Redbook lifestyle content.")}</p>
-      </div>
+      <div className="guide-hero"><span className="tool-icon lilac">?</span><div><span className="section-kicker">QUICK START</span><h2 id="guide-title">{t(language, "第一次使用？30 秒快速上手", "New here? Get started in 30 seconds")}</h2><p>{t(language, "所有工具都不需登入，開啟即用，全部在瀏覽器完成。", "No sign-up required. Everything runs in your browser.")}</p></div></div>
+      <div className="guide-steps"><article><span>1</span><div><strong>{t(language, "選擇工具", "Choose a tool")}</strong><p>{t(language, "從排版、符號、Emoji 或其他工具開始。", "Start with layout, symbols, emoji, or any other tool.")}</p></div></article><article><span>2</span><div><strong>{t(language, "輸入想法或搜尋", "Type your idea or search")}</strong><p>{t(language, "搜尋關鍵字或修改範本，馬上看到結果。", "Search a keyword or edit a template and see results instantly.")}</p></div></article><article><span>3</span><div><strong>{t(language, "生成或複製", "Generate or copy")}</strong><p>{t(language, "一鍵複製，直接貼到 IG、FB、Threads 等平台。", "Copy in one click, then paste into IG, FB, Threads or anywhere.")}</p></div></article></div>
       <div className="guide-section-title" style={{ marginTop: "20px" }}><div><span className="section-kicker">TOOLS</span><h3>{t(language, "你想做什麼？", "What would you like to do?")}</h3></div><span>{t(language, "點選後直接開啟", "Opens instantly")}</span></div>
       <div className="guide-tools">{tools.map((tool) => <button key={tool.id} onClick={() => onSelectTool(tool.id)}><span className="tool-icon">{tool.icon}</span><span><strong>{t(language, tool.name, tool.nameEn)}</strong><small>{t(language, tool.short, tool.shortEn)}</small></span><i>→</i></button>)}</div>
-      <div className="guide-bottom"><div className="guide-privacy"><span>✦</span><div><strong>{t(language, "清楚的資料使用方式", "Clear data handling")}</strong><p>{t(language, "一般文字工具都在瀏覽器完成。只有 AI 貼文助手會把你送出的內容交由 Cloudflare Workers AI 處理；本站不儲存該內容。最近使用與收藏只保存在目前瀏覽器。", "Regular text tools run in your browser. Only the AI Post Assistant sends submitted text to Cloudflare Workers AI for processing; this site does not store that content. Recents and favorites stay in this browser.")}</p></div></div><div className="guide-faq"><strong>{t(language, "常見問題", "Quick answers")}</strong><p><span>{t(language, "AI 生成需要費用嗎？", "Does AI generation cost anything?")}</span>{t(language, "訪客完全免費，不需 API 金鑰或信用卡；免費額度不足時會自動切換本機產生器。", "It is free for visitors with no API key or credit card. When the free quota is unavailable, it automatically switches to the local generator.")}</p><p><span>{t(language, "複製後沒反應？", "Copy not working?")}</span>{t(language, "確認瀏覽器已允許剪貼簿權限，或改用其他瀏覽器。", "Allow clipboard access or try another browser.")}</p><p><span>{t(language, "哪些平台能用？", "Where can I use it?")}</span>{t(language, "大多數支援 Unicode 的社群、文件與遊戲都能使用。", "Most social apps, documents and games that support Unicode.")}</p></div></div>
+      <div className="guide-bottom"><div className="guide-privacy"><span>✦</span><div><strong>{t(language, "清楚的資料使用方式", "Clear data handling")}</strong><p>{t(language, "所有工具都在你的瀏覽器完成，不上傳你輸入的內容。最近使用與收藏只保存在目前瀏覽器。", "All tools run in your browser; your input is never uploaded. Recents and favorites stay in this browser.")}</p></div></div><div className="guide-faq"><strong>{t(language, "常見問題", "Quick answers")}</strong><p><span>{t(language, "複製後沒反應？", "Copy not working?")}</span>{t(language, "確認瀏覽器已允許剪貼簿權限，或改用其他瀏覽器。", "Allow clipboard access or try another browser.")}</p><p><span>{t(language, "哪些平台能用？", "Where can I use it?")}</span>{t(language, "大多數支援 Unicode 的社群、文件與遊戲都能使用。", "Most social apps, documents and games that support Unicode.")}</p></div></div>
     </section>
   </div>;
 }
@@ -3864,7 +3294,7 @@ export default function App() {
             {
               title: "社群創作靈感",
               titleEn: "SOCIAL INSPIRATION",
-              ids: ["ai", "hook", "title", "bio"] as ToolId[]
+              ids: ["hook", "title", "bio"] as ToolId[]
             },
             {
               title: "符號與字體美化",
@@ -3928,7 +3358,6 @@ export default function App() {
           {active === "transcript" && <TranscriptTool {...toolProps} />}
           {active === "dedup" && <DedupTool {...toolProps} />}
           {active === "deal" && <DealTool {...toolProps} />}
-          {active === "ai" && <AIPostTool {...toolProps} selectTool={selectTool} />}
           {active === "hook" && <HookTool {...toolProps} />}
           {active === "title" && <TitleTool {...toolProps} />}
           {active === "bio" && <BioTool {...toolProps} />}
@@ -3982,6 +3411,5 @@ export default function App() {
       </div>
     )}
     {!!copied && <div className="toast"  role="status"><span>✓</span> {t(language, "已複製到剪貼簿", "Copied to clipboard")}</div>}
-    <FloatingAssistant />
   </div>;
 }

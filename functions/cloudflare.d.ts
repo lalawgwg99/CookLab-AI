@@ -1,9 +1,6 @@
 declare global {
   namespace Cloudflare {
     type Env = {
-      AI: {
-        run: (model: string, input: Record<string, unknown>) => Promise<unknown>;
-      };
       AI_RATE_LIMITS: {
         get: (key: string) => Promise<string | null>;
         put: (key: string, value: string, options?: { expirationTtl?: number }) => Promise<void>;
