@@ -1,4 +1,4 @@
-const CACHE_NAME = "textlab-v6";
+const CACHE_NAME = "textlab-v7";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

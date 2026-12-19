@@ -1,16 +1,12 @@
-# 字研所 TextLab｜免費文字與符號工具箱
+# 字研所 TextLab｜免費文字工具
 
-> 免費、不需登入，全部工具在瀏覽器完成：IG 換行排版、隱形空白、特殊符號、顏文字、花式字體與暱稱產生，複製後直接貼上社群貼文。
+> 免費、不需登入，全部工具在瀏覽器完成：隱形空白文字、日系顏文字、空白 ID、風格暱稱產生，複製後直接貼上。
 > 官方網站：https://cooklabai.com
 
 ## 工具簡介
 
-- 排版工具: https://cooklabai.com/layout
-- 特殊符號搜尋: https://cooklabai.com/symbols (超過 2000+ 分類符號)
-- Emoji 搜尋: https://cooklabai.com/emoji
-- 顏文字產生器: https://cooklabai.com/kaomoji
-- 特殊英文字體轉換: https://cooklabai.com/fonts
 - 空白字元複製: https://cooklabai.com/blank
+- 顏文字產生器: https://cooklabai.com/kaomoji
 - 空白 ID 產生器: https://cooklabai.com/blank-id
 - 花式暱稱產生器: https://cooklabai.com/nickname
 

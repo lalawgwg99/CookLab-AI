@@ -57,8 +57,8 @@ for (const [language, file, canonical] of [["zh-TW", path.join(distDir, "index.h
   const html = await readFile(file, "utf8");
   if (!html.includes(`<html lang="${language}">`)) failures.push(`${canonical}: incorrect lang`);
   if (!html.includes(`<link rel="canonical" href="${canonical}" />`)) failures.push(`${canonical}: incorrect canonical`);
-  if (!html.includes("IG 換行") && language === "zh-TW") failures.push(`${canonical}: missing IG 換行 focus`);
-  if (!html.includes("Instagram &amp; Threads") && language === "en") failures.push(`${canonical}: missing English focus`);
+  if (!html.includes("空白") && language === "zh-TW") failures.push(`${canonical}: missing blank focus`);
+  if (!html.includes("Invisible") && language === "en") failures.push(`${canonical}: missing English focus`);
 }
 
 const notFound = await readFile(path.join(distDir, "404.html"), "utf8");

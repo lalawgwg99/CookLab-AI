@@ -1,1244 +1,4 @@
 {
-  "hook": {
-    "nameZh": "社群開頭句工具",
-    "nameEn": "Social Opening Lines",
-    "titleZh": "爆款 Hook 產生器｜Threads / IG / 小紅書勾魂開頭與標題公式｜字研所 TextLab",
-    "descriptionZh": "專為台灣小編設計的爆款 Hook 第一句產生器！收錄好奇反常識、觀點思考、共鳴情感與強導購開頭模板，拯救發文零點擊。",
-    "titleEn": "Viral Social Caption Hook Studio | High-Converting Hooks | TextLab",
-    "descriptionEn": "Create high-converting opening lines and caption hooks for Instagram, Threads and Redbook social posts.",
-    "guideZh": [
-      {
-        "h": "Threads／IG 開頭第一句：前 125 字決定要不要點開",
-        "p": "在 IG 動態牆，文案大約前 125 字後會被折疊成「…更多」；Threads 則是開頭第一句直接決定讀者滑不滑走。勾子一定要放最前面：具體數字、反常識主張，或沒說完的懸念。把主題貼進本工具、選一個分類，一鍵產生第一句，再接著寫正文就好。"
-      },
-      {
-        "h": "四大開頭公式怎麼選：好奇／觀點／共鳴／導購",
-        "p": "「好奇反常識」適合乾貨、教學、冷知識——用【】符號＋否定句製造認知落差；「觀點思考」適合 Threads 討論串——第一句先亮立場再給論據；「共鳴情感」適合深夜文、療癒系——用「致每一個…」直接點名讀者；「導購促銷」專為團購開團設計——倒數、限量、社群限定價三件套，直接把賣點寫進第一句。"
-      },
-      {
-        "h": "開團小編專用：導購促銷開頭三件套",
-        "p": "團購文的開頭不是介紹商品，而是給「立刻下單」的理由：①倒數製造急迫（最後倒數 6 小時）②算帳證明划算（算給你看為什麼一定要跟）③社群限定製造稀缺（獨家社群限定價）。把商品名＋優惠貼進主題欄，選「導購促銷」分類，產生的開頭可直接用在 LINE 群、IG 限動和 Threads 開團文。"
-      },
-      {
-        "h": "同一主題一次出 16 句：先篩分類，再挑一句貼",
-        "p": "本工具是 4 個分類各 4 種句式，同一主題一次共 16 句。先點分類按鈕只看一類：乾貨教學看「好奇反常識」、討論串看「觀點思考」、深夜療癒文看「共鳴情感」、開團文看「導購促銷」。一次只挑一句貼出去，剩下的先留著——同一主題換開頭重發測試時，那些就是現成的對照組，不用每次重想。"
-      },
-      {
-        "h": "工具只產第一句：勾子後面第一句要立刻給料",
-        "p": "勾子只是讓人停下來，正文第一句才是讓人留下來。貼上開頭後，下一句立刻給證據、故事或數字：例如開頭是「改了 5 版草稿之後，我終於悟出了一個道理」，下一句就寫第一版錯在哪、改了什麼。只貼勾子、正文卻繞圈子，讀者點開又滑走，下次看到你的開頭就不會再停。"
-      },
-      {
-        "h": "同一篇正文換 2 到 3 個開頭測試，數字別亂寫",
-        "p": "同一篇正文可以換開頭分開發測試，但不要連續洗版，隔幾天再發一次，留互動最好的那句當固定範本。數字型勾子要特別小心：工具裡有「90% 的人都不知道」這類句式，沒有真實數據支撐就不要照貼，改成自己的經驗數字，例如「我改了 5 版草稿之後」——真實的數字比誇大的比例更有說服力，也不會踩誤導的線。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "Threads 貼文有字數限制嗎？開頭要寫多長？",
-        "a": "有，一則貼文最多 500 字元，超過可以加上最多 10,000 字元的文字附件寫長文。不管長短，第一句都是勾子：把最有料的一句放在開頭，讓讀者在滑過的瞬間就停住，再用本工具產生開頭、接著寫正文即可。"
-      },
-      {
-        "q": "IG 文案開頭幾字最關鍵？被折疊怎麼辦？",
-        "a": "IG 動態牆的文案約前 125 字後會被折疊成「…更多」（官方沒公布精確數字，這是第三方實測的常見值）。所以結論、賣點、懸念都要寫進前 125 字；文案總上限是 2,200 字。被折疊是正常的，把勾子放前面就不怕。"
-      },
-      {
-        "q": "開頭加【】、🔥 這種符號會被演算法降觸及嗎？",
-        "a": "目前沒有任何官方說法指出裝飾符號會被降觸及。演算法看的是互動（停留、按讚、分享），符號只是讓第一句在視覺上跳出來、提高停住率。真正該避免的是整篇全是符號，或標題與內容不符——讀者點開發現被騙，下次就不點了。"
-      },
-      {
-        "q": "同一個開頭可以用在 IG、Threads 和小紅書嗎？",
-        "a": "公式可以共用，但語氣要調：Threads 適合口語、有立場的觀點句；IG 適合短、美、有懸念的文案開頭；小紅書則吃「標題黨＋乾貨承諾」的組合（例如保母級教程、避雷）。本工具產生的開頭是通用模板，貼上前按平台微調第一句的語氣即可。"
-      },
-      {
-        "q": "產生的開頭可以直接複製貼上嗎？",
-        "a": "可以，點「一鍵複製」就能直接貼到 Threads、IG 或小紅書。但建議先檢查一句：主題是不是你自己的真實經驗或數字。模板給的是骨架，正文還是要自己接著寫，勾子加正文合起來才是完整貼文。"
-      },
-      {
-        "q": "主題欄不知道要寫什麼，怎麼辦？",
-        "a": "不用寫完整文案，只要一句核心主張或經驗就好。越具體、工具產出的開頭越像你的話，例如預設範例「把心態放慢之後，工作效率反而變高了」。只寫「工作」「生活」這種大詞，產出的開頭也會跟著空泛。"
-      },
-      {
-        "q": "開頭加正文合起來超過 Threads 500 字怎麼辦？",
-        "a": "Threads 是一則貼文最多 500 字元，勾子本身不長，超標通常是正文太長。先用本站的字數計數器檢查全文，超了先砍正文的贅字和重複句，不要砍勾子——勾子被砍掉，整篇的停留效果就沒了。"
-      },
-      {
-        "q": "「90% 的人都不知道」這種句子可以直接用嗎？",
-        "a": "沒有真實數據支撐就不要照貼。絕對比例聽起來有力，但讀者一追問數據來源就穿幫，還有誤導的風險。改成自己的經驗數字，例如「我改了 5 版草稿之後才發現」，真實、可驗證，效果往往更好。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "The first 125 characters decide the click",
-        "p": "On the Instagram feed, captions get truncated behind \"…more\" after roughly the first 125 characters; on Threads, the opening line is all a scroller sees before deciding. Put the hook up front: a specific number, a counter-intuitive claim, or an unfinished thought. Type your topic into this tool, pick a category, and generate a first line before writing the body."
-      },
-      {
-        "h": "Four hook formulas and when to use each",
-        "p": "Curiosity & contrarian works for tutorials and tips — bracketed callouts and negative statements create a knowledge gap. Perspective & opinion fits Threads discussions — state your stance in line one, then argue. Empathy & emotion fits late-night, comforting posts — address the reader directly, like \"to everyone still grinding at 2am…\". Sales & urgency is built for group-buy posts — countdowns, limited stock, community-only pricing, right in the first line."
-      },
-      {
-        "h": "Threads vs Instagram vs Xiaohongshu: adapt the tone",
-        "p": "The formulas travel, the tone doesn't. Threads rewards conversational, opinionated openers. Instagram wants short, aesthetic, suspenseful first lines. Xiaohongshu responds to bold tutorial-style promises (\"nanny-level guide\", \"avoid these pitfalls\"). Generate a hook here, then tune the tone for the platform before posting."
-      },
-      {
-        "h": "One topic, 16 lines: filter by category, then pick one",
-        "p": "This tool gives 16 lines per topic: 4 categories with 4 phrasings each. Filter to one category first: curiosity for how-tos, perspective for discussion threads, empathy for late-night reflective posts, and sales for group-buy posts. Post only one line at a time and keep the rest — they become ready-made variants when you test a different hook on the same body later."
-      },
-      {
-        "h": "The tool only writes the first line: follow it with substance immediately",
-        "p": "A hook only stops the scroll; the next sentence is what keeps the reader. After pasting the hook, follow it at once with evidence, a story, or a number: if the hook says you rewrote a draft five times, the next sentence should say what was wrong with the first version. A hook followed by filler teaches readers to skip your hooks next time."
-      },
-      {
-        "h": "Test 2 to 3 hooks on the same post — and do not invent numbers",
-        "p": "You can repost the same body with a different hook a few days apart, but do not flood the feed back-to-back; keep whichever hook earned the best response as your template. Be careful with number hooks: phrasings like \"90% of people don't know\" need real data behind them. Without it, swap in your own experience — \"after rewriting the draft 5 times\" — which is verifiable and usually more persuasive."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Is there a character limit on Threads posts?",
-        "a": "Yes — 500 characters per post, with an optional text attachment of up to 10,000 characters for longer writing. Either way, the opening line is the hook: put your strongest sentence first so scrollers stop before swiping past."
-      },
-      {
-        "q": "How long can an Instagram caption be?",
-        "a": "Up to 2,200 characters, but only about the first 125 show in the feed before \"…more\" (Instagram publishes no official number; ~125 is the commonly tested figure). Put your conclusion, offer, or cliffhanger inside those first 125 characters."
-      },
-      {
-        "q": "Do brackets and emojis in the first line hurt reach?",
-        "a": "No official statement from Instagram or Meta says decorative symbols reduce reach. Ranking follows engagement (dwell time, likes, shares); symbols just make the first line visually pop so people stop scrolling. What actually hurts you is a hook that overpromises — readers who feel tricked won't click next time."
-      },
-      {
-        "q": "How many hashtags can I use on Instagram?",
-        "a": "Instagram Help now says up to 5 hashtags per post. Put them at the end of the caption or in a comment — never in the first 125 characters, where they would crowd out your hook."
-      },
-      {
-        "q": "Can I paste a generated hook as-is?",
-        "a": "Yes, the copy button pastes it straight into Threads, Instagram, or Xiaohongshu. Still, check one thing first: is the topic your own real experience or number? The template is a frame; you still need to write the body that follows it."
-      },
-      {
-        "q": "What should I type in the topic field?",
-        "a": "You do not need a full draft — one core claim or experience is enough. The more specific it is, the more the hook sounds like you. A vague word like \"work\" produces a vague hook; a concrete sentence like \"slowing down made me more productive\" gives the templates something real to work with."
-      },
-      {
-        "q": "What if the hook plus body exceeds the Threads 500-character limit?",
-        "a": "Threads counts the whole post, and the hook itself is short — overruns usually come from the body. Check the full text with this site's character counter first, then trim filler from the body rather than cutting the hook; without the hook, the post loses its stopping power."
-      },
-      {
-        "q": "Can I use a line like \"90% of people don't know\"?",
-        "a": "Not without real data behind it. Absolute percentages sound strong, but they fall apart the moment a reader asks for the source, and they risk misleading people. Use your own experience instead — \"after rewriting the draft 5 times\" — which is verifiable and often more convincing."
-      }
-    ]
-  },
-  "title": {
-    "nameZh": "日系花邊標題組裝器",
-    "nameEn": "Aesthetic Title Frame Builder",
-    "titleZh": "日系花邊標題組裝器｜IG / Threads 標題框與邊框文字美化｜字研所 TextLab",
-    "descriptionZh": "輸入文字即時生成日系星閃、蝴蝶結、角括號與花紋標題邊框，快速美化 Threads 與 IG 貼文標題。",
-    "titleEn": "Aesthetic Title Frame Builder | Japanese Header Frames | TextLab",
-    "descriptionEn": "Generate aesthetic Japanese header frames, sparkles, brackets and dividers for Instagram and Threads titles.",
-    "guideZh": [
-      {
-        "h": "IG 貼文標題怎麼裝飾？日系花邊讓第一行停留率翻倍",
-        "p": "滑社群時大家停留的時間不到 3 秒，一個有裝飾的標題行（例：✦ ─── 今日穿搭 ─── ✦）比光禿禿的文字更容易讓人停下來。本工具提供 12 種版式：星閃雙邊、愛心對稱、日系蝴蝶結 ౨ৎ、璀璨星光、角括號『 』、黑大括號【 】等，輸入文字即時預覽 12 種效果，一鍵複製貼到 IG 內文分段標題、Threads 貼文分隔線或限動文字，不用自己一個一個打符號。"
-      },
-      {
-        "h": "花邊標題的排版心法：整篇貼文只用一種風格",
-        "p": "裝飾的最大地雷是混搭——第一行用蝴蝶結、第二行用星閃、第三行用黑大括號，整篇貼文立刻變雜亂。建議一篇貼文鎖定一種風格（可愛風選 ౨ৎ 日系蝴蝶結＋夢幻蕾絲，俐落風選【 】黑大括號＋角括號）。標題字數超過 15 個字時選簡潔框線款，避免手機上換行被切斷；要加強層次感可以去站內花式字體工具把標題字先變形，再套上邊框。"
-      },
-      {
-        "h": "貼到 IG 或遊戲變成方框？選相容性最高的三款",
-        "p": "有些冷門裝飾字（例如奢華星光的組合字元）在舊款 Android 或部分遊戲暱稱欄位會缺字變成方框。最穩的三款是：【 】黑大括號、『 』角括號、[ ] 日系方括號——這幾個是 CJK 常用符號，幾乎所有裝置和平台都能正常顯示。要用的情境如果吃相容性（遊戲 ID、IG Bio、LINE 名稱），直接選這三款；IG 內文和 Threads 則 12 種全都可以用。"
-      },
-      {
-        "h": "12 款花邊怎麼挑？先看場合，再看標題長短",
-        "p": "12 款可以先分四組：可愛系是日系蝴蝶結、夢幻蕾絲、愛心對稱，適合穿搭、開箱、食記、寵物日常；俐落系是黑大括號、角括號、日系方括號、復古三點，適合工作週報、讀書心得、公告、課程大綱；華麗系是星閃雙邊、璀璨星光、雙星線條、奢華星光，適合節慶、抽獎、開團、活動宣傳；輕盈系是波浪紋，適合心情小記、短句、日記開頭。選好組別再看長短：標題 15 字以上選窄框（角括號、方括號、蝴蝶結），短標題才用寬框（星閃雙邊、雙星線條），避免手機上被切成兩行、框線看起來斷掉。"
-      },
-      {
-        "h": "長標題先算框的額度：框也是字數",
-        "p": "框的字元也要算進平台上限：星閃雙邊多 12 字、雙星線條多 16 字、角括號只多 4 字。Threads 一則 500 字、IG 貼文 2200 字、Bio 150 字，寫長文要先把框扣掉再寫正文，或貼到站內字數計數器對照 IG 列檢查。奢華星光含組合字元，在某些 App 會錯位、計數方式也可能不同，重要標題先用自己的手機貼一次確認再發。"
-      },
-      {
-        "h": "連載與系列貼文：固定一款框，讀者才認得你",
-        "p": "週更、連載、系列開箱不要每集換框：全系列鎖定同一款（例如每集都用黑大括號加上「第 X 集」），只換框內的文字；限動、精選封面、貼文分段標題沿用同一款，滑過去就知道是同一系列。框不能當成唯一資訊——系列名與關鍵字還是要用純文字寫在框裡，搜尋才抓得到，讀者用關鍵字也才找得到舊集數。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "日系花邊標題是什麼？",
-        "a": "就是用特殊符號把標題框起來裝飾的排版方式，常見於日系 IG 貼文和 Threads，例如 ౨ৎ 今日穿搭 ౨ৎ、✦ ─── 好物分享 ─── ✦。功能是讓標題在資訊流中更顯眼、分段更清楚。本工具輸入文字就能即時套用 12 種花邊版式並一鍵複製，不用記符號怎麼打。"
-      },
-      {
-        "q": "複製貼上到 IG 後變成方框 □ 怎麼辦？",
-        "a": "那是缺字：你用的裝飾字元在該裝置或 App 沒有對應的字形。解法是換成相容性最高的三款——【 】黑大括號、『 』角括號、[ ] 日系方括號，它們是 CJK 常用符號，幾乎所有手機和平台都支援。IG 內文和 Threads 比較寬容，12 種版式通常都能正常顯示。"
-      },
-      {
-        "q": "花邊標題可以用在 IG 簡介 Bio 嗎？",
-        "a": "可以，但要克制。Bio 只有 150 字額度，一個花邊框就會吃掉好幾個字，建議只在名字行或第一行用一次簡潔款（例如『 』角括號）。主戰場其實是貼文內文的分段小標和 Threads 的分隔線，那裡字數寬鬆，裝飾效果也最好。"
-      },
-      {
-        "q": "用特殊符號裝飾標題，會影響 IG 搜尋或觸及嗎？",
-        "a": "IG 搜尋主要看帳號名稱、Bio 關鍵字和貼文第一段的實際文字，裝飾符號本身不會被當成關鍵字，也不會降觸及。實務建議是：真正的關鍵字（例如「台北咖啡廳」）用純文字寫在花邊框裡面，這樣搜尋抓得到、視覺又好看，兩邊都顧到。"
-      },
-      {
-        "q": "12 款裡面，哪幾款最不容易變方框？",
-        "a": "常用標點款最穩：黑大括號、角括號、日系方括號、復古三點，幾乎所有裝置都有對應字形。日系蝴蝶結、夢幻蕾絲這類裝飾字在舊款 Android 或部分遊戲欄位可能缺字；奢華星光含組合字元，風險最高。重要場合先避開高風險款，或先貼到自己的手機測試一次再發。"
-      },
-      {
-        "q": "花邊框會吃掉多少字數？",
-        "a": "以字元數計：星閃雙邊多 12 字、雙星線條多 16 字、角括號只多 4 字。Threads 一則上限 500 字、IG 貼文 2200 字、Bio 150 字，都要先把框扣掉；組合字元與 emoji 在不同平台的計法可能不同，接近上限時先用站內字數計數器檢查一次。"
-      },
-      {
-        "q": "可以先套花式字體、再套花邊框嗎？",
-        "a": "可以，順序是先去花式字體工具把英文標題變形，再回來貼進標題框；中文不受花式字體影響，直接套框就好。提醒：變形字再加上奢華星光這類組合字元框，缺字風險會更高，正式發文前先在自己的手機貼一次確認顯示正常。"
-      },
-      {
-        "q": "貼到 LINE 名稱或遊戲暱稱要注意什麼？",
-        "a": "暱稱欄位比貼文內文嚴格：字數少、部分符號可能被擋或缺字。建議只用黑大括號、角括號、日系方括號這類窄框配短標題，先貼到遊戲聊天欄或 LINE 預覽看一次，確認顯示正常再設為正式名稱；IG 內文與 Threads 最寬鬆，12 款都能用。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "How to Decorate Instagram Post Titles: Aesthetic Frames That Stop the Scroll",
-        "p": "People spend less than 3 seconds on a post before scrolling. A decorated title line (e.g., ✦ ─── OUTFIT OF THE DAY ─── ✦) is far more likely to stop the scroll than plain text. This tool offers 12 frame styles — star dividers, heart symmetry, Japanese ribbon ౨ৎ, sparkles, corner brackets 『 』, heavy brackets 【 】 and more — with live previews for each. Type once, copy in one click, and paste into Instagram captions, Threads dividers, or Story text. No need to type each symbol by hand."
-      },
-      {
-        "h": "The Golden Rule of Decorated Titles: One Style Per Post",
-        "p": "The biggest mistake is mixing styles — ribbons on line one, sparkles on line two, heavy brackets on line three — and the post instantly looks chaotic. Lock one style per post: pick the ౨ৎ ribbon + lace for a cute vibe, or 【 】 heavy brackets for a clean look. For titles longer than 15 characters, choose the simpler frame styles so nothing breaks on narrow phone screens. Pair with the fancy fonts tool to stylize the title text before framing it for extra depth."
-      },
-      {
-        "h": "Boxes Instead of Symbols? Use the Three Most Compatible Frames",
-        "p": "Some exotic decorative characters (like the composite glyphs in the luxury sparkle style) can render as boxes on older Android phones or in certain game nickname fields. The three safest frames are: 【 】 heavy brackets, 『 』 corner brackets, and [ ] square brackets — all common CJK punctuation supported by virtually every device and platform. For compatibility-sensitive spots (game IDs, Instagram bios, LINE display names), use these three; for Instagram captions and Threads, all 12 styles work fine."
-      },
-      {
-        "h": "Picking from the 12 Frames: Match the Occasion, Then the Title Length",
-        "p": "Start with four groups. Cute: the Japanese ribbon, dreamy lace, and heart symmetry suit outfits, hauls, food posts, and pet diaries. Clean: heavy brackets, corner brackets, square brackets, and retro dots suit work logs, reading notes, announcements, and course outlines. Glam: sparkle dividers, starlight, double-star lines, and luxury sparkle suit festivals, giveaways, group buys, and event promos. Light: the wave suits mood notes, short lines, and diary openers. Then check length: titles over 15 characters need narrow frames (corner brackets, square brackets, ribbon), while wide frames (sparkle dividers, double-star lines) belong on short titles, so the frame does not break across two lines on a phone screen."
-      },
-      {
-        "h": "Count the Frame: It Eats Characters Too",
-        "p": "The frame counts toward the platform limit: sparkle dividers add 12 characters, double-star lines add 16, and corner brackets add only 4. Threads caps a post at 500 characters, Instagram captions at 2,200, and bios at 150, so subtract the frame before writing the body, or check the result against the Instagram row in the site's character counter. Luxury sparkle uses combining characters, which can misalign or count differently in some apps — test important titles by pasting them on your own phone first."
-      },
-      {
-        "h": "Series Posts: One Frame, Every Episode",
-        "p": "For weekly series, serials, or haul series, do not change frames each episode: lock one frame for the whole series (for example, heavy brackets plus “Ep. X”) and change only the text inside. Reuse the same frame in Stories, Highlights, and caption section headers, so readers recognize the series at a glance. The frame is not the information itself — keep the series name and keywords as plain text inside it, so search can find them and readers can find older episodes by keyword."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "What is an aesthetic title frame?",
-        "a": "It's a typography decoration style where the title is wrapped in special symbols, popular in Japanese-style Instagram posts and Threads — e.g., ౨ৎ OUTFIT OF THE DAY ౨ৎ or ✦ ─── HAUL ─── ✦. It makes titles stand out in the feed and clarifies section breaks. This tool applies 12 frame styles to your text instantly with one-click copy, so you never have to memorize the symbols."
-      },
-      {
-        "q": "Why do the frames turn into boxes □ after pasting into Instagram?",
-        "a": "That's a missing-glyph issue: the device or app doesn't have a font for that decorative character. Switch to the three most compatible frames — 【 】 heavy brackets, 『 』 corner brackets, [ ] square brackets — all common CJK punctuation supported on virtually every phone and platform. Instagram captions and Threads are more forgiving, and all 12 styles usually display fine there."
-      },
-      {
-        "q": "Can I use decorated titles in my Instagram bio?",
-        "a": "Yes, but sparingly. Bios have a 150-character limit and each frame eats several characters, so use a simple frame (like 『 』 corner brackets) on the name line or first line only. The real showcase is in caption section headers and Threads divider lines, where character limits are generous and the decoration shines."
-      },
-      {
-        "q": "Do decorative symbols hurt Instagram search or reach?",
-        "a": "Instagram search keys off your account name, bio keywords, and the actual words in the first lines of captions — decorative symbols are not indexed as keywords and don't reduce reach. Best practice: put real keywords (e.g., \"Taipei cafes\") in plain text inside the frame, so search engines can read them while the visuals stay pretty."
-      },
-      {
-        "q": "Which of the 12 frames are least likely to turn into boxes?",
-        "a": "Everyday punctuation frames are the safest: heavy brackets, corner brackets, square brackets, and retro dots have glyphs on virtually every device. Ribbon and lace decorations can go missing on older Android phones or in some game name fields, and luxury sparkle, which uses combining characters, carries the highest risk. For important posts, avoid the risky styles or test them by pasting on your own phone first."
-      },
-      {
-        "q": "How many characters does a frame add?",
-        "a": "Counting characters: sparkle dividers add 12, double-star lines add 16, and corner brackets add only 4. Threads caps a post at 500 characters, Instagram captions at 2,200, and bios at 150 — subtract the frame first. Combining characters and emoji may count differently across platforms, so check with the site's character counter when you are near a limit."
-      },
-      {
-        "q": "Can I apply a fancy font first, then add a frame?",
-        "a": "Yes — stylize the English title in the fancy fonts tool first, then paste it into a title frame; Chinese text is unaffected by the fonts tool, so frame it directly. Note that combining a stylized font with a combining-character frame like luxury sparkle raises the missing-glyph risk, so preview the result on your own phone before publishing."
-      },
-      {
-        "q": "What should I watch for in a LINE name or game nickname?",
-        "a": "Nickname fields are stricter than captions: they allow fewer characters, and some symbols may be blocked or render as boxes. Stick to narrow frames — heavy brackets, corner brackets, or square brackets — with a short title, and test by pasting into the game's chat box or a LINE preview first. Instagram captions and Threads are the most forgiving, where all 12 frames work."
-      }
-    ]
-  },
-  "layout": {
-    "nameZh": "IG 換行／Threads 排版工具",
-    "nameEn": "Instagram & Threads Formatter",
-    "titleZh": "IG 換行、Threads 排版工具｜空白文字與特殊符號一鍵複製｜字研所",
-    "descriptionZh": "免費 IG 換行與 Threads 排版工具：整理段落留白、隱形空白文字、分隔線與特殊符號，複製後可直接貼上社群貼文。",
-    "titleEn": "Instagram & Threads Formatter | Line Breaks & Invisible Text | TextLab",
-    "descriptionEn": "Format Instagram and Threads posts with line breaks, invisible text, dividers and Unicode symbols. Copy and paste directly into social posts.",
-    "guideZh": [
-      {
-        "h": "IG 貼文換行為什麼會被吃掉？",
-        "p": "IG 會自動清除貼文中的連續換行與行首空格，精心排好的版貼出去常變成一整坨。在本站的排版工具先排好、用預覽確認手機上的樣子，再一鍵複製貼上，就能保留段落留白。"
-      },
-      {
-        "h": "Threads 貼文怎麼排版好看？",
-        "p": "Threads 適合短段落加空行分隔重點：一段一個想法，段與段之間留空行，重點句可以用特殊符號或顏文字點綴。本站排版工具可即時預覽，避免發出去才發現擠成一團。"
-      },
-      {
-        "h": "排版時空白字元怎麼用？",
-        "p": "單純按 Enter 的空行有時會被平台吃掉。在需要強制留白的地方插入透明空白字元，換行就不會消失；空白字元可到本站「透明空白文字產生器」一鍵複製。"
-      },
-      {
-        "h": "先選對平台：Threads 500、IG 2200／125 摺疊、小紅書 1000、簡介 150",
-        "p": "排版前先在「目標平台與字數」選好平台，計數器會跟著換上限：Threads 500 字、IG 貼文 2200 字、小紅書 1000 字、IG 簡介 150 字。超過上限時計數會變紅字警告，先刪到上限內再複製，不要貼上去才發現被截斷。IG 貼文特別注意 125 字摺疊線：超過 125 字會出現「...更多」提示，開頭第一句要先講重點或放鉤子，摺疊後的內容是給點進來的人看的。簡介 150 字更要先算好，名字、主題、聯絡方式塞不下時，先砍形容詞、留聯絡方式。"
-      },
-      {
-        "h": "段落格式＋標題裝飾怎麼搭：舒展、緊湊、項目符號各有場合",
-        "p": "「段落格式」有三種：舒展留白把每段中間空一行，適合日常分享與長文；緊湊排列段落貼緊，適合公告與資訊量大的貼文；自動項目符號會在第二行起每行前加「・」，適合三件事清單、步驟、重點整理，第一行是標題不會被加點。標題裝飾有五款加無裝飾：星光 ✦ 配品牌公告最亮眼，柔和 ୨୧ 配日常與旅行，日系 『』 配書摘與語錄，極簡 ─── 配專業觀點，波浪 〰︎ 配輕鬆心情。先選範本（日常分享／Threads 觀點／品牌公告／旅行紀錄）再調格式，選完仍可自由改內文。"
-      },
-      {
-        "h": "空行怎麼撐住：工具用隱形空白，貼不上去再換可見字元",
-        "p": "貼文空行被吃掉，是因為那一行完全沒有內容、平台存檔時直接清掉。本工具的解法是：段落之間的空行放一個點字空白 U+2800，看起來是空行、實際有字元，IG／Threads 就不會清掉；預覽裡空行會顯示淡灰色「隱形空白 · 貼上後看不見」的提示，複製出去時那行提示不會出現。如果貼到某個 App 還是被吃掉，就不要再用隱形字元，改在空行手動打一個圓點 · 或一排分隔線 ──────────，可見字元一定留得住，只是版面會多一個符號。輸入時每段分行寫就好，選「舒展留白」工具會自動把段距拉開；你自己打的連續空行會被整理成一段間距，不會越空越大。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "IG 限動的文字可以換行排版嗎？",
-        "a": "可以。先在本工具排好版、複製，再到 IG 限動的文字框貼上；建議分段不要太多，限動版面較小，段落太長會被截斷。"
-      },
-      {
-        "q": "複製過去的排版在 Android 和 iPhone 看起來一樣嗎？",
-        "a": "基本一致。兩大系統對換行與空白字元的處理相同；若排版中用了特殊符號，極少數舊裝置可能顯示為方框。"
-      },
-      {
-        "q": "排版工具是免費的嗎？",
-        "a": "免費，不需註冊，所有操作都在瀏覽器端完成，不會上傳你的文字內容。"
-      },
-      {
-        "q": "可以排好直接發佈到 IG 嗎？",
-        "a": "不行，本站是排版輔助工具。排好後一鍵複製，到 IG App 手動貼上發佈。"
-      },
-      {
-        "q": "選 IG 簡介 150 字，計數器是怎麼算的？",
-        "a": "按字元數即時計算，貼上文字後計數器立刻顯示目前字數／上限；超過上限計數會變紅字警告，要先刪到 150 字以內再複製。Emoji 在計數裡佔 2 字，不同平台計法可能差一點，簡介接近上限時留幾字緩衝最保險。"
-      },
-      {
-        "q": "自動項目符號會動到第一行嗎？",
-        "a": "不會。第一行被當成標題，不加符號；從第二行起每行前面加「・」。想讓第一行也變項目，就把標題另外寫一行，或改用舒展留白手動分行。"
-      },
-      {
-        "q": "中英混打看起來很擠，可以自動補空格嗎？",
-        "a": "可以，預設已開啟「自動補齊中英／Emoji 呼吸空格」，會在中文與英數字、Emoji 之間補一個半形空格；不喜歡這種留白可以取消勾選，排版結果會立刻跟著變。"
-      },
-      {
-        "q": "AI 貼文助手寫好的文案，可以直接送來排版嗎？",
-        "a": "可以。在 AI 社群貼文助手產出文案後，按「¶ 送去排版換行」按鈕，文字會自動帶到排版工具的輸入框，不用自己複製貼上；再選平台、段落格式與標題裝飾，一鍵複製就能發。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "Why does Instagram eat my line breaks?",
-        "p": "Instagram strips consecutive line breaks and leading spaces, turning a nicely formatted caption into a wall of text. Format it in this tool first, check the preview, then copy and paste to keep your paragraph spacing."
-      },
-      {
-        "h": "How to format Threads posts?",
-        "p": "Threads reads best with short paragraphs separated by blank lines: one idea per paragraph, with key lines accented by symbols or kaomoji. Use the preview here to avoid posting a cramped block of text."
-      },
-      {
-        "h": "Pick the platform first: Threads 500, IG 2200 with a 125-char fold, Xiaohongshu 1000, bio 150",
-        "p": "Choose the target platform before formatting and the counter switches limits: Threads 500 chars, Instagram posts 2200, Xiaohongshu 1000, IG bio 150. Over the limit, the counter turns red — trim before copying, not after pasting. Instagram's 125-char fold deserves special care: anything past 125 chars hides behind '...more', so put the hook or key point in the first line; the rest is for readers who tap through. Bios at 150 chars need the same discipline: cut adjectives first, keep contact info."
-      },
-      {
-        "h": "Three paragraph styles and five title decorations: match them to the post",
-        "p": "Paragraph spacing has three modes: Spacious puts a blank line between paragraphs for diaries and long posts; Compact keeps paragraphs tight for announcements and info-dense posts; Auto bullets adds '・' to every line from the second on, perfect for three-point lists, steps and takeaways — the first line stays a title and never gets a bullet. Title decorations come in five styles plus none: Sparkle ✦ for brand drops, Soft ୨୧ for daily life and travel, CJK Quotes 『』 for quotes and reading notes, Minimal ─── for professional takes, Wave 〰︎ for easy moods. Start from a template (Daily update / Threads take / Brand update / Travel diary) and keep editing after you pick one."
-      },
-      {
-        "h": "How blank lines survive: invisible blanks here, visible characters as fallback",
-        "p": "Blank lines disappear because the line is truly empty and the platform trims it on save. This tool fills each gap with a Braille blank U+2800: it looks empty but counts as a character, so Instagram and Threads keep it. In the preview, blank lines show a grey 'Invisible blank · hidden after pasting' hint that never makes it into your copied text. If some app still eats it, stop using invisible characters and type a visible dot · or a divider line ────────── on the empty line instead — visible characters always survive, at the cost of one extra mark. Just write one paragraph per line; Spacious mode stretches the gaps for you, and extra blank lines you typed collapse to a single gap instead of growing."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Can I format text for Instagram Stories?",
-        "a": "Yes. Format it here, copy it, then paste into the Story text box. Keep paragraphs short, as Story space is limited."
-      },
-      {
-        "q": "Does the formatting look the same on Android and iPhone?",
-        "a": "Mostly yes. Both systems handle line breaks and blank characters the same way; very old devices may show boxes for rare symbols."
-      },
-      {
-        "q": "Is it free?",
-        "a": "Yes. Free, no sign-up, everything runs in your browser."
-      },
-      {
-        "q": "How does the 150-char bio counter count?",
-        "a": "By characters, live as you type; over the limit the counter turns red, so trim to 150 before copying. Emoji count as 2 in the counter, and platforms may count slightly differently, so leave a few characters of slack when you are near the limit."
-      },
-      {
-        "q": "Does auto-bullet change the first line?",
-        "a": "No. The first line is treated as the title and gets no bullet; bullets start from the second line. If you want the first line bulleted too, write the title on its own line or switch to Spacious mode and break lines by hand."
-      },
-      {
-        "q": "Can I add breathing spaces between Chinese and English automatically?",
-        "a": "Yes, 'Auto-space CJK, English & Emoji' is on by default and inserts a half-width space between Chinese characters and Latin letters, digits or emoji. Uncheck it if you prefer tight text; the preview updates immediately."
-      },
-      {
-        "q": "Can a draft from the AI post assistant go straight to formatting?",
-        "a": "Yes. In the AI Social Post Assistant, press '¶ Send to layout' and the draft lands in this tool's input box automatically — no manual copy-paste. Then pick the platform, paragraph style and title decoration, and copy once to post."
-      }
-    ]
-  },
-  "bio": {
-    "nameZh": "IG / Threads Bio 排版工具",
-    "nameEn": "Instagram & Threads Bio Studio",
-    "titleZh": "IG / Threads 個人檔案 Bio 排版美化工具｜字研所 TextLab",
-    "descriptionZh": "一鍵生成質感 IG 個人檔案 Bio、Threads 簡介佈置、花式字體、符號與風格排版分隔線。",
-    "titleEn": "Instagram & Threads Bio Studio | Profile Designer | TextLab",
-    "descriptionEn": "Design Instagram and Threads bios with Unicode fonts, symbols, dividers and profile layout templates.",
-    "guideZh": [
-      {
-        "h": "IG Bio 黃金四行：名字行、定位行、標籤行、行動呼籲",
-        "p": "好看的 Bio 都是四行結構：第一行姓名或稱呼讓人記住你是誰；第二行身份定位一句話說清楚你分享什麼（例：☁️ Slow living & coffee）；第三行城市或標籤加地區感；第四行動呼籲放 👇🏼 引導點連結。本工具四個欄位正好對應這四行，右上角即時顯示字數（x/150），填完一鍵複製貼上即可。"
-      },
-      {
-        "h": "Threads 簡介可以跟 IG Bio 共用嗎？可以，但語氣要換",
-        "p": "Threads 的氛圍比 IG 更隨性口語，太精緻的 Bio 在那裡反而顯得生硬。建議共用骨架、改寫語氣：IG 版用「🎨 Digital Product Designer」，Threads 版改成「畫圖的，偶爾寫字」。工具內建「Threads 思考紀錄」範本，一鍵套用再微調，比從零寫快得多。連結只留最重要的那一個。"
-      },
-      {
-        "h": "Bio 換行儲存後被吃掉？用空白字元留白",
-        "p": "IG 會把完全空白的行壓掉，這是很多人排好版、儲存後又黏在一起的原因。解法是在想留白的行放一個看不見的 Unicode 字元：ㅤ（U+3164）或 ⠀（U+2800）。先在手機備忘錄把整段 Bio 排好（空行放空白字元），再一次整段複製貼到 IG，比在 IG 輸入框裡直接打穩定得多。"
-      },
-      {
-        "h": "名字行不要只寫名字：放「名字＋主題關鍵字」",
-        "p": "本工具第 1 欄對應的是顯示名稱，不是 @ 帳號名稱：顯示名稱可以放中文、符號和主題關鍵字，而且會被搜尋。只寫「米亞」，別人搜「台北美食」找不到你；改成「米亞｜台北美食」，第一眼就知道你是誰、分享什麼。@ 帳號名稱則是全站唯一的識別碼，決定你的個人檔案網址和別人標註你的方式，改了會影響舊連結，所以 @ID 求穩、好記就好，關鍵字補在名字行。"
-      },
-      {
-        "h": "範本套用後三步改寫，才不會跟別人撞款",
-        "p": "工具內建 5 款範本（極簡質感、創作者／設計師、美食＆咖啡日誌、軟萌日系、Threads 思考紀錄），套用只是起點。第一步把名字行換成自己的名字＋主題；第二步把定位行換成你真正分享的內容，不要留範例的「Slow living & coffee」；第三步只留 1～2 個代表你的符號，範例的城市、聯絡信箱一併換掉。套用後直接複製貼上，最容易露餡的就是沒改掉的範例內容。"
-      },
-      {
-        "h": "連結放幾個才對：一般帳號最多 5 個，但行動呼籲只指一個",
-        "p": "現在 IG 個人檔案連結一般帳號最多可以放 5 個，不必為了塞連結另外開連結頁工具；超過 5 個、或想追蹤每個連結的點擊，才需要外部連結頁。重點是順序：把最重要的設為主要連結，Bio 第 4 行的行動呼籲只指那一個，例如「👇🏼 最新食記在連結」。連結換了主題，行動呼籲那行也要跟著換，否則點進去的內容跟 Bio 講的不一樣，人就走了。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "IG Bio 有字數限制嗎？",
-        "a": "有，150 字。一個 Emoji 約佔 1～2 字，裝飾符號和換行也都算字數，寫太滿會被截斷。本工具右上角即時顯示「x/150」字數，超過就刪減幾句再貼，避免送出後才發現被吃字。"
-      },
-      {
-        "q": "花式字體用在 IG 簡介會變成方框嗎？",
-        "a": "看字體冷門程度。常見的粗體、斜體、全形等風格在主流手機都能正常顯示；太冷門的裝飾字在舊款 Android 或部分裝置可能缺字變方框。建議先用工具的即時預覽看效果，拿不定主意就改用 ★✦ 這類幾乎不會缺字的符號。需要靈感可以去站內的花式字體工具挑。"
-      },
-      {
-        "q": "Bio 排好換行，儲存後又黏在一起怎麼辦？",
-        "a": "通常是空白行被 IG 壓掉了。在空白行貼入空白字元 ㅤ（U+3164），讓那一行「看起來空白但實際有字元」，就能保留留白。如果直接按 Enter 換行已經能正常保留，就不需要加空白字元。"
-      },
-      {
-        "q": "個人帳號的 Bio 跟創作者帳號寫法有什麼不同？",
-        "a": "個人帳號挑 2～3 項最能代表你的興趣就好，Bio 不是履歷，不用把星座、MBTI、工作全塞進去。創作者或工作帳號則要加「分享主題＋聯絡方式」，讓第一次看到的人秒懂這個帳號在做什麼。工具內建「創作者 / 設計師」範本，一鍵套用就有專業骨架。"
-      },
-      {
-        "q": "IG Bio 可以放幾個連結？",
-        "a": "一般帳號最多 5 個（訂閱 Meta One 方案可放更多）。放滿 5 個不代表有效：訪客通常只點第一個看到的主要連結，所以先決定哪一個最重要、設為主要連結，再讓 Bio 第 4 行的行動呼籲指著它，其他連結只是備用。"
-      },
-      {
-        "q": "顯示名稱和 @ 帳號名稱有什麼不同？",
-        "a": "顯示名稱就是 Bio 頂端的名字行，可以放中文、符號和主題關鍵字，也會被搜尋，改寫成本低；@ 帳號名稱是全站唯一的 ID，決定個人檔案網址和別人標註你的方式，改了會影響舊連結和舊標註。本工具第 1 欄填的就是顯示名稱，@ID 另外在 IG 設定裡改，兩者要分開想。"
-      },
-      {
-        "q": "Threads 簡介也是 150 字嗎？",
-        "a": "是，同樣以 150 字為上限，本工具右上角的 x/150 計數器兩邊都適用。差別在語氣：Threads 比 IG 更口語，骨架可以共用，但定位行要重寫成像跟朋友講話的句子，太精緻的 IG 版 Bio 直接搬過去會顯得生硬。"
-      },
-      {
-        "q": "Bio 超過 150 字被截斷，先刪什麼？",
-        "a": "照這個順序刪：先刪重複的裝飾符號，再刪城市／標籤行，最後刪行動呼籲的贅字；名字行和定位行最後才動，因為那兩行決定別人要不要追蹤你。刪到工具計數器顯示 150 以內再貼，不要貼上後才發現結尾被吃掉。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "The 4-line bio formula that works everywhere",
-        "p": "Good bios follow a four-line structure: line 1 is your name or handle so people remember you; line 2 is your role in one phrase (e.g. ☁️ Slow living & coffee); line 3 is your city or tags; line 4 is a call to action with 👇🏼 pointing to your link. This tool's four fields map exactly to those lines, with a live character counter (x/150) up top — fill them in, copy, and paste."
-      },
-      {
-        "h": "Can I reuse my Instagram bio on Threads? Yes, but change the tone",
-        "p": "Threads feels more casual than Instagram, and a polished IG bio can look stiff there. Keep the same skeleton but rewrite the tone: '🎨 Digital Product Designer' on IG becomes something like 'designer, occasional writer' on Threads. The built-in 'Threads Thoughts' template gives you a one-click starting point to tweak. Keep just your single most important link."
-      },
-      {
-        "h": "Line breaks disappearing? Use invisible characters",
-        "p": "Instagram collapses fully empty lines, which is why a nicely spaced bio turns into one blob after saving. Put an invisible Unicode character on the lines you want to keep blank: ㅤ (U+3164) or ⠀ (U+2800). Compose the whole bio in your phone's notes app first (with invisible characters on the blank lines), then paste it into Instagram in one go — far more reliable than typing in IG's own editor."
-      },
-      {
-        "h": "Don't put just your name on line 1: use 'name + niche keyword'",
-        "p": "The tool's first field is your display name, not your @ handle: the display name can hold other languages, symbols and niche keywords, and it is searchable. Just 'Mia' tells nobody what you post; 'Mia | Taipei food' says who you are and what you share at a glance. Your @ handle is the unique ID behind your profile URL and mentions, so keep it stable and memorable — put the keywords in the display name instead."
-      },
-      {
-        "h": "After applying a template, rewrite it in three steps",
-        "p": "The tool ships five templates (Minimalist, Creator / Designer, Food & Coffee, Kawaii & Soft, Threads Thoughts) — applying one is only the starting point. First, swap line 1 for your own name plus niche; second, rewrite line 2 with what you actually post instead of the sample 'Slow living & coffee'; third, keep just one or two signature symbols and replace the sample city and contact email. Pasting a template unchanged is most obvious exactly where the sample text survives."
-      },
-      {
-        "h": "How many links? Up to 5 on a regular account — but point the CTA at one",
-        "p": "A regular Instagram account can now add up to 5 bio links, so you don't need an external link page just to hold a few links; you only need one if you pass 5 links or want per-link click tracking. What matters is order: set your most important link as the primary link, and let line 4 of your bio point at that one only, e.g. '👇🏼 Latest food posts in the link'. If you swap the primary link, rewrite the CTA line too, or visitors will land somewhere your bio didn't promise."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "How many characters can an Instagram bio have?",
-        "a": "150 characters. Each emoji counts as roughly 1–2 characters, and decorative symbols and line breaks count too, so an overstuffed bio gets cut off. This tool shows a live 'x/150' counter at the top — trim before you paste instead of discovering missing text after saving."
-      },
-      {
-        "q": "Will fancy Unicode fonts break in my bio?",
-        "a": "It depends on how exotic the font is. Common styles (bold, italic, fullwidth) render fine on mainstream phones; very rare decorative glyphs may show as boxes on older Android devices. Preview your bio in the tool first, and when in doubt use classic symbols like ★✦ that almost never break. The site's fancy-font tool is a good place to pick styles."
-      },
-      {
-        "q": "My bio line breaks collapsed after saving. How do I fix it?",
-        "a": "Instagram usually deletes completely empty lines. Paste an invisible character ㅤ (U+3164) onto the blank lines so each one 'looks empty but technically contains a character', and the spacing survives. If plain Enter line breaks already stick for you, you don't need the invisible characters."
-      },
-      {
-        "q": "Should a creator bio be written differently from a personal bio?",
-        "a": "Yes. A personal bio only needs 2–3 interests that represent you — it's not a CV. A creator or business bio should add your niche plus a contact line so first-time visitors instantly get what the account is about. The built-in 'Creator / Designer' template gives you that professional skeleton in one click."
-      },
-      {
-        "q": "How many links can I put in my Instagram bio?",
-        "a": "Up to 5 on a regular account (a Meta One subscription allows more). Filling all five doesn't help by itself: visitors usually tap only the primary link they see first. Decide which link matters most, set it as primary, and let your bio's call-to-action line point at it; the rest are backups."
-      },
-      {
-        "q": "What's the difference between a display name and an @ handle?",
-        "a": "The display name is the name line at the top of your bio: it can hold other languages, symbols and niche keywords, it's searchable, and it's cheap to rewrite. The @ handle is your account's unique ID — it sets your profile URL and how others mention you, and changing it breaks old links and mentions. This tool's first field is the display name; the @ handle lives in Instagram's settings, so plan them separately."
-      },
-      {
-        "q": "Is a Threads bio also 150 characters?",
-        "a": "Yes, Threads bios share the same 150-character limit, so this tool's x/150 counter works for both. The difference is tone: Threads reads more conversational than Instagram, so keep the same skeleton but rewrite the role line like you're talking to a friend — a polished IG bio pasted as-is looks stiff there."
-      },
-      {
-        "q": "My bio is over 150 characters and gets cut off. What do I trim first?",
-        "a": "Trim in this order: repeated decorative symbols first, then the city/tag line, then filler words in the call to action — and touch the name and role lines last, because those two decide whether someone follows you. Get the tool's counter to 150 or under before you paste, instead of discovering the ending was eaten afterwards."
-      }
-    ]
-  },
-  "symbols": {
-    "nameZh": "特殊符號大全",
-    "nameEn": "Unicode Symbols Library",
-    "titleZh": "特殊符號大全 2026｜愛心、星星、箭頭、日系花樣符號一鍵複製｜字研所 TextLab",
-    "descriptionZh": "收錄超過 2000 款特殊符號：星星、愛心、箭頭、框線、日系花紋與標題括號，支援搜尋、分類與一鍵複製。",
-    "titleEn": "Unicode Symbols Library 2026 | Search & Copy Symbols | TextLab",
-    "descriptionEn": "Search and copy more than 2,000 Unicode symbols, stars, hearts, arrows, brackets, borders and dividers.",
-    "guideZh": [
-      {
-        "h": "IG、Threads 個人檔案的特殊符號怎麼用？",
-        "p": "在上方搜尋框輸入關鍵字（例如：愛心、星星、箭頭），或直接瀏覽分類，點一下符號即自動複製。接著貼到 IG 個人檔案、精選名稱或 Threads 貼文即可。IG、Threads 對 Unicode 特殊符號相容度很高，極少數舊款手機可能把罕見符號顯示成方框，換一個常見符號就好。"
-      },
-      {
-        "h": "遊戲暱稱加特殊符號，有什麼要注意？",
-        "p": "多數手遊暱稱接受 ★ ♪ ✿ ❀ 這類常見符號，但部分遊戲會擋下太罕見的字元或判定為非法字元。建議先用常用符號組合，進遊戲實際測試能正常顯示再定案；另外暱稱有字數上限，符號太多可能被截斷。"
-      },
-      {
-        "h": "日系花樣符號、標題裝飾框怎麼排？",
-        "p": "♡・゜・。這類日系花紋適合放在貼文標題前後當裝飾，例如「♡・゜・本日穿搭・゜・♡」。本站收錄括號、框線、分隔線分類，可以把多個符號組合起來，先在本頁拼好再一次複製，貼文排版一次到位。"
-      },
-      {
-        "h": "符號貼上後變成方框 □ 或問號怎麼辦？",
-        "p": "這表示該裝置的字型沒有收錄這個字元（缺字），不是複製失敗。解法是換一個更常見的符號：愛心、星星、箭頭、音符這類基本符號幾乎所有手機和電腦都支援；越冷門的符號，缺字機率越高。"
-      },
-      {
-        "h": "限動、貼文的「分隔線」怎麼挑才好看？",
-        "p": "本站「線條與分隔」「分隔線與邊框」兩個分類就是為這個準備的。限動文字上下適合短裝飾線（例如 ⋆ ˚｡⋆），貼文段落之間適合長一點的虛線或波浪線。一個實用提醒：IG 自介只有 150 個字元，符號、空格、換行全部都算，一條裝飾線可能佔掉十幾個字元——建議在本頁先把整段拼好、數好字數，再一次複製貼上，避免貼上後才發現被截斷。"
-      },
-      {
-        "h": "數字圈圈 ①②③：鍵盤打不出來的序號這樣拿",
-        "p": "① 到 ⑳ 是 Unicode 的「帶圈數字」（U+2460 起），鍵盤本來就打不出來，複製貼上是最正規的用法。本站「數字與序號」分類一次收齊 ①–⑳、羅馬數字 Ⅰ–Ⅹ 和上標 ⁰–⁹，適合教學步驟、排行榜、注意事項的編號。進階用法：在 Word 用「插入 → 符號」也能找到它們；但要注意超過 20 就沒有帶圈數字了，長清單改用一般數字。另外螢幕閱讀器可能會把 ① 念成「circled one」，無障礙考量上重要資訊別只靠圈圈數字傳達。"
-      },
-      {
-        "h": "箭頭＋項目符號：讓 Threads 分點清單更好讀",
-        "p": "Threads 貼文沒有粗體也沒有項目符號功能，想分點只能靠符號排版。本站「箭頭符號」「項目與標記」「打勾與叉號」三個分類就是解法：每行開頭放 ➤、✓ 或 •，一眼就是清單。實戰建議：一行只講一個重點、清單別超過五點、同一篇貼文只用一種開頭符號；混用全形半形符號容易在手機上對不齊，選定一種風格就貫徹到底。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "特殊符號複製到 IG，會顯示不出來嗎？",
-        "a": "絕大多數情況下可以。IG、Threads、LINE 都完整支援 Unicode，愛心、星星、箭頭這類常用符號在 iPhone 和 Android 都能正常顯示；只有極冷門的符號在舊裝置上可能變成方框。"
-      },
-      {
-        "q": "這些特殊符號可以用在遊戲 ID 或暱稱嗎？",
-        "a": "可以，但要看遊戲規定。多數手遊接受常見符號，少數會擋罕見字元；建議先用 ★ ♪ ✿ 等熱門符號測試，確認顯示正常再正式使用。"
-      },
-      {
-        "q": "iPhone 內建鍵盤打不出特殊符號怎麼辦？",
-        "a": "iPhone 鍵盤本來就沒有特殊符號區，這正是這類工具存在的理由：在本站點一下符號即複製，再貼到任何 App，不需要安裝額外鍵盤。"
-      },
-      {
-        "q": "特殊符號和 emoji 有什麼不一樣？",
-        "a": "特殊符號是純文字字元（Unicode），在任何字型下都顯示同一種樣式、不會變色，也不會被平台自動轉成圖片；emoji 則是彩色圖形，在不同手機上長相可能不同。想要風格統一的排版，特殊符號更可靠。"
-      },
-      {
-        "q": "複製特殊符號要錢嗎？需要註冊嗎？",
-        "a": "完全免費，不需註冊。點一下即複製，全程在瀏覽器端完成，不會上傳任何內容。"
-      },
-      {
-        "q": "特殊符號貼到 LINE，會跑版或變很小嗎？",
-        "a": "LINE 完整支援 Unicode，貼上不會亂碼。但 LINE 的字型把某些裝飾符號畫得比較小，重要資訊（時間、地點、金額）建議用 ★ → ✓ 這類筆畫清楚的常用符號。不確定的組合，先傳給自己或只開一個人的測試群組看一眼再發。"
-      },
-      {
-        "q": "①②③ 貼到 Word、Excel、PPT 能正常顯示和列印嗎？",
-        "a": "可以。Office 全系列完整支援 Unicode，顯示、列印、轉 PDF 都正常。唯一要注意的是排序：Excel 會把 ① 當成文字而不是數字，沒辦法直接按 1、2、3 的數值排序；需要排序的表格，建議另外留一欄純數字。"
-      },
-      {
-        "q": "分隔線裝飾會吃掉 IG 自介的字數嗎？",
-        "a": "會。IG 自介上限 150 個字元，符號、空格、換行全部都算在內，一條裝飾分隔線可能佔掉十幾個字元。排版時先把整段在本頁拼好，數好字數再貼；如果字數爆了，優先刪裝飾線、保留聯絡資訊。"
-      },
-      {
-        "q": "為什麼同一個符號，在朋友手機上看起來不太一樣？",
-        "a": "特殊符號是純文字，長相由每支手機、每台電腦的字型決定，iOS、Android、Windows 畫出來的細節本來就略有不同——但它永遠是文字，不會像 emoji 那樣變色或變成圖片。想要所有人看到完全一樣的樣子，只有截圖成圖片一途。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "How do I use these symbols on Instagram and Threads?",
-        "p": "Type a keyword (e.g. heart, star, arrow) in the search box or browse the categories, then click a symbol to copy it instantly. Paste it into your Instagram bio, highlight names, or Threads posts. Instagram and Threads support Unicode symbols well; very rare symbols may show as boxes on older phones—just pick a more common one."
-      },
-      {
-        "h": "Can I use symbols in game nicknames?",
-        "p": "Most mobile games accept common symbols like ★ ♪ ✿ ❀, but some block rare characters as invalid. Test your nickname in-game first with popular symbols, and keep it short—nicknames have character limits and long symbol strings may get cut off."
-      },
-      {
-        "h": "How do I build decorative Japanese-style frames?",
-        "p": "Combine ornaments like ♡・゜・ around your headings, for example \"♡・゜・Today's outfit・゜・♡\". This page includes brackets, borders, and divider categories—compose your decoration here, copy it once, and paste it into your post."
-      },
-      {
-        "h": "A symbol pastes as a box □ or question mark. What now?",
-        "p": "That means the device's font doesn't include the character (a missing glyph), not a copy failure. Switch to a more common symbol: hearts, stars, arrows, and music notes render on virtually every phone and computer, while obscure symbols are more likely to break."
-      },
-      {
-        "h": "How do I pick divider lines for Stories and posts?",
-        "p": "The \"Lines & Dividers\" and \"Dividers & Borders\" categories exist for exactly this. Short decorative lines (like ⋆ ˚｡⋆) suit the top and bottom of Story text, while longer dashes or wavy lines suit breaks between post paragraphs. One practical note: an Instagram bio allows only 150 characters, and symbols, spaces, and line breaks all count — a single decorative divider can eat a dozen or more characters. Compose the whole block here, count the characters, then copy and paste in one go."
-      },
-      {
-        "h": "Circled numbers ①②③: grabbing sequence numbers your keyboard can't type",
-        "p": "① through ⑳ are Unicode \"enclosed numbers\" (starting at U+2460) — no keyboard types them, so copy-paste is the proper way to use them. The \"Numbers & Sequences\" category collects ①–⑳, Roman numerals Ⅰ–Ⅹ, and superscripts ⁰–⁹ in one place, perfect for tutorial steps, rankings, and numbered notes. Power users: Word's Insert → Symbol menu has them too. Note there is no circled number past 20, so long lists should use plain digits. Also, screen readers may announce ① as \"circled one\" — don't rely on circled numbers alone for critical information."
-      },
-      {
-        "h": "Arrows + bullets: making Threads lists scannable",
-        "p": "Threads posts have no bold or bullet-list formatting, so symbols are your only layout tool. The \"Arrows\", \"Bullets & Markers\", and \"Checks & Crosses\" categories are the answer: start each line with ➤, ✓, or • and it reads as a list instantly. Practical tips: one point per line, no more than five items, and stick to a single opener symbol per post. Mixing full-width and half-width symbols can misalign on phones — pick one style and commit."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Will copied symbols display correctly on Instagram?",
-        "a": "In almost all cases, yes. Instagram, Threads, and LINE fully support Unicode; common symbols like hearts, stars, and arrows render fine on iPhone and Android. Only very obscure symbols may appear as boxes on older devices."
-      },
-      {
-        "q": "Can I use these symbols in my game ID?",
-        "a": "Yes, depending on the game. Most mobile games accept common symbols, though a few block rare characters. Start with popular ones like ★ ♪ ✿, test in-game, then finalize."
-      },
-      {
-        "q": "My iPhone keyboard has no symbol section. What should I do?",
-        "a": "That's normal—the iPhone keyboard doesn't include special symbols. Click any symbol on this page to copy it, then paste into any app. No extra keyboard app needed."
-      },
-      {
-        "q": "What's the difference between symbols and emoji?",
-        "a": "Symbols are plain text characters (Unicode) that render in a single style everywhere and never turn into images. Emoji are colorful graphics that can look different on each phone. For consistent styling, symbols are more reliable."
-      },
-      {
-        "q": "Is copying symbols free? Do I need an account?",
-        "a": "Completely free, no sign-up required. One click copies the symbol, everything runs in your browser, and nothing is uploaded."
-      },
-      {
-        "q": "Will symbols break the layout or shrink in LINE?",
-        "a": "LINE fully supports Unicode, so pasting won't garble anything. But LINE's font renders some decorative symbols quite small — use clear, common symbols like ★ → ✓ for critical info (time, place, price). Unsure about a combo? Send it to yourself or a one-person test group first."
-      },
-      {
-        "q": "Do ①②③ display and print correctly in Word, Excel, and PowerPoint?",
-        "a": "Yes. Office apps fully support Unicode, so display, printing, and PDF export all work. The one caveat is sorting: Excel treats ① as text, not as the number 1, so you can't sort by numeric value — keep a separate plain-number column if you need to sort."
-      },
-      {
-        "q": "Do decorative dividers eat into my Instagram bio character limit?",
-        "a": "Yes. The bio cap is 150 characters, and symbols, spaces, and line breaks all count — one decorative divider can take a dozen or more. Compose the full block here, check the count, then paste; if you're over, cut dividers first and keep your contact info."
-      },
-      {
-        "q": "Why does the same symbol look slightly different on my friend's phone?",
-        "a": "Symbols are plain text — their exact look comes from each device's font, so iOS, Android, and Windows render slightly different details. But a symbol is always text: it never gets recolored or converted into an image the way emoji do. The only way everyone sees pixel-identical results is a screenshot."
-      }
-    ]
-  },
-  "emoji": {
-    "nameZh": "Emoji 視覺實驗室",
-    "nameEn": "Emoji Search & Combo Library",
-    "titleZh": "Emoji 視覺實驗室｜Emoji 搜尋、分類與組合懶人包｜字研所 TextLab",
-    "descriptionZh": "搜尋與複製最新 Unicode Emoji，依表情、手勢、愛心、動物等分類瀏覽，並提供社群常用 Emoji 連發組合。",
-    "titleEn": "Emoji Search & Combo Library | Browse and Copy Emoji | TextLab",
-    "descriptionEn": "Search, browse and copy Unicode emoji by category, with curated emoji combinations for social posts and messages.",
-    "guideZh": [
-      {
-        "h": "IG 限動、Threads 貼文的 emoji 黃金用法：裝飾不搶戲的三個位置",
-        "p": "Emoji 最好用在三個地方：標題開頭當視覺錨點（例：🔥 本週最熱）、列表項目符號（每行一個 ✅ 讓重點好掃）、文末行動呼籲（👇🏼 連結在這裡）。一篇貼文 3～6 個最剛好，太多會讓版面雜亂、看起來像垃圾訊息。本工具的「連發組合」可以直接整組複製，貼到限動文字框就能用。"
-      },
-      {
-        "h": "電腦上找不到 emoji？三種快速複製法",
-        "p": "Windows 按 Win + .（句號）叫出 emoji 面板；Mac 按 Control + Command + 空白鍵；或直接在本工具用中文關鍵字搜尋（例：打「哭」就找到 😭）。搜到點一下就複製完成，貼到 LINE、Discord、IG 全都通用，免安裝任何東西。"
-      },
-      {
-        "h": "為什麼同一個 emoji 在別人的手機長得不一樣？",
-        "p": "Emoji 的長相是各家系統自己畫的（Apple、Google、三星畫風都不同），而且新 emoji 要新版系統才看得到，對方手機太舊會顯示方框或「?」。傳達重要訊息的符號（如 ✅⚠️）盡量用 Unicode 6.0 以前的老字，支援度最高、最不會出錯。"
-      },
-      {
-        "h": "搜尋不到想要的 emoji？三招找法",
-        "p": "先打中文關鍵字搜尋，例如打「感動」找 🥹、打「咖啡」找 ☕、打「台灣」找 🇹🇼；搜不到就換同義詞（「開心」換成「笑」或「喜歡」），因為每個 emoji 掛的關鍵字有限。還找不到就直接按分類瀏覽：本站分 常用、表情、手勢、愛心、人物、動物、自然、餐飲、活動、旅行、物件、符號、旗幟共 13 類，點分類標籤就能整批掃過，比一個一個翻鍵盤快得多。"
-      },
-      {
-        "h": "精選情境組合包怎麼用：10 組現成情緒直接貼",
-        "p": "本站有 10 組精選情境組合包，例如優雅崩潰 🫠☕️✨、社畜下班 🏃‍♂️💨💼🍻、派對慶祝 🎉🥂✨🥳、被可愛到 🥺🐾💖、放鬆夜晚 🌧️☕️📖。點一下就整組複製，適合放在貼文開頭當情緒定調，或放在文末當收尾。組合是固定整組，貼上後可以自行刪掉不要的單顆；如果只想要其中一顆，改到下方分類區點單顆複製就好。"
-      },
-      {
-        "h": "貼文前先算字數：一個 emoji 在 IG 計數裡算 2 字",
-        "p": "IG 簡介上限 150 字、貼文 2200 字，而 IG 的計數方式把一個 emoji 算成 2 字（本站字數計數器的 IG 列就是這樣算），國旗這類組合 emoji 佔位更大。裝飾用 emoji 一多很容易在不知不覺中超標：貼文前先用本站字數計數器檢查 IG 列，超過就先刪裝飾用的、留傳達意思的，順序是「意思優先、裝飾其次」。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "Emoji 複製貼上到 IG 簡介會變方框嗎？",
-        "a": "彩色 emoji 在 IG 簡介通常正常顯示，變方框的多半是特殊符號或新版 emoji（對方手機系統太舊）。保險做法：先貼到自己的限動或傳給朋友測試；真的出問題就換成舊版通用款，如 ❤️⭐✅。"
-      },
-      {
-        "q": "一個 emoji 算幾個字？會吃掉 IG 字數嗎？",
-        "a": "大多數 emoji 算 1 個字，但膚色、性別、國旗這類「組合 emoji」可能算 2～4 個字；IG 簡介上限 150 字、貼文 2200 字。貼完後看平台顯示的字數計數，超過就先刪幾個裝飾用的。"
-      },
-      {
-        "q": "新出的 emoji 在舊手機上看不到怎麼辦？",
-        "a": "新 emoji 要搭配新版 iOS／Android 才有圖，舊系統只會顯示「?」或方框。如果受眾可能用舊手機，避開近兩年新出的 emoji，改用存在十年以上的經典款，如 😂❤️👍🔥。"
-      },
-      {
-        "q": "Emoji 用在商業貼文、廣告文案會有版權問題嗎？",
-        "a": "Unicode emoji 本身沒有版權，但「長相」是各系統畫的：在自己手機打字使用通常沒問題；若把 Apple／Google 的 emoji 圖檔拿去做 Logo 或商品販售，就可能踩到各家的使用條款。商業用途建議用文字形式直接打，而非下載圖檔。"
-      },
-      {
-        "q": "搜尋打了關鍵字卻沒結果怎麼辦？",
-        "a": "先換同義詞再搜一次，例如「難過」換成「哭」或「感動」；或直接按分類標籤瀏覽（表情、手勢、愛心等 13 類）。另一個辦法是直接把 emoji 字元本身貼進搜尋框，本站搜尋也認 emoji 字元。若是近兩年才出的新 emoji，舊系統鍵盤可能根本還沒有，建議改用經典款代替。"
-      },
-      {
-        "q": "情境組合包可以只複製其中一個 emoji 嗎？",
-        "a": "組合包點一下是整組複製，不能只取其中一顆。做法有兩種：貼上後把不要的刪掉；或直接到下方分類區找到那顆單獨點一下複製。常搭的組合也可以複製後存進手機記事本，下次直接貼。"
-      },
-      {
-        "q": "為什麼國旗 emoji 在某些地方顯示成 TW 兩個字母？",
-        "a": "國旗 emoji 其實是由兩個「區域指示字母」組成的，裝置要支援國旗渲染才會顯示成旗幟；不支援的系統（例如部分舊版 Windows 或瀏覽器）就會直接顯示字母碼，如 TW、JP。不是你複製錯了，換一台新一點的手機或瀏覽器通常就正常；非換不可時，改用文字寫「台灣」最保險。"
-      },
-      {
-        "q": "「最近使用」裡的 emoji 為什麼不見了？",
-        "a": "最近使用存在你這台裝置的瀏覽器裡（最多留 12 個），清除瀏覽資料、換瀏覽器、換裝置或用無痕模式都會消失。這是本機紀錄，不會跟著帳號走。常用組合建議複製後存進手機記事本或常用語，才不會換手機就重找。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "Where to put emoji in IG Stories and Threads posts: 3 spots that work",
-        "p": "Emoji work best in three places: the start of a headline as a visual anchor (e.g. 🔥 this week's hottest), as list bullets (one ✅ per line so key points scan easily), and after your call to action (👇🏼 link here). Three to six per post is the sweet spot — more than that clutters the layout and looks spammy. This tool's combo packs copy as a whole set, ready to paste into a Story text box."
-      },
-      {
-        "h": "Can't find emoji on your computer? Three fast ways to copy them",
-        "p": "On Windows press Win + . (period) to open the emoji panel; on Mac press Control + Command + Space. Or just search this tool with a keyword (type \"cry\" to find 😭) — one click copies it, then paste into LINE, Discord, or Instagram. No installation needed."
-      },
-      {
-        "h": "Why does the same emoji look different on someone else's phone?",
-        "p": "Each system draws its own emoji style (Apple, Google, and Samsung all look different), and new emoji only render on up-to-date systems — older phones show a box or \"?\". For symbols that must be understood (✅⚠️), stick to pre-Unicode-6.0 classics with the widest support."
-      },
-      {
-        "h": "Can't find the emoji you want? Three search tricks",
-        "p": "Search with a Chinese or English keyword first — type \"touched\" for 🥹, \"coffee\" for ☕, or \"Taiwan\" for 🇹🇼. If nothing matches, try a synonym (\"happy\" → \"smile\" or \"love\"), since each emoji only carries a few keywords. Still stuck? Browse by category: this tool groups everything into 13 categories — Popular, Faces, Gestures, Hearts, People, Animals, Nature, Food, Activities, Travel, Objects, Symbols, and Flags — so scanning a whole category beats flipping through a keyboard one by one."
-      },
-      {
-        "h": "How to use the mood combo packs: 10 ready-made feelings, paste as a set",
-        "p": "This tool ships 10 curated combo packs, such as Elegant Collapse 🫠☕️✨, Off Work 🏃‍♂️💨💼🍻, Party Time 🎉🥂✨🥳, So Cute 🥺🐾💖, and Cozy Night 🌧️☕️📖. One click copies the whole set — drop it at the start of a post to set the mood, or at the end as a sign-off. Combos copy as a fixed set; trim unwanted pieces after pasting, or copy a single emoji from the category grid below if you only need one."
-      },
-      {
-        "h": "Check the character count before posting: Instagram counts one emoji as 2 characters",
-        "p": "Instagram bios cap at 150 characters and captions at 2,200, and Instagram's counting treats one emoji as 2 characters (this site's character counter uses the same rule for its Instagram row) — flag and compound emoji take up even more room. Decorative emoji add up fast: check the Instagram row in this site's counter before posting, and if you're over, cut decorations first and keep the ones that carry meaning."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Will pasted emoji turn into boxes in my Instagram bio?",
-        "a": "Color emoji usually render fine; boxes come from rare symbols or brand-new emoji on outdated phones. Test by posting to your own Story or sending to a friend first — if it breaks, swap in universal classics like ❤️⭐✅."
-      },
-      {
-        "q": "How many characters does one emoji count as?",
-        "a": "Most emoji count as one character, but compound emoji (skin tones, genders, flags) can count as 2–4. Instagram bios cap at 150 characters and captions at 2,200. Paste first, check the platform's counter, and trim decorations if you're over."
-      },
-      {
-        "q": "What if new emoji don't show on older phones?",
-        "a": "New emoji need a current iOS or Android to render; older systems show \"?\" or a box. If your audience may be on old phones, avoid emoji released in the last couple of years and use decade-old classics like 😂❤️👍🔥."
-      },
-      {
-        "q": "Can I use emoji in commercial posts and ads?",
-        "a": "Unicode emoji themselves aren't copyrighted, but each platform's artwork is: typing emoji directly on your phone is generally fine, while downloading Apple or Google's emoji images for logos or merchandise can violate their terms. For commercial use, type emoji as text rather than reusing image files."
-      },
-      {
-        "q": "I typed a keyword but got no results. What now?",
-        "a": "Try a synonym first — \"sad\" → \"cry\" or \"touched\" — or browse by category tab (Faces, Gestures, Hearts, and 10 more). You can also paste the emoji character itself into the search box; this tool's search matches emoji characters too. If it's an emoji released in the last couple of years, older keyboards may not have it yet — swap in a classic instead."
-      },
-      {
-        "q": "Can I copy just one emoji from a combo pack?",
-        "a": "Combo packs copy as a whole set, not one piece at a time. Either paste the set and delete the ones you don't want, or find the single emoji in the category grid below and click it to copy. If you reuse a combo often, save the pasted set in your phone's notes so you don't have to hunt for it again."
-      },
-      {
-        "q": "Why does a flag emoji show up as two letters like TW in some places?",
-        "a": "A flag emoji is really two \"regional indicator\" letters put together, and the device has to support flag rendering to draw the flag. Systems without that support (some older Windows versions or browsers, for example) just show the letter code, like TW or JP. Nothing went wrong with your copy — a newer phone or browser usually fixes it, and writing the country name out in words is the safest fallback."
-      },
-      {
-        "q": "Why did my recently used emoji disappear?",
-        "a": "Recently used emoji live in this device's browser storage (up to 12 entries), so clearing browsing data, switching browsers or devices, or using incognito mode wipes them. They don't follow your account. Save combos you reuse into your phone's notes or text shortcuts so a new phone doesn't mean starting over."
-      }
-    ]
-  },
-  "kaomoji": {
-    "nameZh": "日系顏文字大全",
-    "nameEn": "Japanese Kaomoji Library",
-    "titleZh": "日系顏文字大全 2026｜可愛、委屈、開心、搞笑顏文字一鍵複製｜字研所 TextLab",
-    "descriptionZh": "收錄超過 1000 款日系顏文字，包含可愛、開心、委屈、生氣、貓咪與特殊顏文字，支援搜尋、收藏與一鍵複製。",
-    "titleEn": "Japanese Kaomoji Library 2026 | Cute Emoticons | TextLab",
-    "descriptionEn": "Search, save and copy more than 1,000 Japanese kaomoji, including cute, happy, sad, angry and animal emoticons.",
-    "guideZh": [
-      {
-        "h": "什麼是顏文字？",
-        "p": "顏文字（Kaomoji）是用標點符號與文字拼成的表情，不用轉頭就能看懂，例如 (´・ω・`)。源自日本 BBS 文化，比西方的 :-) 更早流行，至今仍是 Threads、IG、Discord 上愛用的可愛表達方式。"
-      },
-      {
-        "h": "顏文字怎麼複製到 IG / Threads？",
-        "p": "點一下顏文字即自動複製，開啟 App 貼上即可。顏文字由純文字組成，任何平台、任何裝置顯示都一致，不會有 Emoji 在不同系統長得不一樣的問題。"
-      },
-      {
-        "h": "顏文字有哪些情緒分類？",
-        "p": "本站收錄開心、委屈、哭泣、搞笑、生氣、害羞、驚訝等多種情緒分類，可以用關鍵字搜尋，也能把常用的加入收藏，隨時一鍵複製。"
-      },
-      {
-        "h": "哀居限時動態、Threads 回文：顏文字這樣放才好看",
-        "p": "IG 限時動態用「打字」功能貼上顏文字後，先把字級拉大、避開上下邊緣的安全區，顏文字才不會被頭像和回覆框擋住。Threads 回文則建議把顏文字放在句尾、單獨一行，避免跟文字擠在同一行被自動換行切斷。這兩個場景都適合本站一鍵複製：點一下自動複製，切換到 App 貼上即可。"
-      },
-      {
-        "h": "手機打顏文字太慢？設成輸入法捷徑一鍵打出",
-        "p": "重度使用者不需要每次都來複製：iOS 到「設定→一般→鍵盤→文字取代」，把輸入碼設成例如 kk、cry，對應的內容貼上常用顏文字；Android 的 Gboard 在「個人字典」加捷徑也一樣。設好之後在 LINE、IG、Threads、Dcard 打字時輸入捷徑碼就會自動展開，任何 App 都能用。"
-      },
-      {
-        "h": "顏文字在 Android 上變成方框、排版跑掉怎麼辦",
-        "p": "看到方框 □ 代表目前的字型缺少那個字元，不是顏文字壞掉：換一套字型通常就解決，真的不行就改用常見標點組成的顏文字，任何裝置都支援。左右不對稱、眼睛歪一邊，多半是全形半形字元混用造成的，從本站點選複製的版本都經過整理，比自己手打組合更穩。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "顏文字和 Emoji 有什麼不同？",
-        "a": "顏文字是純文字符號拼成的表情，任何裝置顯示都一致；Emoji 是圖片字元，在 iPhone 和 Android 上長相不同，有時還會顯示成方框。"
-      },
-      {
-        "q": "顏文字在 iPhone 上會變成亂碼嗎？",
-        "a": "不會。顏文字只用到常見的標點與文字，iOS、Android 和電腦都能正常顯示。"
-      },
-      {
-        "q": "顏文字可以用在遊戲 ID 或暱稱嗎？",
-        "a": "可以，但部分遊戲會擋特殊符號；如果被擋，可以改用本站的花式風格暱稱產生器或 Unicode 特殊字體轉換器。"
-      },
-      {
-        "q": "顏文字複製是免費的嗎？",
-        "a": "免費，一鍵複製，不需註冊。"
-      },
-      {
-        "q": "顏文字貼到 LINE 對話框會變形嗎？",
-        "a": "不會變形，但 LINE 的訊息字級比較小，太長的顏文字在手機上容易被換行切開、變成兩行。建議選擇短版顏文字，或把顏文字和文字分行貼，排版最穩。"
-      },
-      {
-        "q": "顏文字可以用在 IG 精選名稱或 Threads 個人檔案簡介嗎？",
-        "a": "可以。IG 精選名稱最多 16 個字，挑短一點的顏文字塞進去剛好；Threads 簡介和 IG 個人檔案簡介都支援純文字顏文字，不會像 Emoji 那樣被系統重新渲染，iPhone 和 Android 看到的一模一樣。"
-      },
-      {
-        "q": "遊戲暱稱有字數限制，顏文字太長放不下怎麼辦？",
-        "a": "遊戲暱稱通常限制 6 到 12 個字，先從短版顏文字挑起；如果連短版都被擋，代表該遊戲擋特殊字元，這時改用本站的「空白ID產生器」或花式暱稱工具會更適合。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "What are kaomoji?",
-        "p": "Kaomoji are emoticons built from punctuation and text, readable without tilting your head, like (´・ω・`). Born in Japanese BBS culture, they remain a beloved cute expression on Threads, Instagram, and Discord."
-      },
-      {
-        "h": "How to copy kaomoji to Instagram or Threads?",
-        "p": "Tap any kaomoji to copy it automatically, then paste it into the app. Because kaomoji are plain text, they look identical on every platform and device."
-      },
-      {
-        "h": "Using Kaomoji in Instagram Stories and Threads Replies",
-        "p": "In Instagram Stories, paste the kaomoji with the text tool, then enlarge the font and keep it away from the top and bottom safe zones so profile icons and reply bars don't cover it. In Threads replies, place the kaomoji at the end of your sentence on its own line so auto line-wrapping never cuts it in half. Tap any kaomoji here to copy it instantly, then switch to the app and paste."
-      },
-      {
-        "h": "Save Frequently Used Kaomoji as Keyboard Shortcuts",
-        "p": "Heavy users don't need to copy every time: on iOS go to Settings > General > Keyboard > Text Replacement and map a short code like kk or cry to your favorite kaomoji; on Android add shortcuts in Gboard's personal dictionary. Once set, typing the shortcut expands to the kaomoji in LINE, Instagram, Threads, or any app."
-      },
-      {
-        "h": "Find the right kaomoji by mood — or just search for it",
-        "p": "The library is sorted into 20 categories — Happy, Shy, Cats, Dogs, Christmas, Food & Eating, Magic & Fantasy and more — with about 130 faces in total. Type an English keyword like happy, cry, hug or cat into the search box, or browse a category when you want to discover something new. Not sure which face fits the moment? The “Pick by situation” cards at the top match six everyday moments — greeting, thanks, sorry, happy, sad and cheer up — to a ready-to-copy kaomoji."
-      },
-      {
-        "h": "Build your own kaomoji with the DIY builder",
-        "p": "Nothing in the library feels quite right? Use the DIY builder under the search box: pick a left arm (8 options, from plain brackets to raised arms like ٩( and ʕ), pick eyes (10 options, from (◕‿◕) sparkle eyes to (¬_¬) side-eye), then pick a right arm (8 options). The preview updates as you tap, and one button copies your custom face. Short builds survive chat wrapping best — a long face can split across lines in a small bubble."
-      },
-      {
-        "h": "Save favorites so your go-to faces are always one tap away",
-        "p": "Tap the heart on any kaomoji to save it. Your favorites appear in their own row at the top of the page, so the three or four faces you actually use are never more than one tap away. Favorites are stored in this browser only — no account, no sign-up — so they will not follow you to another phone or computer; just tap the heart again there."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "How are kaomoji different from emoji?",
-        "a": "Kaomoji are plain-text emoticons that look the same everywhere. Emoji are image characters that render differently on iPhone and Android, and sometimes show as boxes."
-      },
-      {
-        "q": "Will kaomoji break on iPhone?",
-        "a": "No. Kaomoji only use common punctuation and letters, which display correctly on iOS, Android, and desktop."
-      },
-      {
-        "q": "Is it free?",
-        "a": "Yes. One-tap copy, no sign-up required."
-      },
-      {
-        "q": "Do kaomoji break or wrap strangely when pasted into chat apps?",
-        "a": "They don't deform, but long kaomoji may wrap mid-face in small chat bubbles. Use a short kaomoji or paste it on its own line for the most stable layout."
-      },
-      {
-        "q": "Why do some kaomoji show as boxes on Android?",
-        "a": "A box means the current font is missing that character, not that the kaomoji is broken. Switching fonts usually fixes it; otherwise choose kaomoji made of common punctuation, which every device supports."
-      },
-      {
-        "q": "Can I use kaomoji in my Discord nickname or username?",
-        "a": "In a server nickname or your display name, yes — kaomoji are plain text, so they paste in just like letters. Discord account usernames are stricter and only allow letters, numbers, underscores and periods, so a kaomoji username will be rejected; use your display name for the face instead."
-      },
-      {
-        "q": "Can I make my own kaomoji instead of copying one?",
-        "a": "Yes. Use the DIY builder on this page: choose a left arm, eyes and a right arm, check the live preview, then copy your custom face with one tap. Keep it short — long faces can wrap awkwardly in small chat bubbles."
-      },
-      {
-        "q": "Will my saved favorites sync to my other devices?",
-        "a": "No. Favorites are stored only in the browser you saved them in, with no account involved. On another phone or computer, tap the heart on your favorite kaomoji again to rebuild the list there."
-      }
-    ]
-  },
-  "fonts": {
-    "nameZh": "Unicode 特殊字體轉換器",
-    "nameEn": "Unicode Fancy Text Converter",
-    "titleZh": "Unicode 特殊字體轉換器｜IG 英文字體、花式草寫一鍵轉換｜字研所 TextLab",
-    "descriptionZh": "免費將一般英文字母轉換為花式手寫體、圈圈字、哥德體、雙線體與草寫 Unicode 字體，一鍵複製到 IG 個人檔案。",
-    "titleEn": "Unicode Fancy Text Converter | Instagram Fonts | TextLab",
-    "descriptionEn": "Convert plain text into cursive, gothic, circled and double-struck Unicode fonts for Instagram and social profiles.",
-    "guideZh": [
-      {
-        "h": "特殊字體是怎麼運作的？",
-        "p": "特殊字體並不是真的更換字體，而是把英文字母換成 Unicode 裡長得很像的數學符號、全形字或花式字母（如 𝓪𝓫𝓬、ａｂｃ）。因為是純文字，貼到 IG、Threads、FB 個人檔案或貼文都能顯示。"
-      },
-      {
-        "h": "IG 英文字體怎麼換？",
-        "p": "在本站輸入英文，點喜歡的風格即自動複製，貼到 IG 個人簡介、貼文或限動文字即可。只有英文字母和數字會轉換，中文不受影響。"
-      },
-      {
-        "h": "花式字體會變成亂碼或方框嗎？",
-        "p": "極少數裝置對罕見的數學符號支援不完整，可能顯示方框。建議優先選常見風格（如粗體、斜體、全形）；如果對方看不到，換一種風格即可。"
-      },
-      {
-        "h": "IG 自我介紹排版：特殊字體＋現成英文短句直接套",
-        "p": "本站內建 6 組 IG bio 快速靈感（例如 Coffee & Life ☕️、Taipei, TW 📍、OOTD Inspiration ✦），點一下就填入輸入框，再選粗體、斜體、手寫花體等 19 種風格，一鍵複製貼到 IG 個人簡介。簡介建議控制在兩三行內，裝飾字太多會讓人找不到重點。"
-      },
-      {
-        "h": "顛倒翻轉字怎麼玩？一句話讓留言區炸鍋",
-        "p": "點「🙃 顛倒翻轉字」風格，輸入的英文會變成上下顛倒的樣子（hello 變 ɥǝllo），非常適合留言、限動或 Threads 貼文開場。注意它只轉換英文字母，中文和數字不受影響；極少數舊字型顯示不完整時，改用粗體或全形即可。"
-      },
-      {
-        "h": "哥德體、雙線空心體、手寫花體：怎麼選才不會變方框",
-        "p": "相容性由高到低大致是：全形、粗體、斜體、圓圈、刪除線（幾乎所有裝置都支援）＞ 手寫花體、哥德體、雙線空心體（舊 Android 或部分字型可能顯示方框）。正式場合或要傳給很多人看時，選前段風格最保險；想追求造型感，貼出前先用另一支手機確認一次。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "特殊字體在 iPhone / Android 都看得到嗎？",
-        "a": "常見風格（粗體、斜體、全形、草寫）在兩大系統都支援；極冷門的裝飾字體在部分舊裝置可能顯示為方框。"
-      },
-      {
-        "q": "IG 名字用特殊字體會被鎖帳號嗎？",
-        "a": "不會。這些是合法的 Unicode 字元，不是違規內容；但過度裝飾可能影響別人搜尋到你的機率。"
-      },
-      {
-        "q": "特殊字體可以轉換中文嗎？",
-        "a": "不行，特殊字體只轉換英文字母與數字。中文美化請用本站的日系花邊標題組裝器或特殊符號工具。"
-      },
-      {
-        "q": "字體轉換要錢嗎？",
-        "a": "免費，不需註冊，在瀏覽器端即時轉換。"
-      },
-      {
-        "q": "遊戲暱稱可以用特殊字體嗎？",
-        "a": "大多數手遊會擋掉 Unicode 裝飾字，轉好貼進暱稱欄若顯示異常或被拒絕，就是該遊戲不支援。想做隱形或造型暱稱，改用本站的「空白ID產生器」或暱稱工具成功率更高。"
-      },
-      {
-        "q": "Threads 的名字和貼文能用特殊字體嗎？",
-        "a": "可以，都是純文字，貼上即可顯示。不過 Threads 名字建議保留原本可搜尋的拼法，整串都換成花式字會讓朋友搜不到你。"
-      },
-      {
-        "q": "一次可以轉換幾個字？",
-        "a": "本站輸入框上限 80 個字元，足夠應付簡介、標題和短句；長文案建議分段轉換再拼起來。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "How do fancy fonts work?",
-        "p": "Fancy fonts do not change the actual font. They swap Latin letters for look-alike Unicode symbols, fullwidth characters, or styled alphabets (like 𝓪𝓫𝓬 or ａｂｃ). Because they are plain text, they display in Instagram, Threads, and Facebook bios and posts."
-      },
-      {
-        "h": "How to change fonts on Instagram?",
-        "p": "Type English text on this page, tap a style to copy it, then paste it into your IG bio, post, or story text. Only Latin letters and numbers are converted."
-      },
-      {
-        "h": "Fancy Fonts for Your IG Bio: Presets That Just Work",
-        "p": "This page ships with 6 ready-made IG bio presets (like Coffee & Life ☕️, Taipei, TW 📍, OOTD Inspiration ✦). Tap one to fill the input, pick from 19 styles — bold, italic, script, gothic and more — then copy and paste into your bio. Keep it to two or three lines; too much decoration buries the point."
-      },
-      {
-        "h": "Upside-Down Text: Flip a Sentence in One Click",
-        "p": "Choose the 🙃 Upside Down style and your English text flips vertically (hello becomes ɥǝllo) — perfect for comments, stories, or a Threads opener. It only converts Latin letters; if an old device can't render it, switch to bold or fullwidth."
-      },
-      {
-        "h": "Decorative Frames: Sparkle, Bow, and Starlight Titles in One Tap",
-        "p": "Three of the 19 styles are frames, not fonts: they wrap your words in decorations instead of changing the letters. Sparkle Frame turns \"hello\" into \"✦ ─── hello ─── ✦\", Bow Frame into \"౨ৎ  hello  ౨ৎ\", and Starlight Frame into \"⋆⋅☆⋅⋆  hello  ⋆⋅☆⋅⋆\". They work best on short titles — the first line of an IG bio, a Threads opener, or a LINE group announcement. Because the frame itself eats characters, keep the text inside to a few words; a long sentence inside a frame looks cluttered and burns through the 150-character bio limit fast."
-      },
-      {
-        "h": "Gothic, Double-Struck, and Script: Pick a Style That Won't Turn Into Boxes",
-        "p": "Compatibility runs from safest to riskiest roughly like this: fullwidth, bold, italic, circled, and strikethrough work on almost every device, while script, Gothic, and double-struck depend on newer fonts and can show as empty boxes on older Android phones or some desktop fonts. If your text will be read by a lot of strangers — a shop bio, a public post, a group announcement — pick from the safe end. Save the fancy end for places where you can check the result first: paste it, then open the same page on a second phone before you leave it up."
-      },
-      {
-        "h": "Discord, TikTok, and WhatsApp: Where Fancy Fonts Work Beyond Instagram",
-        "p": "Styled text works anywhere plain text is accepted, and Discord is the biggest win after Instagram: display names and server nicknames accept fancy characters with no Nitro, because Markdown does not apply to names — pasted characters are the only way to style them. TikTok display names work the same way. The hard limit everywhere is the @username or handle, which only allows plain letters, numbers, underscores, and periods, so keep your handle plain and style the display name instead. One more trap: do not style hashtags — a styled tag drops out of the hashtag feed, so nobody searching that tag will find your post."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Do fancy fonts work on iPhone and Android?",
-        "a": "Common styles (bold, italic, fullwidth, script) work on both. Very rare decorative styles may show as boxes on some older devices."
-      },
-      {
-        "q": "Will Instagram ban me for using fancy fonts?",
-        "a": "No. These are legitimate Unicode characters, not policy violations. Overly decorated names may just be harder to search for."
-      },
-      {
-        "q": "Is it free?",
-        "a": "Yes. Instant conversion in your browser, no sign-up required."
-      },
-      {
-        "q": "Can I use fancy fonts in game usernames?",
-        "a": "Most mobile games block decorative Unicode characters. If your converted name gets rejected or looks broken in the nickname field, that game doesn't support them — try the Blank ID Generator or nickname tool on this site instead."
-      },
-      {
-        "q": "Is there a character limit?",
-        "a": "The input box accepts up to 80 characters, enough for bios, headlines, and short phrases. Convert long copy in sections and join the results."
-      },
-      {
-        "q": "Can fancy fonts convert Chinese characters?",
-        "a": "No. Fancy fonts only convert Latin letters and numbers; Chinese characters pass through unchanged. To decorate Chinese text, use this site's Japanese-style title builder or the special symbols tool instead."
-      },
-      {
-        "q": "Can I use fancy fonts in my Threads display name and posts?",
-        "a": "Yes. Threads accepts the same plain-text characters as Instagram, so a styled display name or post pastes in fine. Keep the name searchable, though: style one or two words instead of the whole name, and remember Threads posts cap at 500 characters, so a short styled opener works better than a fully styled paragraph."
-      },
-      {
-        "q": "Do fancy fonts work with screen readers?",
-        "a": "They display, but they do not read well. A screen reader may announce each styled letter by its Unicode name — for example, \"mathematical bold capital A\" — so a fully styled bio becomes very hard to listen to. Keep decorative text to a word or two, and leave your plain name, contact details, and anything people need to read in normal text."
-      }
-    ]
-  },
-  "bopomofo": {
-    "nameZh": "注音文轉換器",
-    "nameEn": "Bopomofo Converter",
-    "titleZh": "注音文轉換器｜中文轉注音符號 ㄅㄆㄇㄈ 線上免費工具｜字研所 TextLab",
-    "descriptionZh": "免費中文轉注音工具：貼上中文一鍵轉成注音符號（ㄅㄆㄇㄈ），支援聲調標示、字間空格與逐字對照，製作注音教材、兒童學習單超方便，免安裝免註冊。",
-    "titleEn": "Chinese to Bopomofo Converter | Zhuyin Phonetic Symbols Tool | TextLab",
-    "descriptionEn": "Free Chinese to bopomofo (zhuyin) converter: turn Chinese text into ㄅㄆㄇㄈ phonetic symbols with tone marks, spacing options and character-by-character ruby view. No sign-up needed.",
-    "guideZh": [
-      {
-        "h": "怎麼用：三步驟轉出注音",
-        "p": "在左側輸入框貼上或輸入中文，右側即時顯示每個字的注音對照。可切換「字間空格」讓注音更好讀，或關閉「聲調符號」做成無調注音文；下方的純注音文字可一鍵複製，貼到教材、學習單或社群貼文。"
-      },
-      {
-        "h": "多音字與罕見字怎麼處理",
-        "p": "多音字（如行、重、長、得）預設取最常用讀音，特殊讀音請手動微調；資料庫共收錄 44,354 個漢字，極罕見字若無收錄會保留原字顯示，並在按鈕旁統計提示未收錄字數。"
-      },
-      {
-        "h": "低年級注音學習單：老師家長三分鐘備課",
-        "p": "把課文貼進左側輸入框，右側 ruby 對照會逐字標出注音，先掃一遍多音字——行、重、長、得這類字一律取最常用讀音，正式教材務必人工校對一次。打開「字間空格」讓注音更好讀，再用「一鍵複製注音」把純注音文字貼去列印。單次上限 2000 字，長課文分段貼；動手前先看下方的未收錄字統計，罕見字會保留原字顯示。"
-      },
-      {
-        "h": "看著 ruby 念出來：親子共讀與華語學習",
-        "p": "右側的逐字注音對照本身就是一張朗讀卡：小孩或華語學習者看著字上方的注音符號開口念，家長在旁糾正聲調。學習階段請開著「聲調符號」，聲調是國語辨義的關鍵；讀熟之後再關掉聲調，做成純注音文考驗自己。輸入框下方的四個範例（早安，今天天氣真好！、台灣加油！等）點一下就能直接練習。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "中文轉注音是免費的嗎？需要註冊嗎？",
-        "a": "完全免費、不需註冊。所有轉換都在你的瀏覽器內即時完成，輸入的文字不會上傳到任何伺服器。"
-      },
-      {
-        "q": "轉出來的注音準確嗎？",
-        "a": "讀音資料來自 Unicode 官方 Unihan 資料庫的國語讀音，共收錄 44,354 個漢字。多音字取最常用讀音；若用於正式教材或考試，建議再人工校對一次。"
-      },
-      {
-        "q": "可以做成沒有聲調符號的注音文嗎？",
-        "a": "可以。關閉「聲調符號」選項，就會輸出 ㄋㄧˇ→ㄋㄧ 這種無調注音，適合做注音文迷因、裝飾文字或社群哏圖。"
-      },
-      {
-        "q": "簡體中文也可以轉注音嗎？",
-        "a": "與繁體字形相同的簡體字可以直接轉；字形不同的簡體字只要資料庫有收錄讀音也會轉換。為確保正確，建議先轉為繁體中文再使用。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "How it works in 3 steps",
-        "p": "Type or paste Chinese text on the left and see bopomofo readings for every character on the right instantly. Toggle word spacing for readability or turn off tone marks for toneless bopomofo memes; the plain-text result below copies in one click for worksheets or social posts."
-      },
-      {
-        "h": "Polyphonic and rare characters",
-        "p": "Characters with multiple readings (like 行, 重, 長) use the most common reading — adjust manually for special cases. The database covers 44,354 characters; rare characters without a reading are kept as-is and counted next to the copy button."
-      },
-      {
-        "h": "Worksheets in minutes: a routine for teachers and parents",
-        "p": "Paste a passage on the left and scan the ruby annotations on the right character by character — polyphones like 行, 重 and 長 always use the most common reading, so proofread once before printing for class. Turn on Spacing for readability, then copy the plain bopomofo text for printing. Each paste handles up to 2,000 characters; split longer texts. Check the uncovered-character count first: rare characters are kept as-is."
-      },
-      {
-        "h": "Read it aloud: ruby annotations as a pronunciation guide",
-        "p": "The character-by-character ruby display doubles as a read-aloud sheet: kids or Mandarin learners read the bopomofo above each character while a parent or teacher corrects the tones. Keep Tone marks ON while learning — tones carry meaning in Mandarin. Once fluent, switch tones off and quiz yourself with toneless bopomofo text. The four built-in sample sentences under the input box are ready-made practice material."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Is the Chinese to bopomofo converter free? Do I need an account?",
-        "a": "Yes, completely free with no sign-up. All conversion runs locally in your browser; your text is never uploaded to any server."
-      },
-      {
-        "q": "How accurate are the bopomofo readings?",
-        "a": "Readings come from the official Unicode Unihan database (Mandarin readings) covering 44,354 characters. Polyphonic characters use the most common reading; proofread once more for formal teaching materials."
-      },
-      {
-        "q": "Can I get bopomofo without tone marks?",
-        "a": "Yes. Turn off the tone-marks option to output toneless bopomofo (ㄋㄧ instead of ㄋㄧˇ), handy for memes, decorative text and social posts."
-      },
-      {
-        "q": "Does it work with Simplified Chinese?",
-        "a": "Simplified characters identical in shape to Traditional ones convert directly; others convert when the database has their reading. For best accuracy, convert to Traditional Chinese first."
-      }
-    ]
-  },
-  "nickname": {
-    "nameZh": "花式風格暱稱產生器",
-    "nameEn": "Aesthetic Nickname Generator",
-    "titleZh": "花式風格暱稱產生器｜遊戲 ID、IG 帳號風格暱稱｜字研所 TextLab",
-    "descriptionZh": "一鍵產生文青、日系、可愛或極簡風格暱稱與遊戲 ID，搭配 Unicode 字體與特殊符號建立專屬名稱。",
-    "titleEn": "Aesthetic Nickname & Username Generator | TextLab",
-    "descriptionEn": "Generate aesthetic usernames, gaming IDs and nickname ideas with Unicode fonts and decorative symbols.",
-    "guideZh": [
-      {
-        "h": "遊戲暱稱的萬用公式：風格詞＋裝飾符號",
-        "p": "好看的暱稱多半是「一個有畫面的詞＋兩側裝飾符號＋短尾英文」。先選風格詞（夜桜、霧眠、貓系、日系漢字都好用），再用特殊符號框起來，最後補一個短尾。例：「₍ᐢ.ˬ.ᐢ₎霧眠」或「夜桜𝕹𝖎𝖌𝖍𝖙」。產生器一次給幾十種組合，直接挑順眼的用。"
-      },
-      {
-        "h": "遊戲 ID 字數限制與符號相容性",
-        "p": "主流手遊暱稱多在 12–16 字以內，太長會被截斷。花式字體在多數遊戲都能顯示，但極冷門的裝飾字在舊手機或特定遊戲可能變方框。建議先把喜歡的暱稱複製到遊戲改名預覽框確認顯示正常，再買改名卡，避免花錢還看不到效果。"
-      },
-      {
-        "h": "IG 帳號名稱怎麼取才好被搜到",
-        "p": "IG 帳號名稱（username）限 30 字，只能用英文字母、數字、底線和句點。花式字體雖然好看卻無法被搜尋，正確做法是：帳號名稱放可搜尋的英文＋關鍵字，顯示名稱（name）再用花式字體或中文暱稱，兩邊分工不打架。"
-      },
-      {
-        "h": "自己拼裝四格怎麼拼：開頭、名字前、名字後、結尾各留一格",
-        "p": "工具的「自己拼裝」模式有開頭、名字前、名字後、結尾四格，每格可選一個符號或留空（∅）。原則是先放名字，再決定要不要兩側對稱裝飾；四格全塞符號會又長又亂，通常只填名字前後兩格就夠好看。拼完先看預覽整體長度，太長就先把開頭或結尾那格清掉，別急著縮名字。"
-      },
-      {
-        "h": "遊戲、社群、公會三種用途先分流再取",
-        "p": "隨機產生前先選用途。遊戲：優先看字數上限與會不會缺字，選常見裝飾；社群：顯示名稱可以放花式字體，帳號名稱只能用英文字母、數字、底線和句點，兩邊要分開想；公會：先定一套固定格式，例如全員名字前都放同一個公會標記，成員名字再各取各的，組隊列表一眼就認得出是同隊。"
-      },
-      {
-        "h": "日系清新、可愛甜系、極簡質感三種風格差在哪",
-        "p": "日系清新適合漢字詞加輕裝飾，例如夜桜、霧眠這類有畫面的詞配少量符號；可愛甜系適合顏文字配件與圓潤符號，適合社群與休閒遊戲；極簡質感是少符號、留白多，適合想低調但不想撞名的人。風格選錯不用重想，換一個風格按「再產生一組」，同一關鍵字多刷幾輪再挑。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "為什麼暱稱貼到遊戲裡變成方框或問號？",
-        "a": "代表該字元在遊戲字體裡缺字。常見風格（粗體、斜體、全形）在主流遊戲都能顯示；太冷門的裝飾字在部分遊戲或舊手機會變方框。解法是換一個風格再試，或改用 ★↘乂 這類幾乎不會缺字的特殊符號。"
-      },
-      {
-        "q": "遊戲暱稱改名要花錢嗎？",
-        "a": "多數遊戲首次改名免費，之後要買改名卡，價格依遊戲而定。改名前先把喜歡的暱稱複製到遊戲預覽框試貼，確認不缺字、沒被註冊再動手最保險。"
-      },
-      {
-        "q": "暱稱一直顯示已有人使用怎麼辦？",
-        "a": "在原詞前後加底線、數字或句點，或換一種裝飾符號組合，幾乎都能繞過重複。例如「夜桜」被用走，可以試「夜桜_」、「₍夜桜₎」或「夜桜𝕏」。"
-      },
-      {
-        "q": "花式字體可以用在 IG 帳號名稱嗎？",
-        "a": "不行。IG 帳號名稱只能用英文字母、數字、底線和句點，花式字體貼進去會被擋。想在 IG 用花式字體，請放在顯示名稱（name）或個人簡介（bio），那裡沒有限制。"
-      },
-      {
-        "q": "自己拼裝的暱稱太長，貼到遊戲被截斷怎麼辦？",
-        "a": "裝飾符號也佔字數。先把開頭或結尾那格改回留空（∅），還太長就把名字縮短——工具輸入上限是 12 字，名字本身越短，留給裝飾的空間越大。改完先貼到遊戲改名預覽框確認沒被截斷再存檔。"
-      },
-      {
-        "q": "公會成員的暱稱要怎麼統一格式？",
-        "a": "先約定固定位：例如名字前統一放公會標記、名字後留給個人發揮。用「自己拼裝」模式把名字前那格固定下來，每個人只換中間名字，就能整齊又不撞名。注意有些遊戲禁特殊符號，先拿一個成員的版本進遊戲測試能顯示再全員跟進。"
-      },
-      {
-        "q": "隨機產生的暱稱都不喜歡，要一直重想關鍵字嗎？",
-        "a": "不用。先換風格（日系清新、可愛甜系、極簡質感各刷一輪），再按「再產生一組」多看幾組；還是不合意就改用「自己拼裝」，直接鎖定你喜歡的符號組合，比一直換關鍵字快。"
-      },
-      {
-        "q": "暱稱在自己手機好看，換到別台裝置符號長得不一樣？",
-        "a": "那是字體差異，不是名字壞掉。顏文字與冷門裝飾在不同手機、不同遊戲字體下長相本來就不同。正式定案前，換一台裝置或請朋友截圖確認一次；要穩就選常見符號與粗體、斜體、全形這類幾乎不會缺字的風格。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "A formula for aesthetic gaming nicknames",
-        "p": "Most good-looking nicknames follow one pattern: a visual word plus decorative symbols on both sides plus a short English tail. Pick your vibe word first (moon, mist, sakura), frame it with symbols, then add a short suffix. The generator gives you dozens of combos to pick from."
-      },
-      {
-        "h": "Character limits and symbol compatibility in games",
-        "p": "Most mobile games cap nicknames at 12-16 characters; longer names get cut off. Fancy Unicode fonts usually work, but very rare decorative glyphs can render as boxes on older devices or in specific games. Always paste into the rename preview first before spending a rename card."
-      },
-      {
-        "h": "Make your Instagram handle discoverable",
-        "p": "Instagram usernames are limited to 30 characters and only allow letters, numbers, underscores, and periods. Fancy fonts look great but are not searchable, so put searchable keywords in the username and save the fancy styling for the display name and bio."
-      },
-      {
-        "h": "Build your own: how to use the four slots",
-        "p": "The \"Build your own\" mode has four slots: Start, Before, After, and End. Each slot takes one symbol or stays blank (∅). Put your name in first, then decide whether to frame it symmetrically; filling all four slots usually looks cluttered. Filling just the Before and After slots is often enough. Check the preview length first — if it is too long, clear the Start or End slot before shortening your name."
-      },
-      {
-        "h": "Pick the purpose first: gaming, social, or guild",
-        "p": "Choose a purpose before generating. For games, watch the character limit and missing-glyph risk, and prefer common decorations. For social profiles, remember the display name can use fancy fonts while the username only allows letters, numbers, underscores, and periods — plan them separately. For guilds, agree on one fixed format first, such as the same guild mark before every member's name, so the roster reads as one team at a glance."
-      },
-      {
-        "h": "Japanese, Cute, or Minimal: what each style is for",
-        "p": "Japanese suits a visual word with light decoration, such as sakura or mist words with a few symbols. Cute suits kaomoji parts and rounded symbols, good for social profiles and casual games. Minimal uses few symbols and more whitespace, good for staying low-key without colliding with taken names. If a style feels wrong, switch styles and hit \"Generate more\" a few rounds with the same keyword instead of starting over."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Why does my nickname show as boxes in games?",
-        "a": "The glyph is missing from the game's font. Common styles (bold, italic, fullwidth) work almost everywhere; very rare decorative fonts may show as boxes on some devices. Switch to another style or use classic decorative symbols like ★ which almost never break."
-      },
-      {
-        "q": "Is renaming in games free?",
-        "a": "Usually the first rename is free, then you need a rename card, and prices vary by game. Paste your favorite nickname into the in-game preview first to check for boxes and availability."
-      },
-      {
-        "q": "My nickname is already taken. What now?",
-        "a": "Add underscores, numbers, or periods around the word, or switch the decorative symbol framing - that almost always works around duplicates."
-      },
-      {
-        "q": "Can I use fancy fonts in my Instagram username?",
-        "a": "No. Usernames only allow letters, numbers, underscores, and periods, so fancy fonts get rejected. Use them in your display name or bio instead, where there are no restrictions."
-      },
-      {
-        "q": "My built nickname is too long and gets cut off in games. What do I do?",
-        "a": "Decorative symbols count toward the length too. Clear the Start or End slot back to blank (∅) first; if it is still too long, shorten the name itself — the tool caps input at 12 characters, so a shorter name leaves more room for decoration. Paste the result into the game's rename preview to confirm it is not cut off before saving."
-      },
-      {
-        "q": "How should guild members format their nicknames consistently?",
-        "a": "Agree on a fixed slot first: for example, the same guild mark in the Before slot for everyone, with the name itself left to each member. Use \"Build your own\" mode to lock that slot, then only swap the middle name. Some games restrict special symbols, so test one member's version in-game before the whole guild follows."
-      },
-      {
-        "q": "I don't like any of the random nicknames. Do I need a new keyword?",
-        "a": "No. Try each style first (Japanese, Cute, Minimal), then hit \"Generate more\" for more rounds with the same keyword. If nothing fits, switch to \"Build your own\" and lock in the symbol combination you like — that is faster than endlessly swapping keywords."
-      },
-      {
-        "q": "My nickname looks fine on my phone but different on another device. Why?",
-        "a": "That is a font difference, not a broken name. Kaomoji and rare decorations render differently across phones and game fonts. Before finalizing, check it on another device or ask a friend for a screenshot; for the safest result, use common symbols and styles like bold, italic, or fullwidth that almost never go missing."
-      }
-    ]
-  },
   "blank": {
     "nameZh": "透明空白文字產生器",
     "nameEn": "Invisible Text Generator",
@@ -1431,883 +191,131 @@
       }
     ]
   },
-  "deal": {
-    "nameZh": "電商開團爆單文案機",
-    "nameEn": "Group-Buy Deal Copy Engine",
-    "titleZh": "電商開團爆單文案機｜團購主・KOL 帶貨・防客訴規格一鍵生成｜字研所 TextLab",
-    "descriptionZh": "專為電商賣家、團購主、KOL 帶貨設計的商業爆單文案引擎！自動試算現省金額與折扣、生成痛點急迫感、防客訴退換貨規格。",
-    "titleEn": "E-Commerce Group-Buy & Sales Copy Engine | TextLab Pro",
-    "descriptionEn": "Generate high-converting e-commerce group-buy copy, price calculation, and dispute-proof terms for Instagram, LINE, and Facebook.",
+  "kaomoji": {
+    "nameZh": "日系顏文字大全",
+    "nameEn": "Japanese Kaomoji Library",
+    "titleZh": "日系顏文字大全 2026｜可愛、委屈、開心、搞笑顏文字一鍵複製｜字研所 TextLab",
+    "descriptionZh": "收錄超過 1000 款日系顏文字，包含可愛、開心、委屈、生氣、貓咪與特殊顏文字，支援搜尋、收藏與一鍵複製。",
+    "titleEn": "Japanese Kaomoji Library 2026 | Cute Emoticons | TextLab",
+    "descriptionEn": "Search, save and copy more than 1,000 Japanese kaomoji, including cute, happy, sad, angry and animal emoticons.",
     "guideZh": [
       {
-        "h": "開團文案黃金結構：價格錨點＋亮點＋截團，三段寫完就好",
-        "p": "一篇會賣的開團文不用長，順序對就好：第一段先亮價格錨點——市售原價多少、這次開團價多少、現省多少，工具會自動算出折扣百分比，不用自己按計算機；第二段列 3 個必買亮點，只寫團友真正會在意的（省錢、省事、獨家）；第三段給截團時間與數量，限時限量寫清楚。把商品名、原價、開團價貼進本工具，選一種文案風格，一鍵生成就能貼到群組。"
+        "h": "什麼是顏文字？",
+        "p": "顏文字（Kaomoji）是用標點符號與文字拼成的表情，不用轉頭就能看懂，例如 (´・ω・`)。源自日本 BBS 文化，比西方的 :-) 更早流行，至今仍是 Threads、IG、Discord 上愛用的可愛表達方式。"
       },
       {
-        "h": "LINE 群、IG、Threads 開團文怎麼分流：同一檔團，四種寫法",
-        "p": "同一個商品，四個平台要四種語氣：LINE 群組用「正式公告版」——價格、方案、截團、下單須知一次寫齊，團友不用往上翻；IG 貼文用「粉絲推薦版」——口語推薦＋留言「+1」導私訊；IG 限動只放一句價格錨點＋連結；Threads 用「DM 私訊腳本」——貼文底端放留言鉤子，粉絲留言後自動私訊優惠碼，3 小時後再一則溫馨催單。先在工具裡選對風格，再貼到對應平台。"
+        "h": "顏文字怎麼複製到 IG / Threads？",
+        "p": "點一下顏文字即自動複製，開啟 App 貼上即可。顏文字由純文字組成，任何平台、任何裝置顯示都一致，不會有 Emoji 在不同系統長得不一樣的問題。"
       },
       {
-        "h": "防客訴：下單須知先寫進文案，糾紛少一半",
-        "p": "團購糾紛八成不是商品問題，是規則沒先講：截團後能不能取消、多久取貨、到貨日能不能保證、缺貨怎麼退。把這些寫進文案的「下單須知」，下單就等於同意規則，事後才有依據。注意：寫「售出概不退換」並不能排除瑕疵品依法該有的處理——有瑕疵、與描述不符，還是要處理。規則寫清楚、態度留彈性，才是長期開團的作法。"
+        "h": "顏文字有哪些情緒分類？",
+        "p": "本站收錄開心、委屈、哭泣、搞笑、生氣、害羞、驚訝等多種情緒分類，可以用關鍵字搜尋，也能把常用的加入收藏，隨時一鍵複製。"
       },
       {
-        "h": "免運門檻怎麼設：先算成本，再寫進文案",
-        "p": "工具的「滿額贈品與免運門檻」欄位只負責把你寫好的條件放進文案，不會幫你算成本，門檻數字要自己先算：門檻如果低於團友平均一單的金額，等於全單免運，運費就全由你吸收；贈品成本也要攤進團購價，否則賣越多虧越多。寫法上三項要寫齊：門檻金額、贈品內容與名額、截止條件——像工具預設的「全館滿 $1,500 即享免運，首日前 50 名下單加贈專用收納絨布袋」就是完整寫法，別只寫「滿額免運」四個字，團友不知道滿多少、送什麼，私訊問一輪就夠你回了。"
+        "h": "哀居限時動態、Threads 回文：顏文字這樣放才好看",
+        "p": "IG 限時動態用「打字」功能貼上顏文字後，先把字級拉大、避開上下邊緣的安全區，顏文字才不會被頭像和回覆框擋住。Threads 回文則建議把顏文字放在句尾、單獨一行，避免跟文字擠在同一行被自動換行切斷。這兩個場景都適合本站一鍵複製：點一下自動複製，切換到 App 貼上即可。"
       },
       {
-        "h": "法規避雷掃描的邊界：沒跳紅字，不等於整篇安全",
-        "p": "本工具的法規掃描只看「商品名稱」和「必買亮點」兩個欄位，抓到高風險詞會跳紅字警示、附一鍵替換成合規詞，警示條寫的開罰風險是 NT$ 40,000 起；但你自己寫在限時用語、免運門檻欄位的詞不在掃描範圍，掃描沒跳紅字不代表整篇都安全。正確用法：先讓掃描抓一輪、按一鍵替換，再把整篇生成文案從頭讀一次，特別檢查自己手寫的那幾欄；工具是避雷輔助，不是法律保證，食品、藥粧、醫療效能類商品發文前最好再多查一次法規。"
+        "h": "手機打顏文字太慢？設成輸入法捷徑一鍵打出",
+        "p": "重度使用者不需要每次都來複製：iOS 到「設定→一般→鍵盤→文字取代」，把輸入碼設成例如 kk、cry，對應的內容貼上常用顏文字；Android 的 Gboard 在「個人字典」加捷徑也一樣。設好之後在 LINE、IG、Threads、Dcard 打字時輸入捷徑碼就會自動展開，任何 App 都能用。"
       },
       {
-        "h": "結團後三件事：結單公告、缺貨先講、到貨提醒拆封錄影",
-        "p": "截團時間一到先發結單公告，明確說已結單、後面喊單不再受理，別讓團友繼續 +1 造成超收；接著對帳，缺貨要第一時間主動講：缺什麼、錢怎麼退、幾個工作天內到帳一次說清，不要等團友來問，也不要私下推替代品轉移話題，退款的確定性才是信任；到貨後再提醒一次拆封全程錄影、48 小時內聯繫——這正是工具防客訴勾選項裡的那條，結團時寫進文案、到貨時再提醒一次，瑕疵爭議才有依據可查。"
+        "h": "顏文字在 Android 上變成方框、排版跑掉怎麼辦",
+        "p": "看到方框 □ 代表目前的字型缺少那個字元，不是顏文字壞掉：換一套字型通常就解決，真的不行就改用常見標點組成的顏文字，任何裝置都支援。左右不對稱、眼睛歪一邊，多半是全形半形字元混用造成的，從本站點選複製的版本都經過整理，比自己手打組合更穩。"
       }
     ],
     "faqZh": [
       {
-        "q": "開團文案要寫多長？LINE 群和 IG 貼文一樣嗎？",
-        "a": "不一樣。LINE 群組適合完整版：價格、亮點、截團、下單須知一次寫齊，因為團友會往上翻找規則；IG 貼文則要把價格錨點與懸念塞進前 125 字（之後會被折疊成「…更多」），亮點與須知放後面；限動只放一句話＋連結。本工具的四種風格就是按這個分流設計的，選對風格再貼。"
+        "q": "顏文字和 Emoji 有什麼不同？",
+        "a": "顏文字是純文字符號拼成的表情，任何裝置顯示都一致；Emoji 是圖片字元，在 iPhone 和 Android 上長相不同，有時還會顯示成方框。"
       },
       {
-        "q": "「現省多少、打幾折」怎麼算才不會寫錯？",
-        "a": "現省金額＝市售原價 − 開團價；折扣百分比＝現省金額 ÷ 市售原價。本工具輸入原價與開團價就會自動試算，文案裡的數字不會算錯。另一個常見地雷是把「市售價」灌水：請寫商品實際賣過的價格，虛構原價來襯托折扣，可能涉及廣告不實，別為了好看多寫。"
+        "q": "顏文字在 iPhone 上會變成亂碼嗎？",
+        "a": "不會。顏文字只用到常見的標點與文字，iOS、Android 和電腦都能正常顯示。"
       },
       {
-        "q": "團購下單須知一定要寫哪些項目？",
-        "a": "至少五項：①截團時間 ②付款方式與期限 ③取貨／出貨時間 ④退換貨條件（瑕疵、尺寸不合、食品問題各怎麼處理）⑤缺貨、斷貨怎麼退費。寫進文案、下單即視為同意，事後有爭議才有白紙黑字可對。勾選本工具的防客訴選項，就能自動生成一段完整的下單須知。"
+        "q": "顏文字可以用在遊戲 ID 或暱稱嗎？",
+        "a": "可以，但部分遊戲會擋特殊符號；如果被擋，可以改用本站的花式風格暱稱產生器或 Unicode 特殊字體轉換器。"
       },
       {
-        "q": "團友喊單後棄單、已讀不回怎麼辦？",
-        "a": "事前防範勝於事後追討：文案裡先寫明棄單規則，例如結單後不接受取消、多次未取貨列入黑名單；催單則用本工具的 DM 私訊腳本——粉絲留言「+1」後先秒回優惠碼與連結，3 小時後再一則溫馨提醒（庫存倒數、截團時間），比在群組公開點名有效，也保留對話紀錄。"
+        "q": "顏文字複製是免費的嗎？",
+        "a": "免費，一鍵複製，不需註冊。"
       },
       {
-        "q": "免運門檻設多少才合理？",
-        "a": "門檻要高於團友平均一單的金額才有拉單效果：平均一單 800 元，門檻設 1,500 元會讓人想湊單；門檻設 500 元等於全單免運，運費全由你吸收。贈品成本也要先攤進團購價再開團，不要等結算才發現賣越多虧越多。工具只負責把你寫好的門檻放進文案，不幫你算成本，數字下筆前先自己算過。"
+        "q": "顏文字貼到 LINE 對話框會變形嗎？",
+        "a": "不會變形，但 LINE 的訊息字級比較小，太長的顏文字在手機上容易被換行切開、變成兩行。建議選擇短版顏文字，或把顏文字和文字分行貼，排版最穩。"
       },
       {
-        "q": "法規掃描沒跳紅字，文案就安全了嗎？",
-        "a": "沒有。掃描只看商品名稱與必買亮點兩欄，你自己寫在限時用語、免運門檻欄位的詞不在範圍內；而且一鍵替換只換掉抓到的詞，整句語意有沒有走樣要自己讀一次。把工具當第一道篩網，不是法律保證，食品、藥粧、醫療效能類商品發文前再多查一次法規。"
+        "q": "顏文字可以用在 IG 精選名稱或 Threads 個人檔案簡介嗎？",
+        "a": "可以。IG 精選名稱最多 16 個字，挑短一點的顏文字塞進去剛好；Threads 簡介和 IG 個人檔案簡介都支援純文字顏文字，不會像 Emoji 那樣被系統重新渲染，iPhone 和 Android 看到的一模一樣。"
       },
       {
-        "q": "客人沒拆封錄影，瑕疵就不處理嗎？",
-        "a": "不是。拆封全程錄影、48 小時內聯繫是舉證輔助，幫雙方快速釐清是運送損傷還是使用問題；但商品有瑕疵、與描述不符，依法還是要處理，不能用「沒錄影就不處理」一句話擋掉。建議寫法：文案裡請客人拆封錄影、48 小時內聯繫，真的沒錄影就先看照片、依個案處理，規則寫清楚、態度留彈性。"
-      },
-      {
-        "q": "團購價填得比原價高，價格看板會怎樣？",
-        "a": "現省金額會歸零、折扣顯示 0% OFF，不會出現負數折扣，這表示兩個價格填反了。生成文案前先看價格看板三欄：市售原價、團購限定特價、現省金額（折扣）對不對，確認團購價低於原價再按複製，免得一篇「現省 $0」的文案直接貼到群組。"
+        "q": "遊戲暱稱有字數限制，顏文字太長放不下怎麼辦？",
+        "a": "遊戲暱稱通常限制 6 到 12 個字，先從短版顏文字挑起；如果連短版都被擋，代表該遊戲擋特殊字元，這時改用本站的「空白ID產生器」或花式暱稱工具會更適合。"
       }
     ],
     "guideEn": [
       {
-        "h": "The group-buy copy formula: price anchor + highlights + deadline",
-        "p": "A group-buy post that sells doesn't need to be long — it needs the right order. First, the price anchor: retail price, group price, and how much buyers save (this tool calculates the discount percentage for you). Second, three highlights buyers actually care about: saving money, saving effort, exclusivity. Third, the deadline and stock limit. Enter the product name, retail price, and group price, pick a style, and paste the result into your group."
+        "h": "What are kaomoji?",
+        "p": "Kaomoji are emoticons built from punctuation and text, readable without tilting your head, like (´・ω・`). Born in Japanese BBS culture, they remain a beloved cute expression on Threads, Instagram, and Discord."
       },
       {
-        "h": "One deal, four versions: LINE group, IG post, IG Story, Threads",
-        "p": "The same deal needs a different voice per platform. Use the formal announcement version for LINE groups — price, terms, deadline, and ordering rules in one place so members can scroll up and find them. Use the fan-recommendation version for Instagram posts — conversational, with a \"+1 in the comments\" call to action that routes to DMs. Stories get one price-anchor line plus a link. Threads gets the DM script — a comment hook in the post, an instant DM with the discount code, and a gentle 3-hour follow-up nudge."
+        "h": "How to copy kaomoji to Instagram or Threads?",
+        "p": "Tap any kaomoji to copy it automatically, then paste it into the app. Because kaomoji are plain text, they look identical on every platform and device."
       },
       {
-        "h": "Dispute-proof terms: put the ordering rules in the copy",
-        "p": "Most group-buy disputes aren't about the product — they're about rules nobody stated upfront: can orders be cancelled after the deadline, how long to pick up, whether delivery dates are guaranteed, what happens on stockouts. Put these in the ordering-terms section so ordering counts as agreeing to them. One caution: writing \"no returns, no exceptions\" does not waive your handling of defective or misdescribed items. Clear rules plus a reasonable attitude keep a group-buy running long-term."
+        "h": "Using Kaomoji in Instagram Stories and Threads Replies",
+        "p": "In Instagram Stories, paste the kaomoji with the text tool, then enlarge the font and keep it away from the top and bottom safe zones so profile icons and reply bars don't cover it. In Threads replies, place the kaomoji at the end of your sentence on its own line so auto line-wrapping never cuts it in half. Tap any kaomoji here to copy it instantly, then switch to the app and paste."
       },
       {
-        "h": "How to set a free-shipping threshold: cost first, copy second",
-        "p": "The tool's free-shipping / bonus field only places the terms you wrote into the copy — it does not calculate costs, so the threshold number is yours to work out. If the threshold sits below what members typically spend per order, you have effectively offered free shipping on everything and you absorb all delivery costs; gift costs must also be folded into the group price, or the more you sell the more you lose. Write all three parts: the threshold amount, the gift and its quota, and the cutoff — the tool's default (free shipping over $1,500, first 50 orders get a free storage pouch) is a complete example. Never write just \"free shipping over a minimum\" with no number: members will flood your inbox asking how much and what they get."
+        "h": "Save Frequently Used Kaomoji as Keyboard Shortcuts",
+        "p": "Heavy users don't need to copy every time: on iOS go to Settings > General > Keyboard > Text Replacement and map a short code like kk or cry to your favorite kaomoji; on Android add shortcuts in Gboard's personal dictionary. Once set, typing the shortcut expands to the kaomoji in LINE, Instagram, Threads, or any app."
       },
       {
-        "h": "What the legal-risk scan does not cover: no red flag is not a clean bill",
-        "p": "This tool's legal scan only checks two fields — the product name and the selling points. When it finds a high-risk term it flags it in red and offers a one-tap replacement with a compliant term; its warning bar cites fines starting at NT$ 40,000. But terms you type yourself into the urgency or free-shipping fields are outside the scan, so a clean scan does not mean the whole post is safe. Use it correctly: let the scan catch one round, apply the replacements, then read the full generated copy once yourself, especially the fields you hand-wrote. The tool is a first screen, not a legal guarantee — double-check the rules before posting food, cosmetics, or health-effect products."
+        "h": "Find the right kaomoji by mood — or just search for it",
+        "p": "The library is sorted into 20 categories — Happy, Shy, Cats, Dogs, Christmas, Food & Eating, Magic & Fantasy and more — with about 130 faces in total. Type an English keyword like happy, cry, hug or cat into the search box, or browse a category when you want to discover something new. Not sure which face fits the moment? The “Pick by situation” cards at the top match six everyday moments — greeting, thanks, sorry, happy, sad and cheer up — to a ready-to-copy kaomoji."
       },
       {
-        "h": "After the deadline: close-out announcement, stockout notice, unboxing reminder",
-        "p": "The moment the deadline passes, post a close-out announcement stating orders are closed and later \"+1\" comments will not be accepted — otherwise members keep claiming items and you oversell. Then reconcile: if anything is out of stock, say so first, all at once — what is missing, how refunds work, and within how many working days the money returns. Do not wait for members to ask, and do not privately push substitutes to change the subject; refund certainty is what keeps trust. When parcels arrive, remind buyers once more to film the full unboxing and contact you within 48 hours — exactly the term in the tool's dispute-proof checklist. Put it in the copy at launch and repeat it on arrival, so defect disputes have evidence to check."
+        "h": "Build your own kaomoji with the DIY builder",
+        "p": "Nothing in the library feels quite right? Use the DIY builder under the search box: pick a left arm (8 options, from plain brackets to raised arms like ٩( and ʕ), pick eyes (10 options, from (◕‿◕) sparkle eyes to (¬_¬) side-eye), then pick a right arm (8 options). The preview updates as you tap, and one button copies your custom face. Short builds survive chat wrapping best — a long face can split across lines in a small bubble."
+      },
+      {
+        "h": "Save favorites so your go-to faces are always one tap away",
+        "p": "Tap the heart on any kaomoji to save it. Your favorites appear in their own row at the top of the page, so the three or four faces you actually use are never more than one tap away. Favorites are stored in this browser only — no account, no sign-up — so they will not follow you to another phone or computer; just tap the heart again there."
       }
     ],
     "faqEn": [
       {
-        "q": "How long should group-buy copy be? Is LINE the same as Instagram?",
-        "a": "No. LINE groups suit the full version — price, highlights, deadline, and ordering terms in one message, since members scroll up to find the rules. Instagram posts need the price anchor and hook inside the first ~125 characters (the rest folds behind \"…more\"), with highlights and terms below. Stories get one line plus a link. This tool's four styles are built for exactly this split."
+        "q": "How are kaomoji different from emoji?",
+        "a": "Kaomoji are plain-text emoticons that look the same everywhere. Emoji are image characters that render differently on iPhone and Android, and sometimes show as boxes."
       },
       {
-        "q": "How do I calculate \"you save\" and the discount percentage?",
-        "a": "Savings = retail price − group price; discount % = savings ÷ retail price. Enter both prices and the tool does the math, so the numbers in your copy are never wrong. One common trap: inflating the \"retail price\" to make the discount look bigger. Use the price the product actually sells for — a made-up anchor can count as misleading advertising."
+        "q": "Will kaomoji break on iPhone?",
+        "a": "No. Kaomoji only use common punctuation and letters, which display correctly on iOS, Android, and desktop."
       },
       {
-        "q": "What must group-buy ordering terms cover?",
-        "a": "At least five things: ① order deadline ② payment method and cutoff ③ pickup / shipping timing ④ return and exchange rules (defects, wrong size, food issues) ⑤ how stockouts and refunds are handled. When the terms are in the copy, ordering counts as agreeing to them. Tick the dispute-proof options in this tool to auto-generate a complete terms block."
+        "q": "Is it free?",
+        "a": "Yes. One-tap copy, no sign-up required."
       },
       {
-        "q": "What if a member claims an item and then ghosts?",
-        "a": "Prevention beats chasing: state the no-show rule in the copy — for example, no cancellations after the deadline, repeat no-shows go on a blocklist. For nudges, use this tool's DM script: an instant DM with the discount code and link when someone comments \"+1\", then a friendly reminder about 3 hours later (stock countdown, deadline). It converts better than public callouts and keeps a message record."
+        "q": "Do kaomoji break or wrap strangely when pasted into chat apps?",
+        "a": "They don't deform, but long kaomoji may wrap mid-face in small chat bubbles. Use a short kaomoji or paste it on its own line for the most stable layout."
       },
       {
-        "q": "What free-shipping threshold makes sense?",
-        "a": "Set it above what members typically spend per order, so it pulls orders up: if the average order is $800, a $1,500 threshold encourages add-ons, while a $500 threshold is effectively free shipping on everything with you absorbing delivery costs. Fold gift costs into the group price before launch — do not discover at settlement that selling more lost more money. The tool places the threshold you wrote into the copy; it does not cost it for you, so run the numbers before you write them down."
+        "q": "Why do some kaomoji show as boxes on Android?",
+        "a": "A box means the current font is missing that character, not that the kaomoji is broken. Switching fonts usually fixes it; otherwise choose kaomoji made of common punctuation, which every device supports."
       },
       {
-        "q": "If the legal scan shows no red flags, is the copy safe?",
-        "a": "No. The scan only covers the product name and selling-points fields; terms you type into the urgency or free-shipping fields are out of scope, and one-tap replacements only swap the flagged words — you still need to read the sentence for sense. Treat the tool as a first screen, not a legal guarantee, and double-check the rules before posting food, cosmetics, or health-effect products."
+        "q": "Can I use kaomoji in my Discord nickname or username?",
+        "a": "In a server nickname or your display name, yes — kaomoji are plain text, so they paste in just like letters. Discord account usernames are stricter and only allow letters, numbers, underscores and periods, so a kaomoji username will be rejected; use your display name for the face instead."
       },
       {
-        "q": "If a buyer did not film the unboxing, can a defect claim be refused?",
-        "a": "No. Filming the full unboxing and contacting you within 48 hours is evidence support that helps both sides tell shipping damage from use damage quickly; but a defective item, or one that does not match its description, still has to be handled — \"no video, no help\" does not settle it. Recommended wording: ask buyers in the copy to film the unboxing and contact you within 48 hours, and if there is genuinely no video, start from photos and handle it case by case. Clear rules, flexible attitude."
+        "q": "Can I make my own kaomoji instead of copying one?",
+        "a": "Yes. Use the DIY builder on this page: choose a left arm, eyes and a right arm, check the live preview, then copy your custom face with one tap. Keep it short — long faces can wrap awkwardly in small chat bubbles."
       },
       {
-        "q": "What happens if I enter a group price higher than the retail price?",
-        "a": "Savings drop to zero and the discount shows 0% OFF — never a negative discount — which means the two prices are reversed. Before copying, check the price board's three figures: retail price, group price, and savings (discount). Confirm the group price is below retail first, or a \"you save $0\" post goes straight into the group."
-      }
-    ]
-  },
-  "swipe": {
-    "nameZh": "實戰爆款文案庫",
-    "nameEn": "Viral Social Swipe File",
-    "titleZh": "實戰爆款文案庫｜Threads 破萬讚・團購破百萬現成模板直接抄｜字研所 TextLab",
-    "descriptionZh": "精選台灣 IG、Threads、團媽開團真實爆單模板庫！破萬愛心熱門架構、留言私訊轉單餌、開團促銷現成抄，一鍵套用生成。",
-    "titleEn": "Viral Social Swipe File | Proven High-Converting Copy Templates | TextLab",
-    "descriptionEn": "Proven high-converting copy templates for Instagram, Threads, and e-commerce group-buys. Copy and customize viral posts in seconds.",
-    "guideZh": [
-      {
-        "h": "模板抄架構不抄句子：三個替換點讓爆款變成你的文",
-        "p": "同一個模板幾百個人都在用，直接全文照貼最容易撞文、看起來也像機器人。正確用法是抄「骨架」留「血肉」：第一，把主詞換成你自己的真實情境——模板寫「職場」，你是團媽就改成帶團實況；第二，把數字換成真的——「改了 5 次草稿」這種細節必須是你發生過的事，編出來的數字讀者一看就假；第三，結尾問句改成你真的想聽的回答，不要留罐頭句。骨架相同沒關係，細節是你的，整篇就是你的原創。"
-      },
-      {
-        "h": "三大分類怎麼選：選錯分類，語氣就全錯",
-        "p": "文案庫目前有三個分類，對應三種完全不同的寫法。想衝互動選「Threads 破萬讚」：開頭要丟衝突或反常識觀點，結尾留一個開放問句讓人忍不住回；想賣貨選「團媽開團爆單」：價格對比與結單倒數是核心，少了這兩個就只是漂亮廢話；想經營氛圍選「IG 氛圍生活」：重點是畫面感與排版，文字要像在描述一張照片。先想清楚這篇的目的是互動、賣貨還是養粉，再選分類，不要看到順眼就套。"
-      },
-      {
-        "h": "發文前四問檢查清單：通過了再按發佈",
-        "p": "貼上模板、替換完之後，發佈前先問自己四個問題：一，開頭三秒能不能看懂在講什麼？看不懂就砍掉第一段重寫開頭；二，結尾問句是不是真的想聽回答？敷衍的「你怎麼看」不如不問；三，文裡的數字、價格、名額是不是真的？假數字被抓包一次，帳號信任就歸零；四，還有沒有殘留的大括號佔位符（例如 {原價}）？全文搜尋一次「{」確認清乾淨。發佈後半小時內守著留言區，第一時間回覆每一則留言，互動熱度就是這樣燒起來的。"
-      },
-      {
-        "h": "5 篇模板速查：先看目的，再點分類",
-        "p": "文案庫目前只有 5 篇模板，別一篇一篇慢慢試：想衝互動，點「Threads 破萬讚」分類，只有兩篇——「反常識人生體悟」適合講觀點（開頭先丟一個違反直覺的道理，再列 3 點佐證、結尾留問句），「社畜優雅崩潰共鳴」適合講心情（開頭一句崩潰自嘲、結尾不用講道理，留一句下班快樂就好）；想賣貨點「團媽開團爆單」，兩篇分工見下一節；想養氛圍點「IG 氛圍生活」，只有一篇探店模板，改寫法見第三節。分類按鈕在工具上方，點分類會同步換成該分類的第一篇預覽，點卡片可以再換篇。"
-      },
-      {
-        "h": "團購兩篇怎麼接力：開團先算給你看，截單前再倒數",
-        "p": "兩篇團購模板不要同一天連發，要照開團時間接力：開團當天發「原價 vs 團購價極致對比」，把市售原價、團購價、現省金額與折扣一次算清楚，團友第一眼就知道跟團划不划算；截單前一天或最後 6 小時再發「限時結單緊急倒數」，提醒還能追加的最後時間與賣場連結。注意倒數篇預設寫「剩下最後個位數」「今晚 23:59 準時關閉」，這些數字與時間必須是你真的情況——沒有個位數庫存就改成實際數量或刪掉那句，截單時間改了也要同步改文案，假倒數被團友發現一次，下次真倒數也沒人信。"
-      },
-      {
-        "h": "只有一篇 IG 氛圍模板，怎麼換主題用：留骨架，換兩行細節",
-        "p": "「私藏好店探店提案」這篇的骨架是：一句氛圍開場（找一個下午、把靈魂留給這裡）＋兩個具體細節（品項＋座位／場景）＋一句留白收尾。換主題不用重寫整篇：開場那句留著或換成同類氛圍句；中間兩行細節換成你自己的——賣甜點就換成品項與口感、賣衣服就換成版型與穿搭場合、分享生活就換成當天做的兩件事；文末的分隔線與 hashtag 換成你自己的主題標籤，不要連「#日常美學 #探店提案」都原封不動留著。骨架一樣、細節是你的，讀起來就不像抄來的。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "直接複製模板發文，會不會被平台降觸及？",
-        "a": "平台罰的是「重複內容」，不是「模板」。同一份模板原封不動被幾十個人同時發出，演算法可能判定為低品質重複內容；但只要照指南把主詞、數字、結尾問句換成你自己的真實經歷，結構相似、內容不同，就屬於正常創作。最忌諱的是什麼都不改、連錯字都一起抄——那不只可能被降觸及，被讀者發現還會丟信任。"
-      },
-      {
-        "q": "Threads 文案有字數限制嗎？模板會不會超長？",
-        "a": "Threads 單篇貼文上限是 500 字，超過就得拆成串文。文案庫的模板都控制在限制內，但你替換內容、加長故事後很容易超標，發佈前務必用本網站的字數計數器確認一次。如果超了，優先砍形容詞與重複的例子，不要砍開頭鉤子與結尾問句——那兩個才是決定互動的關鍵。"
-      },
-      {
-        "q": "團購文案的價格、折扣數字可以寫誇張一點嗎？",
-        "a": "不行。把不存在的原價寫成原價、把沒打過的折扣寫成折扣，都屬於廣告不實，依公平交易法可被公平會處罰，消費者也可以主張退貨求償。正確做法是只寫真實售價與真實折扣，截圖保留售價憑證；「現省」金額要用原價減團購價實際算出來，不要用感覺估。寫法上寧可保守一點，也不要為了衝單寫出之後無法兌現的承諾。"
-      },
-      {
-        "q": "模板裡的 {原價}、{商品品名} 這種大括號要刪掉嗎？",
-        "a": "要，而且要全部替換成真實內容再發。大括號是佔位符，提醒你這裡要填自己的資訊；直接帶著大括號發出去，等於告訴所有人「這篇是抄來的」，還會讓團友搞不清楚價格。發佈前用一個小習慣收尾：全文搜尋一次「{」，確認沒有任何佔位符殘留，再按發佈。"
-      },
-      {
-        "q": "文案庫只有 5 篇模板，會不會很快就用完？",
-        "a": "不會用完，但要輪著用、不能同一篇連發。做法是：同一分類的兩篇輪流用（例如這週用反常識觀點篇，下週用社畜共鳴篇），每篇發之前都按指南換主詞、數字與結尾問句；同一篇模板隔一陣子再拿出來時，至少換掉開頭鉤子與結尾問句。真的寫不出新細節時，先去站內的爆款 Hook 產生器換一個開頭，再回來套模板，比硬發同一篇有效。"
-      },
-      {
-        "q": "團購開團當天和截單前，應該各發哪一篇？",
-        "a": "開團當天發「原價 vs 團購價極致對比」：團友要先看到價格算式才會決定跟不跟。截單前一天或最後幾小時發「限時結單緊急倒數」：這篇的任務是提醒還沒下單的人，不是再講一次商品多好。兩篇的佔位符（{原價}、{團購價}、{現省}、{商品品名}）都要先填真實數字再發，倒數時間與庫存也要寫真的。"
-      },
-      {
-        "q": "IG 氛圍模板是寫咖啡廳的，我賣衣服或甜點能用嗎？",
-        "a": "能用，骨架是通用的：氛圍開場一句＋兩個具體細節＋留白收尾。賣衣服就把中間兩行換成版型與穿搭場合，賣甜點就換成品項與口感，文末 hashtag 換成自己的主題標籤。不要留原模板的咖啡廳地點與品項，也不要留不相干的 hashtag，細節換成真的，整篇就是你的文。"
-      },
-      {
-        "q": "模板文末的 hashtag 要全部留著嗎？",
-        "a": "不用全留，留 3 到 4 個跟這篇真正相關的就好，刪掉不相干的再發。例如探店模板的 #日常美學 #探店提案，改成賣衣服就不合適；團購模板也沒有固定 hashtag，發之前自己補上商品或店名相關的標籤。Hashtag 是幫人找到這篇，不是湊數量，留錯標籤反而把不對的人引進來。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "Copy the structure, not the sentences: three swaps that make a template yours",
-        "p": "Hundreds of people can use the same template, so pasting it verbatim is the fastest way to look like a bot. Keep the skeleton and replace the flesh: first, swap the subject for your own real situation — if the template says 'office life' but you run a group buy, rewrite it around your group buy. Second, replace every number with a real one — details like 'revised the draft 5 times' only work if they actually happened to you; invented numbers read as fake. Third, rewrite the closing question into one you genuinely want answered, not a canned line. Same skeleton plus your own details equals your own original post."
-      },
-      {
-        "h": "Pick the right category: the wrong category means the wrong tone",
-        "p": "The swipe file has three categories for three very different jobs. Pick 'Threads viral' when you want replies: lead with a conflict or counter-intuitive take and end with an open question people cannot resist answering. Pick 'group-buy bestsellers' when you want sales: the price comparison and the closing countdown are the core — without them it is just pretty filler. Pick 'IG cozy life' when you want atmosphere: the words should read like a description of a photo, and layout matters as much as wording. Decide the goal first — replies, sales, or vibe — then pick the category; do not grab whichever template looks nice."
-      },
-      {
-        "h": "The four-question pre-post checklist: pass it before you hit publish",
-        "p": "After pasting a template and swapping in your details, ask four questions before publishing. One: can a stranger understand the point in the first three seconds? If not, rewrite the opening. Two: is the closing question one you actually want answered? A lazy 'what do you think?' is worse than no question. Three: are the numbers, prices, and stock counts real? One caught fake number costs you the account's trust. Four: are there any leftover brace placeholders like {original price}? Search the whole post for '{' to confirm. After publishing, stay in the comments for the first 30 minutes and reply to every comment — that is how early engagement gets built."
-      },
-      {
-        "h": "The 5-Template Map: Pick by Goal, Then by Category",
-        "p": "There are only five templates, so do not browse them one by one. For replies, open the 'Threads viral' category — just two templates. 'Counter-intuitive life lesson' suits an opinion post: lead with a counter-intuitive claim, back it with three points, and end with a question. 'Graceful burnout' suits a mood post: open with a self-deprecating line about work and close with an off-duty punchline, no lesson required. For sales, open 'group-buy bestsellers' — the two templates work as a sequence, covered in the next section. For vibe, 'IG cozy life' has a single cafe-visit template; the rewrite method is in the third section. The category buttons sit above the tool: picking a category also loads that category's first template into the preview, and clicking any card switches templates."
-      },
-      {
-        "h": "Group-Buy Sequence: Lead with the Price Math, Close with the Countdown",
-        "p": "Do not post the two group-buy templates on the same day — run them as a sequence. On launch day, post 'Original vs group price, worked out for you': show the original price, the group price, the amount saved, and the discount, so members can decide at a glance whether joining is worth it. A day before the deadline, or in the final 6 hours, post 'Last-call countdown': its job is to remind people who have not ordered yet, not to pitch the product again. Its default lines — 'only single-digit stock left' and 'closes tonight at 23:59' — must match reality: if stock is not single-digit, change the number or drop the line, and if the deadline moves, update the copy too. One fake countdown and the next real one will not be believed."
-      },
-      {
-        "h": "One IG Vibe Template, Many Topics: Keep the Skeleton, Swap Two Detail Lines",
-        "p": "The 'hidden cafe find' template is built as: one atmospheric opener (an afternoon, leaving your soul here) plus two concrete details (an item and a seat or scene) plus a quiet closing line. To reuse it for another topic, keep the skeleton and swap the middle: selling clothes, replace the two lines with fit and styling occasions; selling desserts, replace them with items and taste; sharing daily life, replace them with two things you actually did that day. Replace the closing divider's hashtags with your own topic tags — do not leave '#daily aesthetics #cafe hunt' on a clothing post. Same skeleton, your own details, and it no longer reads as copied."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Will posting a copied template hurt my reach?",
-        "a": "Platforms penalize duplicate content, not templates. If dozens of people post the same template word for word at the same time, the algorithm may treat it as low-quality repetition. But once you swap in your own subject, numbers, and closing question, the structure may be similar while the content is genuinely yours — that is normal creation. The worst move is changing nothing, typos included: that risks both reduced distribution and lost trust when readers notice."
-      },
-      {
-        "q": "Does Threads have a character limit? Will the templates exceed it?",
-        "a": "A single Threads post allows up to 500 characters; anything longer must be split into a thread. The swipe-file templates all fit within the limit, but once you expand the story with your own details it is easy to go over, so check with this site's character counter before publishing. If you are over, cut adjectives and repeated examples first — never cut the opening hook or the closing question, because those two drive replies."
-      },
-      {
-        "q": "Can I exaggerate prices or discounts in group-buy copy?",
-        "a": "No. Listing a fake original price or a discount you never offered is false advertising: in Taiwan it can draw a Fair Trade Commission penalty under the Fair Trade Act, and buyers can demand returns or compensation. Only state real selling prices and real discounts, keep screenshots as proof, and calculate 'you save' as the actual difference between the original price and the group price — never estimate by feel. When in doubt, write conservatively rather than promising something you cannot deliver."
-      },
-      {
-        "q": "Do I need to remove placeholders like {original price} from the templates?",
-        "a": "Yes — replace every placeholder with your real information before posting. The braces mark spots where your own details go; publishing with them still in place tells everyone the post was copied, and leaves group members confused about the price. Finish with a small habit: search the whole post for '{' to confirm no placeholder remains, then hit publish."
-      },
-      {
-        "q": "There are only 5 templates — won't I run out quickly?",
-        "a": "Not if you rotate them instead of reposting the same one. Alternate the two templates in a category (an opinion post this week, a burnout post next week), and swap the subject, numbers, and closing question before every post. When you reuse a template after a break, change at least the opening hook and the closing question. If you are stuck for a new angle, grab a fresh opening from this site's viral hook generator first, then fit it to the template."
-      },
-      {
-        "q": "Which group-buy template goes on launch day, and which before the deadline?",
-        "a": "Launch day gets 'Original vs group price, worked out for you': members need the price math before deciding to join. The day before the deadline, or in the final hours, gets 'Last-call countdown': it reminds people who have not ordered yet. Fill every placeholder ({original price}, {group price}, {you save}, {product name}) with real numbers first, and make sure the countdown time and stock level are real."
-      },
-      {
-        "q": "The IG vibe template is about a cafe — can I use it for clothes or desserts?",
-        "a": "Yes, the skeleton is generic: one atmospheric opener, two concrete details, and a quiet closing line. For clothes, swap the middle lines for fit and styling occasions; for desserts, swap them for items and taste; and replace the hashtags with your own topic tags. Do not keep the cafe's location, its menu items, or unrelated hashtags — once the details are real, the post is yours."
-      },
-      {
-        "q": "Should I keep all the hashtags at the end of a template?",
-        "a": "No — keep just 3 or 4 that genuinely match the post and delete the rest. The cafe template's daily-aesthetics and cafe-hunt tags do not belong on a clothing post, and the group-buy templates carry no fixed hashtags, so add ones tied to your product or shop. Hashtags help the right people find the post; wrong tags just bring in the wrong audience."
-      }
-    ]
-  },
-  "localize": {
-    "nameZh": "台灣用語與法規避雷器",
-    "nameEn": "Taiwan Voice & Legal Sanitizer",
-    "titleZh": "台灣用語與法規避雷器｜大陸用語轉正統繁體・衛福部廣告法規防罰鍰｜字研所 TextLab",
-    "descriptionZh": "一鍵將大陸用語（質量、視頻、立馬等）轉為 100% 正統台灣繁體語感，同時自動掃描衛福部食品/化粧品廣告法規違規詞，替換合法詞省下 4 萬罰單。",
-    "titleEn": "Taiwan Voice & Ad Legal Sanitizer | Localize Copy & Compliance | TextLab",
-    "descriptionEn": "Clean mainland buzzwords into natural Taiwanese phrasing and detect illegal advertising claim terms to avoid regulatory fines.",
-    "guideZh": [
-      {
-        "h": "支語從哪裡漏進來的：ChatGPT、小紅書、剪映字幕是三大來源",
-        "p": "文案裡的大陸用語多半不是故意寫的，而是從三個地方漏進來的：ChatGPT 草稿（訓練語料以簡體為主）、小紅書抄來的爆款文、剪映自動字幕。這些來源都會把「視頻、質量、屏幕」直接留在文案裡，台灣觀眾一看就出戲，品牌帳號還會被留言糾正。本工具內建 31 個常見大陸用語對照，一鍵換成台灣慣用說法：視頻→影片、質量→品質、立馬→立刻、鏈接→連結、軟件→軟體、屏幕→螢幕、信息→訊息、項目→專案、外賣→外送、盒飯→便當、充電寶→行動電源、U盤→隨身碟、雙肩包→後背包、衛衣→帽T、親們→各位、種草→被燒到、拔草→退坑、走心→用心、給力→罩、網紅→KOL。貼上文案，儀表板先顯示抓到幾處，再一鍵轉換。"
-      },
-      {
-        "h": "廣告法規避雷：11 個高風險詞，一句話最高罰 500 萬",
-        "p": "食品廣告依食品安全衛生管理法第 28 條：不實誇張處 4 萬–400 萬罰鍰，宣稱醫療效能處 60 萬–500 萬罰鍰；化粧品依化粧品衛生安全管理法不得宣稱醫療效能；「保證見效」類絕對化承諾涉及公平交易法第 21 條；「根治」類療效宣稱涉及醫療法第 84 條。本工具掃描 11 個常見高風險詞並自動換成合法說法：排毒→促進新陳代謝、瘦身→維持窈窕體態、減肥→輕盈順暢、燃脂→活力代謝、消炎→舒緩修護、抗敏→穩定敏弱膚況、生髮→強韌髮根、保證見效→眾多好評熱烈推薦、消除疲勞→精神旺盛、根治→全面溫和調理、美白淡斑→勻亮暗沉。團購文、直播腳本、KOL 合作 brief 都算廣告，一樣要掃。"
-      },
-      {
-        "h": "發文前 30 秒檢查流程：貼上→看儀表板→一鍵轉換→人工再讀一次",
-        "p": "①貼上文案（ChatGPT 草稿、小紅書抄來的、團購文都行）；②看上方兩格儀表板：大陸用語幾處、違規風險幾處；③按一鍵轉換，複製合規文案；④人工再讀一次：工具只掃文字不掃圖片，圖上文字、限動字幕要另外檢查；同音異義與語境要自己判斷（例如「質量」在物理文章裡是正確用法）；保健食品、醫美這類高風險產品，正式投放前建議再給法務或專業人士看一次。"
-      },
-      {
-        "h": "AI 草稿先掃一次：支語最容易藏在四個位置",
-        "p": "ChatGPT 草稿、剪映字幕、小紅書爆款文貼進來時，支語最常藏在四個位置：標題與開頭第一句（視頻、質量一開頭就露餡）、產品賣點列點（軟件、硬件、高清、硬盤這類科技詞）、結尾 CTA（鏈接、立馬、親們）、口播字幕稿（信息、項目、立項這類商務詞）。掃法：整段貼進工具，看上方儀表板兩格數字——大陸用語幾處、違規風險幾處——再一鍵轉換；不要只貼一段就交稿，標題、正文、字幕稿要分段各掃一次，因為同一份稿子不同段落來源不同，漏掃一段就等於沒掃。"
-      },
-      {
-        "h": "法規詞換掉不等於寫好：替換後一定要順一次語意",
-        "p": "工具的替換是逐詞對應，不會幫你重寫句子。預設範例就能看出來：「保證見效還能排毒瘦身」一鍵轉換後變成「眾多好評熱烈推薦還能促進新陳代謝、排便順暢維持窈窕體態、促進代謝」——詞都合法了，句子卻變拗口。正確流程是：轉換後把長串拆句重寫，例如拆成「眾多好評熱烈推薦，幫助維持窈窕體態、促進新陳代謝」；再檢查一次：有沒有把不該換的詞換掉（例如物理文章裡的「質量」）、有沒有留下「絕頂」「第一」這類不在 11 詞清單裡的絕對化用語。工具掃的是清單內的 11 個法規詞，清單外的誇大用語要自己把關。"
-      },
-      {
-        "h": "範例句實測：預設範例一鍵轉換前後對照",
-        "p": "工具預設帶一句示範文案：「這款質量極佳的視頻神器，立馬讓你的項目走心又給力！保證見效還能排毒瘦身，消炎效果絕頂，鏈接在下方！」按一鍵轉換後變成：「這款品質極佳的影片神器，立刻讓你的專案用心又罩！眾多好評熱烈推薦還能促進新陳代謝、排便順暢維持窈窕體態、促進代謝，舒緩修護、安撫敏弱效果絕頂，連結在下方！」對照著看就知道兩件事：第一，31 個支語與 11 個法規詞是一次換完的；第二，換完的句子要再潤一次（見上一節），工具負責「找出來＋換掉」，順不順由你最後定稿。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "支語轉換和簡轉繁有什麼不一樣？",
-        "a": "簡轉繁只換字形——「視頻」轉完還是「視頻」，只是繁體字；支語轉換換的是用詞習慣，「視頻→影片、質量→品質、鏈接→連結」。而且本工具同時掃描廣告法規違規詞，簡轉繁工具不會做這件事。兩件事都要做：先簡轉繁，再做支語＋法規檢查。"
-      },
-      {
-        "q": "工具轉完就保證不會被罰嗎？",
-        "a": "不保證。本工具是發文前的第一道篩檢，掃描內建的 31 個常見大陸用語與 11 個高風險法規詞；法規認定看的是整段文案的整體脈絡與主管機關判斷，不是單一詞彙有沒有出現。保健食品、醫美、藥品相關文案，正式投放前建議再給法務或專業人士確認；文案最終責任在刊登者。"
-      },
-      {
-        "q": "哪些文案最需要先掃一次？",
-        "a": "食品與保健食品、化粧品與保養品、團購帶貨文、直播腳本、KOL 合作 brief——特別是寫了「效果承諾」的句子（瘦了、排毒、見效、根治）。另外，從 ChatGPT 或小紅書抄來的爆款文案最容易混進支語，貼到台灣帳號前先掃一次。"
-      },
-      {
-        "q": "大陸用語一定要改嗎？有些詞台灣人也常用。",
-        "a": "看場景。對台灣受眾的公開文案、品牌帳號建議改——被留言糾正一次，信任就扣一次分；私人聊天、引用原文、討論用語本身時不用改。工具的角色是幫你「看見」文案裡有哪些大陸用語與風險詞，改不改由你決定，不是一律封殺。"
-      },
-      {
-        "q": "工具會不會把物理文章裡的「質量」也換掉？",
-        "a": "會。工具是字串比對，不看語境——只要出現「質量」就換成「品質」，不管它在物理公式裡是不是正確用法。同理「文件」「渲染」這類兩岸意思不同的詞也不在 31 詞清單的處理範圍內，要靠人工判斷。學術、技術文件建議分段貼：先掃行銷段落，專業段落自己逐句檢查，不要整篇一鍵轉換。"
-      },
-      {
-        "q": "為什麼「很給力」只算一處，不是兩處？",
-        "a": "因為工具會去重：當某個詞是另一個命中詞的子字串時，只計較長的那一個。「很給力」包含了「給力」，所以儀表板只算 1 處，轉換時也只換成「很罩」一次，不會換完又重換。數字是為了讓你快速掌握文案裡有幾類問題，不是逐字罰單。"
-      },
-      {
-        "q": "開團文案機也有法規掃描，和這支工具差在哪？",
-        "a": "同一組 11 個法規詞，但掃的範圍不同。開團文案機只掃產品名稱與賣點欄位，適合邊寫邊避雷；這支工具掃你貼進來的整段文案，外加 31 個大陸用語。建議流程：先用開團文案機生出文案，再整段貼到這裡掃一次支語＋法規，兩道檢查都過了再發。"
-      },
-      {
-        "q": "轉換後句子變拗口，可以只換一部分嗎？",
-        "a": "可以。工具輸出的是一鍵轉換的結果，你複製後可以自己再改——刪掉多餘的替換詞、拆句、換句型都行；也可以只貼有問題的段落進來掃，不要整篇貼。記住分工：工具負責找出 31 個支語與 11 個法規詞並給出合法替換，句子順不順、語氣像不像你，由你最後定稿。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "Where mainland phrasing sneaks in: ChatGPT drafts, Xiaohongshu copy, auto subtitles",
-        "p": "Mainland terms in your copy usually aren't written on purpose — they leak in from three places: ChatGPT drafts (trained mostly on Simplified-Chinese corpora), viral Xiaohongshu posts, and auto-generated subtitles. All three leave 視頻, 質量, and 屏幕 sitting in your copy. Taiwanese readers notice instantly, and brand accounts get called out in the comments. This tool maps 31 common mainland terms to Taiwanese usage in one click: 視頻→影片 (video), 質量→品質 (quality), 立馬→立刻 (right away), 鏈接→連結 (link), 軟件→軟體 (software), 屏幕→螢幕 (screen), 信息→訊息 (message), 項目→專案 (project), 外賣→外送 (delivery), 盒飯→便當 (bento), 充電寶→行動電源 (power bank), U盤→隨身碟 (USB drive), 雙肩包→後背包 (backpack), 衛衣→帽T (hoodie), 親們→各位 (everyone), 種草→被燒到 (sold on it), 拔草→退坑 (un-sold), 走心→用心 (heartfelt), 給力→罩 (awesome), 網紅→KOL. Paste your copy, check the dashboard count, then convert."
-      },
-      {
-        "h": "Ad-law minefield: 11 high-risk claims, fines up to NT$5 million",
-        "p": "Under Taiwan's Food Safety Act §28, misleading food ads draw NT$40,000–4,000,000 in fines, and ads claiming medical efficacy draw NT$600,000–5,000,000. Cosmetics may not claim medical efficacy under the Cosmetic Hygiene and Safety Act; absolute guarantees like 保證見效 implicate the Fair Trade Act §21; cure claims like 根治 implicate the Medical Care Act §84. The tool scans 11 common high-risk terms and swaps in compliant phrasing: 排毒→促進新陳代謝 (support metabolism), 瘦身→維持窈窕體態 (stay in shape), 減肥→輕盈順暢, 燃脂→活力代謝, 消炎→舒緩修護 (soothe and repair), 抗敏→穩定敏弱膚況, 生髮→強韌髮根 (stronger roots), 保證見效→眾多好評熱烈推薦 (widely praised), 消除疲勞→精神旺盛, 根治→全面溫和調理, 美白淡斑→勻亮暗沉 (brighten dullness). Group-buy copy, livestream scripts, and KOL briefs all count as advertising — scan them too."
-      },
-      {
-        "h": "The 30-second pre-post check: paste, dashboard, convert, human re-read",
-        "p": "① Paste your draft — a ChatGPT draft, borrowed Xiaohongshu copy, or group-buy post all work. ② Read the two dashboard tiles: how many mainland terms, how many legal risks. ③ Convert and copy the compliant version. ④ Re-read it once yourself: the tool scans text, not images, so check on-image text and Story subtitles separately; judge homonyms and context yourself (質量 is correct in a physics article); for high-risk categories like supplements or medical beauty, get a legal or professional review before paid placement."
-      },
-      {
-        "h": "AI drafts first: the four spots where mainland phrasing hides",
-        "p": "When copy comes from a ChatGPT draft, auto subtitles, or a viral Xiaohongshu post, mainland terms cluster in four spots: the headline and first line (視頻, 質量 give it away immediately), the selling-point bullets (tech words like 軟件, 硬件, 高清, 硬盤), the closing call to action (鏈接, 立馬, 親們), and the voiceover script (business words like 信息, 項目, 立項). Scan each part separately — headline, body, and subtitles — because different parts of one draft often come from different sources, and one unscanned section means the check is incomplete. Paste each part in, read the two dashboard counts (mainland terms, legal risks), then convert."
-      },
-      {
-        "h": "Swapped is not finished: re-read for sense after conversion",
-        "p": "Replacement is word-by-word; the tool does not rewrite your sentences. The built-in demo shows it: 保證見效還能排毒瘦身 becomes 眾多好評熱烈推薦還能促進新陳代謝、排便順暢維持窈窕體態、促進代謝 — every term is compliant, but the sentence turns clunky. The right flow is to split the long string back into readable sentences after converting, then check twice more: did anything get swapped that should not have been (質量 in a physics article, for example), and is any absolute claim left that is not in the 11-term list, like 絕頂 or 第一? The tool screens the 11 listed terms; anything outside the list is your call."
-      },
-      {
-        "h": "Worked example: the built-in demo sentence, before and after",
-        "p": "The tool ships with a demo sentence: 這款質量極佳的視頻神器，立馬讓你的項目走心又給力！保證見效還能排毒瘦身，消炎效果絕頂，鏈接在下方！ One-click conversion turns it into: 這款品質極佳的影片神器，立刻讓你的專案用心又罩！眾多好評熱烈推薦還能促進新陳代謝、排便順暢維持窈窕體態、促進代謝，舒緩修護、安撫敏弱效果絕頂，連結在下方！ Two lessons from the comparison: all 31 mainland terms and 11 legal terms are swapped in one pass, and the converted sentence still needs a human polish (see the previous section) — the tool finds and swaps, you decide the final wording."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "How is this different from Simplified-to-Traditional conversion?",
-        "a": "Simplified-to-Traditional only changes glyphs — 視頻 stays 視頻, just in Traditional characters. This tool changes word choice: 視頻→影片, 質量→品質, 鏈接→連結. It also scans for illegal ad claims, which converters never do. Do both: convert characters first, then run the phrasing and legal check."
-      },
-      {
-        "q": "Does converted copy guarantee no fines?",
-        "a": "No. This is a first-pass screen over 31 mainland terms and 11 high-risk claim terms. Regulators judge the whole copy in context, not single words. For supplements, medical-beauty, or drug-adjacent copy, get legal or professional review before paid placement; the advertiser bears final responsibility."
-      },
-      {
-        "q": "Which copy needs scanning most?",
-        "a": "Food and supplements, cosmetics and skincare, group-buy sales copy, livestream scripts, and KOL briefs — especially any sentence promising an outcome (slimmer, detox, guaranteed results, cure). Copy borrowed from ChatGPT or Xiaohongshu is the most likely to carry mainland phrasing; scan before posting to a Taiwan audience."
-      },
-      {
-        "q": "Must every mainland term be changed? Some are common in Taiwan too.",
-        "a": "It depends on context. For public copy aimed at a Taiwan audience, change them — one callout in the comments costs trust. In private chat, quoted sources, or when discussing the terms themselves, leave them. The tool shows you what is in your copy; you decide what to change."
-      },
-      {
-        "q": "Will the tool also swap 質量 in a physics article?",
-        "a": "Yes. It matches strings, not context — any 質量 becomes 品質, even where the original is correct in physics. Likewise, same-word-different-meaning terms like 文件 and 渲染 are outside the 31-term list and need human judgment. For academic or technical documents, paste in sections: scan the marketing parts, and check the specialist parts line by line instead of converting the whole document at once."
-      },
-      {
-        "q": "Why does 很給力 count as one hit, not two?",
-        "a": "Because the tool deduplicates: when one matched term is a substring of another, only the longer one counts. 很給力 contains 給力, so the dashboard shows 1 hit and conversion swaps it to 很罩 once, never twice. The counts tell you how many kinds of problems your copy has, not a per-character fine."
-      },
-      {
-        "q": "The group-buy copy tool also scans for legal risks — what is different here?",
-        "a": "Same 11 legal terms, different scope. The group-buy tool scans only the product name and selling-point fields, which suits writing-time checks. This tool scans any full text you paste, plus the 31 mainland terms. Recommended flow: draft with the group-buy tool, then paste the whole copy here for a full phrasing and legal pass before posting."
-      },
-      {
-        "q": "The converted sentence reads awkwardly — can I swap only part of it?",
-        "a": "Yes. The output is a one-click result; after copying you can edit freely — drop redundant replacements, split sentences, rephrase. You can also paste only the problematic paragraph instead of the whole draft. The split of labor is fixed: the tool finds the 31 mainland terms and 11 legal terms and offers compliant swaps; readability and tone are yours to finalize."
-      }
-    ]
-  },
-  "subtitle-tw": {
-    "nameZh": "字幕台灣用語校正器",
-    "nameEn": "Subtitle Taiwanizer",
-    "titleZh": "字幕台灣用語校正器｜剪映 SRT 簡體轉台灣繁體・時間碼不變｜字研所 TextLab",
-    "descriptionZh": "貼上剪映／CapCut 匯出的 SRT 字幕，簡體字轉台灣繁體、中國用語換台灣用法（視頻→影片、信息→資訊、網絡→網路），時間碼與序號原樣保留，可匯出 .srt 繼續剪輯。",
-    "titleEn": "Subtitle Taiwanizer | SRT Simplified to Taiwan Traditional, Timecodes Intact | TextLab",
-    "descriptionEn": "Paste SRT subtitles from CapCut: Simplified Chinese converts to Taiwan Traditional and mainland terms become Taiwanese usage, with timecodes untouched. Export as .srt.",
-    "guideZh": [
-      {
-        "h": "剪映字幕為什麼是簡體＋中國用語",
-        "p": "剪映／CapCut 的語音辨識預設輸出簡體中文，用詞也是中國用法：視頻、軟件、質量、信息、網絡。台灣觀眾對這些詞很敏感，留言常直接指出來。本工具處理兩層：先換詞組（視頻→影片、軟件→軟體、信息→資訊、網絡→網路、屏幕→螢幕、登錄→登入、默認→預設、點讚→按讚），再逐字轉換簡體字，詞典與字表都針對字幕語境校對過，歧義字（如「發、干、后、里」）用詞組規則處理，不會把「皇后」「占卜」「摩托車」改壞。"
-      },
-      {
-        "h": "SRT 時間碼不會被動到",
-        "p": "工具逐行判讀 SRT 結構：含「-->」的時間碼行與純數字序號行直接原樣輸出，只有字幕文字行會被轉換。轉完顯示時間碼保留行數，可以對照原始檔檢查。匯出維持 .srt 格式與原始換行，丟回剪映、Premiere 或 YouTube 字幕上傳都能直接用。"
-      },
-      {
-        "h": "純文字也能校正",
-        "p": "輸入不含時間碼時，工具自動切為純文字模式：同樣做用語校正與簡轉繁，匯出為 .txt。適合先把口播稿、逐字稿校正完，再進剪輯軟體上字幕。"
-      },
-      {
-        "h": "轉完請檢查這三類",
-        "p": "第一，人名與專有名詞：一簡多繁採最常見對應，人名用字可能不同。第二，「質量」在物理語境（質量與能量）是台灣正確用法，科普類字幕請改回。第三，中國網路流行語（如「種草」）已對應台灣說法，但語氣是否符合你的頻道風格，還是要自己讀過一次。"
-      },
-      {
-        "h": "從剪映把 SRT 匯出來的完整流程",
-        "p": "先確認一個前提：只有「自動字幕」辨識產生的字幕才能匯出，手動一字一句打上去的文字不行。電腦版在匯出視窗選「字幕匯出」而不是「影片匯出」，格式選 SRT；手機版則取消勾選影片匯出、只勾選字幕匯出，格式同樣是 SRT 或 TXT。匯出失敗最常見的三個原因：檔案編碼不是 UTF-8 無 BOM、儲存路徑含有非英文字元、App 版本太舊——改成英文路徑、更新到最新版通常就解決了。拿到 SRT 後貼到本站校正，轉完再匯回剪映。"
-      },
-      {
-        "h": "轉完的 SRT 怎麼上傳到 YouTube",
-        "p": "進 YouTube Studio，左側選「字幕」，點進影片後按「新增語言」，選「中文（繁體）」；再按「新增字幕」→「上傳檔案」→「有時間碼的檔案」，選你下載好的 .srt。YouTube 會按時間碼自動對齊，上傳後先預覽幾段、確認文字與時間都對，再按「發佈」，觀眾就能在播放器的 CC 按鈕選到這條字幕軌。注意兩件事：SRT 必須是純 UTF-8 文字，YouTube 只支援基本格式、不認樣式標記；如果你本來就有 YouTube 自動生成的字幕軌，上傳後可以把它刪掉，避免觀眾選到舊的簡體軌。"
-      },
-      {
-        "h": "先看修正統計，再決定要不要匯出",
-        "p": "按「開始校正」後，結果列會先報三個數字：用語修正幾處、簡轉繁幾字、時間碼幾行原樣保留；下方還有一排命中標籤，例如「視頻 → 影片 ×3」，按次數由多到少排。匯出之前先掃這排標籤：出現「質量」先想一下是不是物理語境（質量與能量），是的話要改回來；人名與專有名詞也在這裡快速對一次。用語命中是 0、但簡體字很多，代表你的字幕只有單字層的簡體、沒有中國用語詞組——轉換本身沒問題，不用重貼。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "轉換會不會改到 SRT 時間碼，害字幕對不上？",
-        "a": "不會。時間碼行（含 --> 的行）與序號行逐行原樣保留，工具也以測試案例逐行驗證過。轉換結果會顯示保留的時間碼行數。"
-      },
-      {
-        "q": "支援哪些字幕來源？",
-        "a": "剪映、CapCut 匯出的 SRT 直接貼上或開檔都行；YouTube 下載的 SRT 也適用。純文字（口播稿、逐字稿）會自動以純文字模式處理，匯出 .txt。VTT 格式目前不在支援範圍。"
-      },
-      {
-        "q": "簡體字都能轉對嗎？",
-        "a": "內建字表收錄 480 多組常見簡繁對應，詞組詞典 100 多條。一簡多繁的字（如「发」可能是發或髮）用詞組規則先處理頭髮、理髮、髮型等常見組合，其餘採最常見對應。人名、專有名詞建議轉完再掃一次。"
-      },
-      {
-        "q": "字幕內容會被上傳嗎？",
-        "a": "不會。轉換全部在你的瀏覽器裡完成，字幕文字不離開你的裝置。"
-      },
-      {
-        "q": "剪映找不到匯出 SRT 的按鈕，怎麼辦？",
-        "a": "先看你的字幕是不是自動辨識產生的——手動新增的文字沒有匯出選項。電腦版在匯出視窗選「字幕匯出」而不是「影片匯出」；手機版要取消勾選影片匯出、只勾選字幕匯出。如果還是沒有，更新剪映到最新版，或改用電腦版／網頁版操作。"
-      },
-      {
-        "q": "轉完的字幕丟回剪映，時間對不上，是工具改壞了嗎？",
-        "a": "不是。時間碼行與序號行是逐行原樣保留的，轉換不會動到時間。最常見的原因是匯出 SRT 之後又在剪映改過剪輯點，導致字幕檔對應的是舊版時間軸；或是匯入時選錯檔案。確認 SRT 與影片是同一版剪輯再匯入。匯回要用電腦版或網頁版的「字幕」→「新增字幕」選 .srt，手機 App 不能直接匯入外部字幕檔。"
-      },
-      {
-        "q": "上傳到 YouTube 後，觀眾還是看到簡體字幕？",
-        "a": "先檢查你上傳到哪一條語言軌：新增語言時要選「中文（繁體）」，上傳時選「有時間碼的檔案」。如果不小心上傳到自動字幕軌、或是選成簡體中文，觀眾看到的仍是舊軌。發佈前在預覽裡點幾段確認是繁體，舊的自動字幕軌可以刪掉，避免觀眾選錯。"
-      },
-      {
-        "q": "可以一次處理很多個 SRT 檔案嗎？",
-        "a": "目前一次處理一個檔案：貼上一份 SRT／文字，或開啟一個 .srt／.txt 檔。有多支影片的字幕要校正，請逐檔貼上轉換、下載。轉換全程在瀏覽器本機完成，不上傳，逐檔處理也不會留下任何紀錄。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "Why CapCut subtitles come out in Simplified Chinese",
-        "p": "CapCut's speech recognition defaults to Simplified Chinese with mainland phrasing (視頻, 軟件, 信息, 網絡). This tool fixes both layers: phrase-level swaps to Taiwanese usage (視頻→影片, 信息→資訊, 網絡→網路, 登錄→登入, 默認→預設) and a character table of 480+ common Simplified-to-Traditional mappings tuned for subtitle text. Ambiguous characters are handled by phrase rules so words like 皇后 or 摩托車 are never corrupted."
-      },
-      {
-        "h": "Timecodes are never touched",
-        "p": "The parser works line by line: lines containing '-->' and numeric index lines pass through byte-for-byte. Only subtitle text lines are converted. The result shows how many timecode lines were preserved, and the export keeps the original .srt structure for CapCut, Premiere or YouTube."
-      },
-      {
-        "h": "Plain text mode",
-        "p": "If the input has no timecodes, the tool switches to plain-text mode automatically and exports .txt — handy for cleaning a script before it ever becomes subtitles."
-      },
-      {
-        "h": "Exporting SRT from CapCut, step by step",
-        "p": "One condition first: only captions made by CapCut's auto-caption recognition can be exported — text you typed in by hand cannot. On desktop, pick \"Subtitle export\" in the export window (not \"Video export\") and choose SRT. On mobile, uncheck video export and check subtitle export only; the format is SRT or TXT either way. The three most common export failures are a file encoding that is not UTF-8 without BOM, a save path containing non-ASCII characters, and an outdated app version — switch to an English path and update the app, and it usually works. Paste the exported SRT here to clean it up, then import it back."
-      },
-      {
-        "h": "Uploading the fixed SRT to YouTube",
-        "p": "In YouTube Studio, open Subtitles in the left menu, pick the video, click \"Add language\" and choose \"Chinese (Traditional)\". Then click \"Add\" under Subtitles → \"Upload file\" → \"With timing\" and select the .srt you downloaded. YouTube aligns it by timecode automatically — preview a few cues, check the text and timing, then hit \"Publish\" and viewers can pick the track from the CC button. Two things to watch: the SRT must be plain UTF-8 text, and YouTube only supports the basic format with no style markup. If YouTube already made an auto-caption track for the video, delete it after uploading so viewers do not pick the old Simplified track by mistake."
-      },
-      {
-        "h": "Read the fix report before you export",
-        "p": "After you press Convert, the result line reports three numbers: how many term fixes, how many characters converted, and how many timecode lines were kept untouched. Below it, a row of hit chips — for example \"視頻 → 影片 ×3\" — lists every swap sorted by count. Scan those chips before downloading: if 質量 shows up, ask whether it is a physics context (mass and energy), where the Taiwanese usage is 質量 itself, and change it back if so; names and proper nouns deserve one quick pass here too. Zero term hits with many Simplified characters just means your subtitles had single-character conversions only and no mainland phrases — the conversion itself is fine, no need to re-paste."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Will conversion break my SRT timing?",
-        "a": "No. Timecode lines and index lines are preserved verbatim, line by line, and the result reports how many timecode lines were kept."
-      },
-      {
-        "q": "Which subtitle sources are supported?",
-        "a": "SRT files from CapCut/Jianying or YouTube work by paste or file open. Plain text is handled in text mode. VTT is not supported yet."
-      },
-      {
-        "q": "Is my subtitle text uploaded anywhere?",
-        "a": "No. All conversion runs locally in your browser."
-      },
-      {
-        "q": "CapCut shows no SRT export button. What do I do?",
-        "a": "First check whether your captions came from auto-caption recognition — manually typed text has no export option. On desktop, choose \"Subtitle export\" rather than \"Video export\" in the export window; on mobile, uncheck video export and check subtitle export only. If it is still missing, update CapCut to the latest version or switch to the desktop or web version."
-      },
-      {
-        "q": "After importing the fixed SRT back into CapCut, the timing is off. Did the tool break it?",
-        "a": "No. Timecode and index lines are preserved verbatim, line by line, so conversion cannot shift timing. The usual cause is editing the timeline in CapCut after exporting the SRT, so the subtitle file matches an older cut — or importing the wrong file. Make sure the SRT and the video are the same edit, then import again. Importing works on desktop or web via Subtitles → Add subtitles and selecting the .srt; the mobile app cannot import external subtitle files."
-      },
-      {
-        "q": "Viewers still see Simplified Chinese after I upload to YouTube?",
-        "a": "Check which language track you uploaded to: add the language as \"Chinese (Traditional)\" and choose \"With timing\" when uploading. If the file went onto the auto-caption track or a Simplified Chinese track, viewers still see the old one. Preview a few cues before publishing to confirm they are Traditional, and delete the old auto-caption track so viewers cannot pick it by mistake."
-      },
-      {
-        "q": "Can I process many SRT files at once?",
-        "a": "One file at a time: paste one SRT or text, or open one .srt / .txt file. For several videos, convert and download them one by one. Everything runs locally in your browser with no upload, so batch-by-batch processing leaves no record behind."
-      }
-    ]
-  },
-  "typeset": {
-    "nameZh": "中文排版自動校正",
-    "nameEn": "Chinese Typesetting Fixer",
-    "titleZh": "中文排版自動校正｜中英空格・半形標點轉全形・多餘空白清理｜字研所 TextLab",
-    "descriptionZh": "貼上文字，自動補上中文與英文、數字之間的空格，把中文語境的半形標點換成全形，清掉連續空白與多餘空行。程式碼、網址與英文句子受保護不誤改，並列出修正處數。",
-    "titleEn": "Chinese Typesetting Fixer | CJK Spacing & Full-Width Punctuation | TextLab",
-    "descriptionEn": "Paste Chinese text to add CJK–Latin spacing, convert half-width punctuation to full-width in Chinese context, and clean extra spaces and blank lines. Code, URLs and English sentences are protected.",
-    "guideZh": [
-      {
-        "h": "中英之間為什麼要加空格",
-        "p": "中文和英文字、數字直接黏在一起時，眼睛要在兩種字形系統之間硬切換，長段落讀起來明顯比較累。「使用Python寫程式」和「使用 Python 寫程式」的差別在短句不明顯，整篇報告、論文、部落格文章累積下來就是可讀性差距。這套規則源自 pangu（盤古）間距慣例，GitHub 上的 autocorrect 等開源工具也採同一套，本工具把它做成貼上就能用的網頁版，並逐處計數給你看。"
-      },
-      {
-        "h": "半形標點在中文句子裡為什麼刺眼",
-        "p": "中文句子裡混著 , . ? ! 這些半形標點，寬度只有全形的一半，視覺節奏會斷掉，交出去的報告、投稿、公文一看就知道沒整理。本工具只在前後文是中文時才轉換：句點前文是中文才換「。」，所以 3.14 的小數點、example.com 的網域、英文句子的句點都不會被動；冒號前文是數字（12:30）也保留。引號會配對換成「」，括號換成（）。"
-      },
-      {
-        "h": "程式碼和網址怎麼保護",
-        "p": "三種保護機制：反引號包住的行內程式碼整段跳過；縮排四格以上或 Tab 開頭的行視為程式碼行，不處理；``` 圍欄區塊整段保留。網址不需要保護也不會壞：網址內部的 . 與 : 前文都是英文字母，不符合轉換條件，中文側該補的空格與該轉的標點照常處理。"
-      },
-      {
-        "h": "空白清理的範圍",
-        "p": "連續兩個以上的半形空格收成一個，全形空格夾在中文之間直接移除、段落間三行以上的空行收成一行，行尾空白刪除，全形標點前後不留空格。英文單字之間的單一空格、數字小數點、程式碼縮排都不在清理範圍。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "會不會把英文文章改壞？",
-        "a": "不會。所有規則都要求前後文出現中文才觸發：純英文段落貼進來，輸出會和原文相同，修正處數為 0。測試案例包含完整英文句子、小數 3.14、網址與時間 12:30，都驗證不誤改。"
-      },
-      {
-        "q": "「第3名」會被加空格變成「第 3 名」嗎？",
-        "a": "會，這是 pangu 規則的標準行為（中文與數字之間一律加空格）。若你的文體不接受這種寫法，建議校正後全文搜尋「第 」再自行決定保留與否。"
-      },
-      {
-        "q": "程式碼貼進去會被改掉嗎？",
-        "a": "用反引號包住的行內程式碼、縮排四格以上的程式碼行、``` 圍欄區塊都會被跳過。沒有縮排又沒有反引號的程式碼片段，裡面的逗號若前後有中文仍可能被轉換，貼之前請先包好。"
-      },
-      {
-        "q": "文字會被上傳嗎？",
-        "a": "不會。校正全部在你的瀏覽器裡用固定規則完成，沒有 AI、沒有伺服器處理。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "Why spacing between Chinese and Latin text matters",
-        "p": "Chinese characters glued directly to Latin words or digits force the reader's eyes to switch scripts mid-line. The pangu spacing convention — a space between CJK and Latin/digits — is what open-source tools like autocorrect implement; this tool brings it to a paste-and-fix web page and counts every change it makes."
-      },
-      {
-        "h": "Punctuation conversion is context-gated",
-        "p": "Half-width , . ? ! convert to full-width only when surrounded by Chinese context. A period becomes 。 only after Chinese text, so decimals (3.14), domains (example.com) and English sentences are never touched; a colon after digits (12:30) stays as-is. Quotes are paired into 「」 and parentheses into （）."
-      },
-      {
-        "h": "Code and URL protection",
-        "p": "Inline code in backticks, lines indented 4+ spaces, and ``` fenced blocks are skipped entirely. URLs need no protection: their dots and colons follow Latin letters, which never trigger conversion."
-      },
-      {
-        "h": "Numbers, units and ordinals: what happens to 100元 and 第3名",
-        "p": "Pangu spacing adds a space at every Chinese–Latin or Chinese–digit boundary, in both directions — so 100元 becomes “100 元” and 第3名 becomes “第 3 名”. That is the standard pangu behavior, not a bug: the boundary rule does not know what a unit or an ordinal is. Decimals and times are untouched because the punctuation rule is context-gated: 3.14 keeps its dot, 12:30 keeps its colon, and example.com keeps its dots. If your style guide rejects spaced ordinals, fix the text first, then search for “第 ” and remove only the spaces you do not want."
-      },
-      {
-        "h": "Ellipsis, quotes and brackets: ... becomes …… and \" \" becomes 「」",
-        "p": "Three dots after Chinese text become the full-width ellipsis ……; double quotes become 「」 when the quoted text or its neighbors contain Chinese, and single quotes become 『』 when the quoted text contains Chinese. Parentheses become （） when Chinese sits inside or beside them. Pure English quotes, decimals and domains are left alone, because every rule checks its neighbors before converting — a quote with no Chinese anywhere near it is never touched."
-      },
-      {
-        "h": "A 30-second pre-publish checklist",
-        "p": "Paste the whole draft: fenced ``` blocks, lines indented by four or more spaces, and `backticked` inline code are skipped, so code stays exactly as written. After fixing, read the three change counts — CJK–Latin spacing, punctuation conversion, and whitespace cleanup — to see what actually changed. Then do two quick scans: search for “第 ” if your style guide rejects spaced ordinals, and check any code you pasted without backticks or fences, since an unmarked snippet whose commas sit next to Chinese text can still be converted. Then copy and paste."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Will it damage English text?",
-        "a": "No. Every rule requires Chinese context to trigger. Pure English input comes out identical with zero fixes."
-      },
-      {
-        "q": "Is my text uploaded?",
-        "a": "No. All rules run locally in your browser — no AI, no server."
-      },
-      {
-        "q": "Will 第3名 become 第 3 名?",
-        "a": "Yes. Pangu spacing puts a space at every Chinese–digit boundary, so 第3名 becomes 第 3 名 and 100元 becomes 100 元. That is the standard behavior, not a mistake. If your style guide does not want spaced ordinals, fix the text first, then search for “第 ” and remove the spaces you do not want."
-      },
-      {
-        "q": "What happens to ... and \"quotes\" in my text?",
-        "a": "Three dots after Chinese text become the full-width ellipsis …… Double quotes become 「」 when the quoted text or its neighbors contain Chinese, and single quotes become 『』 when the quoted text contains Chinese. Pure English quotes and decimals like 3.14 are left alone."
-      },
-      {
-        "q": "Can I paste a whole Markdown file at once?",
-        "a": "Yes. Fenced ``` blocks, lines indented by four or more spaces, and `backticked` inline code are all skipped, so your code stays exactly as written. Just wrap any code you paste in fences or backticks first — an unmarked snippet whose commas sit next to Chinese text can still be converted."
-      }
-    ]
-  },
-  "deai": {
-    "nameZh": "去 AI 味檢查器",
-    "nameEn": "De-AI Writing Checker",
-    "titleZh": "去 AI 味檢查器｜掃出破折號濫用、罐頭連接詞與三連排比，逐處標註改寫建議｜字研所 TextLab",
-    "descriptionZh": "貼上 AI 生成的中文，規則式掃出破折號濫用、「不僅…更是…」、「值得一提的是」、「總而言之」、三連排比與「深入探討」等寫作壞習慣，逐處標註並給改寫建議。純前端檢查，文字不離開瀏覽器。",
-    "titleEn": "De-AI Writing Checker | Spot Em-Dash Overuse, Stock Phrases & Triple Parallelism | TextLab",
-    "descriptionEn": "Paste AI-generated Chinese text to flag em-dash overuse, stock phrases like “not only… but also…”, triple parallelism and other AI writing habits, with a rewrite suggestion for each hit. Runs entirely in your browser.",
-    "guideZh": [
-      {
-        "h": "什麼是「AI 味」",
-        "p": "AI 生成的中文常有一眼看穿的套式：破折號連發、「不僅…更是…」、「值得一提的是」、「總而言之」、三個排比句連發、「深入探討」「至關重要」這類評價空話。單看一句都沒問題，整段加起來就是「一看就知道是 AI 寫的」。"
-      },
-      {
-        "h": "檢查怎麼運作",
-        "p": "規則式比對：內建 14 條中文寫作規則，貼上文字就逐條掃描，命中的地方逐處標出原文與改寫建議，並依命中密度換算成 0–100 的 AI 味分數。破折號要出現 2 處以上才算濫用，單一破折號不會被標記。"
-      },
-      {
-        "h": "分數代表什麼",
-        "p": "0–20 輕微、21–50 明顯、51–80 濃厚、81–100 非常濃厚。分數只是提醒，不是判決：常見寫法也可能命中（例如「首先」「總之」），短文的分數波動也比較大，請以逐條建議為主、分數為輔。"
-      },
-      {
-        "h": "檢查後怎麼改",
-        "p": "先刪套話（「值得一提的是」「總而言之」「隨著…的發展」這類開場白刪掉不影響原意），再把評價空話換成具體事實（「深入探討」改成「比較了三種做法」）。按「套用建議改寫」只會處理可安全刪除的項目，其他命中請照建議手動改寫。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "檢查結果準嗎？會不會誤判？",
-        "a": "規則式檢查一定有誤判：例如正常的「首先、其次」列舉也會被標記，「總之」在口語寫作裡也很常見。請把結果當提醒，不是定罪；改不改由你決定，建議優先處理「破折號濫用」與「不僅…更是…」這類一眼看穿的套式。"
-      },
-      {
-        "q": "我的文字會被上傳嗎？",
-        "a": "不會。檢查全部在你的瀏覽器完成，不經過伺服器、不接 AI API，我們不會儲存你的內容。"
-      },
-      {
-        "q": "可以檢查英文嗎？",
-        "a": "目前只針對繁體中文寫作習慣設計；英文 AI 寫作有另一套特徵（例如過度使用 em dash 與 delve into），不在本工具的檢查範圍。"
-      },
-      {
-        "q": "改完分數就會變 0 嗎？",
-        "a": "不一定，也不需要。目標是去掉一眼看穿的套式，不是把分數洗到 0；留一兩個「首先」或一個破折號完全沒問題，文章是寫給人看的，不是寫給檢查器看的。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "What is “AI flavor”?",
-        "p": "AI-generated Chinese often shares visible habits: repeated em dashes, “not only… but also…” formulas, “worth mentioning” openers, “in conclusion” endings, triple parallelism, and empty praise like “crucially important”. One alone is fine; together they read as obviously AI-written."
-      },
-      {
-        "h": "How the check works",
-        "p": "Rule-based matching: 14 Chinese writing rules scan your text and flag each hit with a rewrite suggestion. Scores (0–100) are converted from hit density. A single em dash is never flagged; it takes two or more to count as overuse."
-      },
-      {
-        "h": "What the score means",
-        "p": "0–20 mild, 21–50 noticeable, 51–80 strong, 81–100 very strong. Treat the score as a hint, not a verdict: common phrasing can trigger rules, and short texts swing more. Read the per-hit suggestions first."
-      },
-      {
-        "h": "What one click actually fixes: the 8 safe-delete phrases",
-        "p": "The “Apply safe rewrites” button only deletes hits from 8 rules that are safe to remove outright: 「值得一提的是」, 「總而言之/綜上所述/總的來說/總之」, 「隨著…的發展/到來/推進/普及」, 「在當今/這個/如今…時代」, 「毫無疑問/不可否認的是/毋庸置疑」, 「換句話說/從某種意義上說/某種程度上」, 「讓我們一起…」 and 「本文將/會…探討/分析/介紹/討論」. It also clears a trailing 、 or ， left behind, so the sentence stays clean. Everything else — em dashes, 「不僅…更是…」, triple parallelism, 「深入探討」, 「至關重要」 and 「首先…其次…最後」 — needs a manual rewrite, because deleting it would break the sentence. So the workflow is: click apply first, then work through the remaining hits by hand."
-      },
-      {
-        "h": "How the 0–100 score is actually calculated",
-        "p": "The score is weighted hit density, not a percentage of AI-written text: each hit counts 1 point, but em dashes, 「不僅…更是…」, 「值得一提的是」 and triple parallelism count double. That total is scaled per 1,000 characters and multiplied by 4, capped at 100. The character count has a 300-character floor, so a 60-character post with one hit does not explode to a high score — but short texts still swing more than long ones. If two rules match the same span, only the first (longest) hit is shown, so the count is never inflated by overlaps. Read the per-hit list first and the number second."
-      },
-      {
-        "h": "Fix your worst habit first: read the per-rule counts",
-        "p": "The result includes a per-rule breakdown sorted by count — that is your editing order. If 「值得一提的是」 appears 6 times, that is the habit to kill first; deleting all of them moves the score more than fixing five different one-off hits. A good pass looks like this: paste your draft, click “Apply safe rewrites”, rewrite the top two rules by hand (usually the em dashes and the 「不僅…更是…」 formulas), then paste the revised text in and check again. Do not chase 0: the goal is to remove the tells a reader would spot at a glance, not to make the checker happy — keeping one 「首先」 or a single em dash is perfectly fine."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Is my text uploaded?",
-        "a": "No. Everything runs locally in your browser — no AI, no server."
-      },
-      {
-        "q": "Can it check English?",
-        "a": "Not yet. The rules target Traditional Chinese writing habits; English AI writing has its own patterns."
-      },
-      {
-        "q": "Why does one em dash pass but two get flagged?",
-        "a": "A single em dash is normal punctuation, so the rule only fires at 2 or more occurrences — that is the point where it becomes a habit rather than a choice. Each dash also counts double in the score (weight 2), because repeated dashes are one of the most visible AI tells in Chinese writing. If you only need one, keep it."
-      },
-      {
-        "q": "I applied the safe rewrites but my score barely moved. Why?",
-        "a": "“Apply safe rewrites” only deletes the 8 removable openers. The heavy hits — em dashes, 「不僅…更是…」 and triple parallelism — count double and need manual rewrites, so the score will not move until you fix those. The score is also density-based: removing a few phrases from a 2,000-character article moves it slowly. Rewrite the top rules by hand, then paste the text in again to see the new score."
-      },
-      {
-        "q": "I write Chinese as a second language. Is this checker for me?",
-        "a": "Yes — it checks Traditional Chinese text no matter who wrote it. It is useful before posting AI-drafted Chinese to Instagram, Threads or LINE, and for students, marketers and overseas Chinese writing for a Taiwan audience. It does not check English: English AI writing has its own patterns (such as em-dash overuse and “delve into”), which are outside this tool's 14 Chinese rules."
-      }
-    ]
-  },
-  "transcript": {
-    "nameZh": "逐字稿清理器",
-    "nameEn": "Transcript Cleaner",
-    "titleZh": "逐字稿清理器｜去贅詞・自動分段・補標點（規則式）｜字研所 TextLab",
-    "descriptionZh": "貼上語音轉文字的逐字稿，規則式移除嗯、呃、就是說、停頓的那個與重複語氣詞，長句補逗號、自動分段、段末補句號。有語意的詞保留不動，介面明載規則式清理的限制。",
-    "titleEn": "Transcript Cleaner | Remove Fillers, Split Paragraphs, Add Punctuation | TextLab",
-    "descriptionEn": "Paste a speech-to-text transcript to remove fillers, add commas to long clauses, split paragraphs and complete sentence endings — rule-based, with its limits stated upfront.",
-    "guideZh": [
-      {
-        "h": "逐字稿為什麼不能直接用",
-        "p": "Whisper、剪映、手機語音輸入產出的逐字稿有三個共同問題：贅詞（嗯、那個、就是說）密度高、標點常常缺失或亂給、整段不分段黏成一坨。這種稿子直接拿去當會議紀錄、訪談整理或影片文案，讀的人要在腦中自己斷句，編輯要先花半小時清稿。本工具處理的就是這三件事，而且只做這三件：清贅詞、補基本標點、切段落，不改寫、不摘要、不動你的原意。"
-      },
-      {
-        "h": "贅詞怎麼判定：只清標點旁邊的",
-        "p": "「那個」是最容易誤殺的詞：「那個報告我看過了」的那個是指示詞，刪掉句子就壞了；「嗯，那個，我想說」的那個是停頓填充，刪掉完全不影響。本工具的判定規則是位置：只有出現在句首、逗號前後的那個（後面緊跟逗號）才清除，那個＋名詞一律保留。嗯和呃同理，只清獨立出現在標點旁邊的；「他嗯了一聲」的嗯有語意，保留。「我就是說你錯了」的就是說有主詞結構，保留；標點相鄰的「，就是說，」才清。"
-      },
-      {
-        "h": "分段與補標點的規則",
-        "p": "段末沒有結束標點就補句號；超過 30 字的子句若完全沒有逗號，會在第一個轉折詞（但是、所以、然後、因為等）前面補一個逗號，一個子句最多補一處，避免把句子切碎。分段以句子為單位累積，段落超過約 150 字、或新句子以轉折詞開頭且前段已超過 60 字，就另起一段。你原本用空行分好的段落會被保留，不會被合併。"
-      },
-      {
-        "h": "規則式的限制（先講清楚）",
-        "p": "這套清理沒有 AI、不理解語意，所以：同音字錯誤（在、再不分）修不了；該斷句沒斷、斷錯位置的情況一定存在；專有名詞、人名、數字的對錯它無法判斷。它的定位是把一份原始稿從「不能看」清到「可以開始校對」，省下的是機械清理的時間。訪談紀錄、會議決議、要投稿或公開的文字，清完之後請務必人工通讀一次。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "會不會把有意義的句子刪掉？",
-        "a": "規則採保守設計：所有刪除都要求贅詞出現在標點相鄰位置且後接逗號或標點。實測案例包括「那個報告我看過了」（保留）、「他嗯了一聲就走了」（保留）、「對對對，就是這樣」（只收斂重複的對）。清理結果會列出每種贅詞刪了幾處，你可以對照原文檢查。"
-      },
-      {
-        "q": "跟丟給 AI 整理有什麼不同？",
-        "a": "AI 整理會改寫句子、可能增刪內容，長稿還要分段貼；本工具只做規則能確定的事：刪明確贅詞、補標點、分段，原句一字不改、全文一次處理。需要改寫潤稿的場合用 AI，需要忠實原稿的第一輪清理用這個。"
-      },
-      {
-        "q": "英文逐字稿可以用嗎？",
-        "a": "不建議。贅詞、分段與補標點規則都是針對中文設計的，英文稿只會被切段與補句號，效果有限。"
-      },
-      {
-        "q": "文字會被上傳嗎？",
-        "a": "不會。清理全部在你的瀏覽器裡用固定規則完成，沒有伺服器處理。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "Why raw transcripts are unusable",
-        "p": "Speech-to-text output has three recurring problems: dense fillers, missing or random punctuation, and no paragraph breaks. This tool handles exactly those three — removes fillers, adds basic punctuation, splits paragraphs — without rewriting or summarizing your words."
-      },
-      {
-        "h": "Fillers are judged by position",
-        "p": "The Chinese filler 那個 is also a demonstrative (that report), so deletion requires it to sit next to punctuation followed by a comma — the stalling kind. 那個 + noun is always kept; 嗯 inside a meaningful phrase is kept; only standalone fillers by punctuation are removed."
-      },
-      {
-        "h": "Stated limits",
-        "p": "Rule-based means no semantics: homophone errors stay, some breaks will be wrong, names and numbers can't be verified. It takes a raw transcript from unreadable to proofread-able — important documents still need a human pass."
-      },
-      {
-        "h": "What it actually removes: the full filler list",
-        "p": "The cleaner works from a fixed list, and every item is position-gated — it is only removed when it sits next to punctuation. The list is: 嗯 and 呃 as standalone hesitation sounds; 就是說 at the start of a sentence or beside a comma; 那個 when it stutters (那個那個) or sits beside a comma as a stalling pause; 啊 only when a comma traps it on both sides; and repeated words collapsed to one, so 對對對 becomes 對, 好好好 becomes 好, 是是是 becomes 是, 嗯嗯嗯 becomes 嗯. It also removes the spaces speech-to-text engines insert between Chinese characters, but only when both sides are Chinese characters or fullwidth punctuation — spaces inside English words and numbers are never touched."
-      },
-      {
-        "h": "How paragraphs and commas are decided",
-        "p": "Blank lines in your input are kept as paragraph boundaries, so paste in sections if you want to control the structure. Inside a section, sentences accumulate into a paragraph until it reaches about 60 characters; a new paragraph starts when adding the next sentence would pass 150 characters, or when a sentence opens with a turn word — 然後, 所以, 不過, 接著, 後來, 再來 or 最後 — and the paragraph is already 60 characters long. A clause longer than 30 characters with no comma gets at most one comma, placed before a conjunction such as 但是, 可是, 因為 or 結果, and only if that conjunction sits at least 10 characters in. If a paragraph ends without a full stop, a 。 is added. These are fixed thresholds, so the same input always produces the same output."
-      },
-      {
-        "h": "The right workflow: what to do before you paste",
-        "p": "Paste plain text only. This tool does not parse SRT, VTT or caption files, and it does not strip timestamps or speaker labels — remove those first, or they will be glued into the sentences. It is built for Mandarin transcripts from YouTube auto-captions, Whisper, or meeting recorders; English fillers such as um and uh are not in its list and pass through unchanged, so use a dedicated English transcript cleaner for English audio. For a long recording, paste it in chunks separated by blank lines: the tool keeps your chunk boundaries, and the result shows how many of each filler was removed and how many punctuation marks were added, so you can audit the cleanup against the original before you publish."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Can it delete meaningful sentences?",
-        "a": "The rules are conservative: deletion only triggers for fillers adjacent to punctuation. The result lists exactly how many of each filler were removed so you can audit against the original."
-      },
-      {
-        "q": "Is my text uploaded?",
-        "a": "No. Everything runs locally in your browser with fixed rules."
-      },
-      {
-        "q": "Can it clean an English transcript?",
-        "a": "No. The filler list is Chinese (嗯, 呃, 就是說, 那個, 啊) and the punctuation rules use 。！？ and ，. English text passes through unchanged — um and uh stay in place. Use it for Mandarin transcripts; for English audio, use a cleaner built for English fillers."
-      },
-      {
-        "q": "Does it remove timestamps or speaker labels?",
-        "a": "No. It does not parse SRT or VTT files, timestamp lines, or labels such as SPEAKER 01:. Strip those before pasting and feed it plain text only, otherwise the timestamps end up inside your sentences."
-      },
-      {
-        "q": "Why did a filler survive the cleanup?",
-        "a": "The rules are deliberately conservative: a filler is only removed when it sits next to punctuation. 那個 followed by a noun (那個報告) is kept, a sentence-final 啊 is kept, and 就是說 with a subject (我就是說你錯了) is kept. A filler in the middle of a sentence with no adjacent punctuation is left alone rather than risk deleting meaning. Check the per-filler removal counts in the result to see exactly what was taken out."
-      }
-    ]
-  },
-  "dedup": {
-    "nameZh": "刪除重複行",
-    "nameEn": "Remove Duplicate Lines",
-    "titleZh": "刪除重複行｜文字去重工具：一鍵刪重複行、保留首次順序｜字研所 TextLab",
-    "descriptionZh": "貼上清單或文本，一鍵刪除重複行：保留首次出現順序，可選忽略大小寫、去除每行前後空白，並顯示刪了幾行。文字去重全程在瀏覽器完成，免費免登入。",
-    "titleEn": "Remove Duplicate Lines | Deduplicate Text, Keep First Occurrence | TextLab",
-    "descriptionEn": "Paste a list or text to remove duplicate lines in one click: first-occurrence order is kept, with optional ignore-case and trim-whitespace, and a count of removed lines. Runs entirely in your browser. Free, no sign-up.",
-    "guideZh": [
-      {
-        "h": "什麼時候需要刪除重複行",
-        "p": "整理名單（通訊錄、客戶名單、標籤清單）、問卷回覆、程式 log、書單時，貼上就有一堆重複，人工逐行比對眼睛會花。本工具只做一件事：以整行為單位比對，刪掉後面重複出現的行，保留第一次出現的順序，不排序、不改字。"
-      },
-      {
-        "h": "兩個選項怎麼用",
-        "p": "忽略大小寫：Apple 和 apple 視為同一行，輸出保留第一次出現的寫法。去除每行前後空白：比對前先去頭尾空白，輸出也是去空白後的行。兩個開關預設都是關，純去重不動原文最保險；貼來的清單常帶空白時再打開去空白。"
-      },
-      {
-        "h": "空白行與換行的處理",
-        "p": "空白行視為一般行：連續多個空白行只留一個，單一空白行保留，不會整段清掉。換行輸出統一為換行字元；輸入結尾有沒有換行，輸出會如實保留。"
-      },
-      {
-        "h": "誠實限制",
-        "p": "只比對整行文字，不理解語意：全形Ａ與半形 A、簡體與繁體視為不同行；忽略大小寫只處理英文字母。處理全在本機瀏覽器完成，文字不上傳。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "會不會改變原本的順序？",
-        "a": "不會。只刪除後面重複出現的行，第一次出現的位置與順序完全保留，不排序。"
-      },
-      {
-        "q": "空白行會被清掉嗎？",
-        "a": "不會全部清掉。空白行視為一般行：連續多個空白行只留一個，單一空白行保留；想整段清掉空白行請先用其他方式處理。"
-      },
-      {
-        "q": "大小寫不同算重複嗎？",
-        "a": "預設不算，Apple 和 apple 是兩行；打開「忽略大小寫」才視為同一行，輸出保留第一次出現的寫法。"
-      },
-      {
-        "q": "文字會被上傳嗎？",
-        "a": "不會。去重全部在你的瀏覽器裡用固定規則完成，沒有伺服器處理。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "When you need it",
-        "p": "Cleaning contact lists, survey responses, logs or reading lists often leaves duplicates that are painful to compare by eye. This tool does one job: compare whole lines, drop later duplicates, keep first-occurrence order — no sorting, no rewriting."
-      },
-      {
-        "h": "Options",
-        "p": "Ignore case treats Apple and apple as the same line, keeping the first spelling. Trim removes leading and trailing whitespace before comparing, and the output is trimmed too. Both default to off, so plain dedup never touches your original text."
-      },
-      {
-        "h": "Stated limits",
-        "p": "Whole-line comparison only, no semantics: fullwidth and halfwidth forms, or simplified and traditional variants, count as different lines. Everything runs locally in your browser, nothing is uploaded."
-      },
-      {
-        "h": "Blank lines and line endings: what the tool does with them",
-        "p": "Blank lines are treated as ordinary lines: several blank lines in a row collapse to one, and a single blank line is kept, so the tool never wipes out all the spacing in your text. Line endings are normalized to a single newline character, so a list copied from Windows, macOS, or a spreadsheet behaves the same way. Whether your input ends with a newline is preserved in the output, so the result pastes cleanly back into the same app."
-      },
-      {
-        "h": "Everyday uses: email lists, URLs, and keyword lists",
-        "p": "The most common jobs are cleaning a mailing list before import (so nobody gets the same email twice), deduping a list of URLs or usernames, and tidying keyword or hashtag lists for SEO and ad campaigns. It also works on server logs and survey exports. The rule is the same every time: one item per line. If your items are separated by commas instead, convert the commas to line breaks in your editor first — a line reading 'apple, banana, apple' stays untouched, because the tool only compares whole lines."
-      },
-      {
-        "h": "Read the count before you copy",
-        "p": "After you run it, the tool reports the original line count, the remaining count, and how many lines were removed — read that before copying. If it removed 0 lines when you expected duplicates, the usual causes are trailing spaces (the Trim option is off by default), a case difference (Apple vs apple needs Ignore case), or a fullwidth/halfwidth or simplified/traditional difference, which always counts as a different line. When in doubt, paste a small sample first and check the count before running the whole list."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Does it change the order?",
-        "a": "No. Only later duplicates are removed; first-occurrence positions and order are fully preserved, never sorted."
-      },
-      {
-        "q": "Is my text uploaded?",
-        "a": "No. Everything runs locally in your browser with fixed rules."
-      },
-      {
-        "q": "Why did it remove nothing? I can see duplicates.",
-        "a": "The usual causes are invisible differences. Trailing spaces make two lines different — turn on Trim each line. A case difference does the same — turn on Ignore case so Apple and apple match. Fullwidth and halfwidth characters (Ａ vs A) and simplified vs traditional characters always count as different lines, and there is no option to merge those. Both options are off by default, so plain dedup is the safest first try."
-      },
-      {
-        "q": "Does it remove duplicate words inside a line?",
-        "a": "No. The tool compares whole lines only: 'apple banana apple' on a single line is one line and stays exactly as it is. To dedupe words, split them first so each word sits on its own line, run the tool, and join the result back if you need a single line again."
-      },
-      {
-        "q": "Can I download the cleaned list as a file?",
-        "a": "Yes. After the result appears, the Download .txt button saves it as dedup-clean.txt, with the same line breaks as the on-screen result. Copy result works the same way if you would rather paste it straight into a spreadsheet, a mailing tool, or a document."
+        "q": "Will my saved favorites sync to my other devices?",
+        "a": "No. Favorites are stored only in the browser you saved them in, with no account involved. On another phone or computer, tap the heart on your favorite kaomoji again to rebuild the list there."
       }
     ]
   },
@@ -2491,311 +499,131 @@
       }
     ]
   },
-  "counter": {
-    "nameZh": "字數計數器",
-    "nameEn": "Character Counter",
-    "titleZh": "字數計數器｜IG 貼文 2200 字、自介 150 字、Hashtag 上限即時檢查｜字研所 TextLab",
-    "descriptionZh": "免費即時計算字數，一次對照 IG 貼文 2200 字、IG 自介 150 字、Hashtag 30 個上限，超標自動紅色警示。",
-    "titleEn": "Character Counter | IG Post & Bio Limits Live Check | TextLab",
-    "descriptionEn": "Free live character counter: check IG post (2200), IG bio (150) and hashtag (30) limits at once with over-limit alerts.",
+  "nickname": {
+    "nameZh": "花式風格暱稱產生器",
+    "nameEn": "Aesthetic Nickname Generator",
+    "titleZh": "花式風格暱稱產生器｜遊戲 ID、IG 帳號風格暱稱｜字研所 TextLab",
+    "descriptionZh": "一鍵產生文青、日系、可愛或極簡風格暱稱與遊戲 ID，搭配 Unicode 字體與特殊符號建立專屬名稱。",
+    "titleEn": "Aesthetic Nickname & Username Generator | TextLab",
+    "descriptionEn": "Generate aesthetic usernames, gaming IDs and nickname ideas with Unicode fonts and decorative symbols.",
     "guideZh": [
       {
-        "h": "字數計數器怎麼用？",
-        "p": "把文字貼進輸入框，總字數、IG 貼文、IG 自介、Hashtag 四個數字即時更新。超過上限的那一列會變紅色，一眼就知道哪裡要刪。"
+        "h": "遊戲暱稱的萬用公式：風格詞＋裝飾符號",
+        "p": "好看的暱稱多半是「一個有畫面的詞＋兩側裝飾符號＋短尾英文」。先選風格詞（夜桜、霧眠、貓系、日系漢字都好用），再用特殊符號框起來，最後補一個短尾。例：「₍ᐢ.ˬ.ᐢ₎霧眠」或「夜桜𝕹𝖎𝖌𝖍𝖙」。產生器一次給幾十種組合，直接挑順眼的用。"
       },
       {
-        "h": "IG 各種字數上限是多少？",
-        "p": "IG 貼文上限 2200 字（但超過 125 字會在動態被摺疊）、IG 個人簡介上限 150 字、單篇貼文 Hashtag 上限 30 個。Threads 貼文上限是 500 字。"
+        "h": "遊戲 ID 字數限制與符號相容性",
+        "p": "主流手遊暱稱多在 12–16 字以內，太長會被截斷。花式字體在多數遊戲都能顯示，但極冷門的裝飾字在舊手機或特定遊戲可能變方框。建議先把喜歡的暱稱複製到遊戲改名預覽框確認顯示正常，再買改名卡，避免花錢還看不到效果。"
       },
       {
-        "h": "Hashtag 怎麼算？",
-        "p": "只計算 # 開頭的詞，例如「#美食」算一個，單獨一個 # 不算。建議 Hashtag 放在留言或文末，不要塞在內文影響閱讀。"
+        "h": "IG 帳號名稱怎麼取才好被搜到",
+        "p": "IG 帳號名稱（username）限 30 字，只能用英文字母、數字、底線和句點。花式字體雖然好看卻無法被搜尋，正確做法是：帳號名稱放可搜尋的英文＋關鍵字，顯示名稱（name）再用花式字體或中文暱稱，兩邊分工不打架。"
       },
       {
-        "h": "超過 125 字會被摺疊：第一行決定生死",
-        "p": "IG 貼文上限 2200 字，但動態牆只顯示前約 125 字，後面全被「…更多」藏起來。所以最重要的鉤子、關鍵數字、行動呼籲都要擠進前兩行：把「限時 3 天」「最後 10 名」放開頭，不要放結尾。寫完用計數器數到 125，確認「更多」之前出現的是不是你最想讓路人看到的話。想系統性練開頭，可以參考爆款 Hook 產生器的開頭公式。"
+        "h": "自己拼裝四格怎麼拼：開頭、名字前、名字後、結尾各留一格",
+        "p": "工具的「自己拼裝」模式有開頭、名字前、名字後、結尾四格，每格可選一個符號或留空（∅）。原則是先放名字，再決定要不要兩側對稱裝飾；四格全塞符號會又長又亂，通常只填名字前後兩格就夠好看。拼完先看預覽整體長度，太長就先把開頭或結尾那格清掉，別急著縮名字。"
       },
       {
-        "h": "Threads 500 字陷阱：Emoji 和中文會吃掉你的額度",
-        "p": "Threads 官方 API 文件是按 UTF-8 位元組計算字數（一個 Emoji 佔 4 個位元組），不是照你眼睛看到的「幾個字」算；App 端實際怎麼算還可能跟 API 不一樣。實務原則：文中 Emoji 多、或字數接近 500 時，至少留一成緩衝（450 字左右就當上限），否則發出去被退件最麻煩。貼文前先把全文貼進計數器看總字數，超過 450 就先刪。"
+        "h": "遊戲、社群、公會三種用途先分流再取",
+        "p": "隨機產生前先選用途。遊戲：優先看字數上限與會不會缺字，選常見裝飾；社群：顯示名稱可以放花式字體，帳號名稱只能用英文字母、數字、底線和句點，兩邊要分開想；公會：先定一套固定格式，例如全員名字前都放同一個公會標記，成員名字再各取各的，組隊列表一眼就認得出是同隊。"
       },
       {
-        "h": "一稿三發：Threads 500／IG 2200／X 280 的裁剪流程",
-        "p": "同一個消息要發三個平台時，先寫完整版（IG 的 2200 字夠你講故事），再往下裁：Threads 版砍到 450 字內，長列表改成「詳細放留言」；X 版壓到 280 字內，只留一句話加連結。刪的順序是：例子先刪、形容詞次之，核心訊息和連結最後才動。每一版裁完都用計數器驗一次，不要憑感覺。"
+        "h": "日系清新、可愛甜系、極簡質感三種風格差在哪",
+        "p": "日系清新適合漢字詞加輕裝飾，例如夜桜、霧眠這類有畫面的詞配少量符號；可愛甜系適合顏文字配件與圓潤符號，適合社群與休閒遊戲；極簡質感是少符號、留白多，適合想低調但不想撞名的人。風格選錯不用重想，換一個風格按「再產生一組」，同一關鍵字多刷幾輪再挑。"
       }
     ],
     "faqZh": [
       {
-        "q": "中文字跟英文字都算一個字嗎？",
-        "a": "這裡一個字就是一個字元，中英、標點、空格都各算一字。Emoji 依字元計算，IG 實際計算方式可能略有差異，接近上限時建議留一點緩衝。"
+        "q": "為什麼暱稱貼到遊戲裡變成方框或問號？",
+        "a": "代表該字元在遊戲字體裡缺字。常見風格（粗體、斜體、全形）在主流遊戲都能顯示；太冷門的裝飾字在部分遊戲或舊手機會變方框。解法是換一個風格再試，或改用 ★↘乂 這類幾乎不會缺字的特殊符號。"
       },
       {
-        "q": "超過 IG 上限會怎樣？",
-        "a": "IG 貼文超過 2200 字會無法發布；自介超過 150 字會被截掉。發文前先用計數器檢查，比被退件重打更省時間。"
+        "q": "遊戲暱稱改名要花錢嗎？",
+        "a": "多數遊戲首次改名免費，之後要買改名卡，價格依遊戲而定。改名前先把喜歡的暱稱複製到遊戲預覽框試貼，確認不缺字、沒被註冊再動手最保險。"
       },
       {
-        "q": "為什麼字數明明沒超，貼到 IG 卻發不出去？",
-        "a": "最常見的兇手是看不見的字元：從網頁複製來的零寬空格（U+200B）、不斷行空格會被平台計入字數，但肉眼看不到。另一個可能是全形符號被當成多個字元計算。解法：把文字貼進計數器，逐段刪除測試是哪一段出問題；或先用空白文字工具把可疑字元清掉再重貼。"
+        "q": "暱稱一直顯示已有人使用怎麼辦？",
+        "a": "在原詞前後加底線、數字或句點，或換一種裝飾符號組合，幾乎都能繞過重複。例如「夜桜」被用走，可以試「夜桜_」、「₍夜桜₎」或「夜桜𝕏」。"
       },
       {
-        "q": "Emoji 到底算幾個字？",
-        "a": "在這個計數器裡，一個 Emoji 算一個字元；但各平台算法不同：Threads 官方文件以位元組計算，一個 Emoji 佔 4 個位元組，實際吃掉的額度比看起來多。IG 自介只有 150 字，放兩三個 Emoji 就少掉好幾個字的位置，排版時把 Emoji 當成「佔位大戶」來規劃。"
+        "q": "花式字體可以用在 IG 帳號名稱嗎？",
+        "a": "不行。IG 帳號名稱只能用英文字母、數字、底線和句點，花式字體貼進去會被擋。想在 IG 用花式字體，請放在顯示名稱（name）或個人簡介（bio），那裡沒有限制。"
       },
       {
-        "q": "Hashtag 放內文跟放留言，效果一樣嗎？",
-        "a": "字數計算上：30 個上限是以「單篇貼文」為單位，內文加留言合併計算，放哪裡都佔額度。閱讀體驗上：塞在內文會打斷句子，放在文末或第一則留言比較乾淨。計數器只算你貼進來的文字，記得把留言那一則也一起算進去。"
+        "q": "自己拼裝的暱稱太長，貼到遊戲被截斷怎麼辦？",
+        "a": "裝飾符號也佔字數。先把開頭或結尾那格改回留空（∅），還太長就把名字縮短——工具輸入上限是 12 字，名字本身越短，留給裝飾的空間越大。改完先貼到遊戲改名預覽框確認沒被截斷再存檔。"
       },
       {
-        "q": "IG 自介 150 字不夠寫怎麼辦？",
-        "a": "自介 150 字是硬上限，寫不下就用四行公式：第一行你是誰、第二行你提供什麼、第三行證明（數字或經歷）、第四行動呼籲。連結放在專屬的連結欄位，不佔自介字數，不要把網址塞進文字裡。更完整的排版心法可以看 Bio 排版工具的指南。"
+        "q": "公會成員的暱稱要怎麼統一格式？",
+        "a": "先約定固定位：例如名字前統一放公會標記、名字後留給個人發揮。用「自己拼裝」模式把名字前那格固定下來，每個人只換中間名字，就能整齊又不撞名。注意有些遊戲禁特殊符號，先拿一個成員的版本進遊戲測試能顯示再全員跟進。"
+      },
+      {
+        "q": "隨機產生的暱稱都不喜歡，要一直重想關鍵字嗎？",
+        "a": "不用。先換風格（日系清新、可愛甜系、極簡質感各刷一輪），再按「再產生一組」多看幾組；還是不合意就改用「自己拼裝」，直接鎖定你喜歡的符號組合，比一直換關鍵字快。"
+      },
+      {
+        "q": "暱稱在自己手機好看，換到別台裝置符號長得不一樣？",
+        "a": "那是字體差異，不是名字壞掉。顏文字與冷門裝飾在不同手機、不同遊戲字體下長相本來就不同。正式定案前，換一台裝置或請朋友截圖確認一次；要穩就選常見符號與粗體、斜體、全形這類幾乎不會缺字的風格。"
       }
     ],
     "guideEn": [
       {
-        "h": "How does the counter work?",
-        "p": "Paste your text and watch four numbers update live: total characters, IG post, IG bio and hashtag counts. Over-limit rows turn red."
+        "h": "A formula for aesthetic gaming nicknames",
+        "p": "Most good-looking nicknames follow one pattern: a visual word plus decorative symbols on both sides plus a short English tail. Pick your vibe word first (moon, mist, sakura), frame it with symbols, then add a short suffix. The generator gives you dozens of combos to pick from."
       },
       {
-        "h": "What are Instagram's limits?",
-        "p": "IG posts: 2200 chars (folds after 125 in feed), IG bio: 150 chars, hashtags: 30 per post. Threads posts: 500 chars."
+        "h": "Character limits and symbol compatibility in games",
+        "p": "Most mobile games cap nicknames at 12-16 characters; longer names get cut off. Fancy Unicode fonts usually work, but very rare decorative glyphs can render as boxes on older devices or in specific games. Always paste into the rename preview first before spending a rename card."
       },
       {
-        "h": "The 125-character fold: your first line decides everything",
-        "p": "IG captions allow 2200 characters, but the feed shows only about the first 125 before \"…more\" hides the rest. Front-load your hook, key numbers and call-to-action into the first two lines — put \"3 days only\" or \"last 10 spots\" up top, not at the end. Paste into the counter, count to 125, and check what a scroller actually sees."
+        "h": "Make your Instagram handle discoverable",
+        "p": "Instagram usernames are limited to 30 characters and only allow letters, numbers, underscores, and periods. Fancy fonts look great but are not searchable, so put searchable keywords in the username and save the fancy styling for the display name and bio."
       },
       {
-        "h": "Threads' 500-character trap: emoji and CJK eat your budget",
-        "p": "Threads' official API docs count post length in UTF-8 bytes — one emoji costs 4 bytes — not in the characters you see; the app itself may count differently again. Rule of thumb: if your post is emoji-heavy or near the limit, treat ~450 as the real ceiling and keep a 10–15% buffer, or it gets rejected at publish time. Check the total in the counter before posting."
+        "h": "Build your own: how to use the four slots",
+        "p": "The \"Build your own\" mode has four slots: Start, Before, After, and End. Each slot takes one symbol or stays blank (∅). Put your name in first, then decide whether to frame it symmetrically; filling all four slots usually looks cluttered. Filling just the Before and After slots is often enough. Check the preview length first — if it is too long, clear the Start or End slot before shortening your name."
       },
       {
-        "h": "One draft, three platforms: trimming for Threads 500 / IG 2200 / X 280",
-        "p": "When one announcement has to go out on three platforms, write the full version first — Instagram's 2200 characters give you room to tell the story — then cut down. The Threads version goes under 450 characters to leave room for emoji byte-counting, and long lists become \"details in the comments\". The X version goes under 280: one sentence plus a link. Cut in this order: examples first, adjectives second, the core message and the link last. Check every cut version in the counter instead of guessing."
+        "h": "Pick the purpose first: gaming, social, or guild",
+        "p": "Choose a purpose before generating. For games, watch the character limit and missing-glyph risk, and prefer common decorations. For social profiles, remember the display name can use fancy fonts while the username only allows letters, numbers, underscores, and periods — plan them separately. For guilds, agree on one fixed format first, such as the same guild mark before every member's name, so the roster reads as one team at a glance."
       },
       {
-        "h": "X counts differently: a link costs 23, an emoji costs 2",
-        "p": "X (Twitter) does not count what you see. Its weighted counting treats every link as 23 characters, and emoji plus many non-Latin characters as 2 each — a post that reads 200 characters can be over 280 on X. This counter counts plain characters, so for X, budget one link as 23 and each emoji as 2 by hand, and leave a margin before you post."
+        "h": "Japanese, Cute, or Minimal: what each style is for",
+        "p": "Japanese suits a visual word with light decoration, such as sakura or mist words with a few symbols. Cute suits kaomoji parts and rounded symbols, good for social profiles and casual games. Minimal uses few symbols and more whitespace, good for staying low-key without colliding with taken names. If a style feels wrong, switch styles and hit \"Generate more\" a few rounds with the same keyword instead of starting over."
       }
     ],
     "faqEn": [
       {
-        "q": "How are hashtags counted?",
-        "a": "Only words starting with # count, e.g. #food counts as one. A lone # does not count."
+        "q": "Why does my nickname show as boxes in games?",
+        "a": "The glyph is missing from the game's font. Common styles (bold, italic, fullwidth) work almost everywhere; very rare decorative fonts may show as boxes on some devices. Switch to another style or use classic decorative symbols like ★ which almost never break."
       },
       {
-        "q": "Why does my caption fail even though I'm under the limit?",
-        "a": "The usual culprit is invisible characters: zero-width spaces (U+200B) or non-breaking spaces copied from web pages count toward the limit but can't be seen. Fix: paste your text into the counter and delete section by section to find the offender, or strip suspicious characters with the blank-text cleaner on the blank page."
+        "q": "Is renaming in games free?",
+        "a": "Usually the first rename is free, then you need a rename card, and prices vary by game. Paste your favorite nickname into the in-game preview first to check for boxes and availability."
       },
       {
-        "q": "How many characters is one emoji?",
-        "a": "In this counter, one emoji is one character — but platforms disagree. Threads' official docs count in bytes, where one emoji costs 4 bytes, so emoji-heavy posts burn through the 500 budget faster than they look. Treat emoji as space-hungry when laying out a tight bio."
+        "q": "My nickname is already taken. What now?",
+        "a": "Add underscores, numbers, or periods around the word, or switch the decorative symbol framing - that almost always works around duplicates."
       },
       {
-        "q": "Do hashtags in comments count toward the 30-hashtag limit?",
-        "a": "The 30-hashtag cap applies per post, combining caption and comments — wherever you put them, they eat the quota. Hashtags stuffed mid-caption also break up your sentences, so put them at the end or in the first comment for cleaner reading. The counter only counts what you paste, so include the comment text too."
+        "q": "Can I use fancy fonts in my Instagram username?",
+        "a": "No. Usernames only allow letters, numbers, underscores, and periods, so fancy fonts get rejected. Use them in your display name or bio instead, where there are no restrictions."
       },
       {
-        "q": "Why is the IG row higher than the total?",
-        "a": "The total counts what you see — one emoji is one character. The IG rows count in UTF-16 units, the way Instagram does: one emoji is 2. So a caption with five emoji can read 5 higher on the IG rows. Trust the IG row when you are checking an IG post, and the total when you are counting plain characters."
+        "q": "My built nickname is too long and gets cut off in games. What do I do?",
+        "a": "Decorative symbols count toward the length too. Clear the Start or End slot back to blank (∅) first; if it is still too long, shorten the name itself — the tool caps input at 12 characters, so a shorter name leaves more room for decoration. Paste the result into the game's rename preview to confirm it is not cut off before saving."
       },
       {
-        "q": "Do line breaks and blank lines count?",
-        "a": "Yes — a line break is a character too, on Instagram, Threads and X, and blank lines in a 150-character IG bio eat the budget fast. If your bio looks short but reads over 150, count the blank lines. Keep bios tight, and check the bio row before saving."
-      }
-    ]
-  },
-  "horror": {
-    "nameZh": "恐怖文字產生器",
-    "nameEn": "Glitch Text Generator",
-    "titleZh": "恐怖文字產生器｜Zalgo 故障風格文字一鍵生成｜字研所 TextLab",
-    "descriptionZh": "免費把一般文字變成 Zalgo 恐怖故障風，三種強度可選，萬聖節、迷因、遊戲暱稱嚇人專用，一鍵複製。",
-    "titleEn": "Glitch Text Generator | Zalgo Horror Text | TextLab",
-    "descriptionEn": "Turn plain text into Zalgo glitch horror text with three intensity levels. Free, one-click copy for Halloween and memes.",
-    "guideZh": [
-      {
-        "h": "恐怖文字是怎麼運作的？",
-        "p": "在每個字的上下疊加 Unicode 組合符號（U+0300–U+036F），讓文字看起來像被干擾、腐蝕一樣。因為是純文字，貼到 IG、Discord、遊戲暱稱都能顯示。"
+        "q": "How should guild members format their nicknames consistently?",
+        "a": "Agree on a fixed slot first: for example, the same guild mark in the Before slot for everyone, with the name itself left to each member. Use \"Build your own\" mode to lock that slot, then only swap the middle name. Some games restrict special symbols, so test one member's version in-game before the whole guild follows."
       },
       {
-        "h": "三種強度差在哪？",
-        "p": "輕微只加少量干擾還看得出原字；中度詭異感十足；重度幾乎看不出原字，適合純嚇人。不滿意可以按「換一種」重新隨機組合。"
+        "q": "I don't like any of the random nicknames. Do I need a new keyword?",
+        "a": "No. Try each style first (Japanese, Cute, Minimal), then hit \"Generate more\" for more rounds with the same keyword. If nothing fits, switch to \"Build your own\" and lock in the symbol combination you like — that is faster than endlessly swapping keywords."
       },
       {
-        "h": "適合用在哪？",
-        "p": "萬聖節貼文、迷因圖配文、恐怖遊戲暱稱、Discord 群組嚇朋友。不建議用在正式文件，對方可能看不懂。"
-      },
-      {
-        "h": "強度選用心法：想貼得出去，先從「輕微」開始",
-        "p": "三個強度（輕微／中度／重度）差的不只是嚇人程度，還有「貼得出去」的成功率。X（Twitter）等平台會過濾疊太多組合符號的文字，強度開太高可能整段被擋或被還原成普通字。實戰心法：IG 自介、Threads 貼文、遊戲暱稱一律先用「輕微」或「中度」測試，貼得出去再調高；「重度」留給萬聖節海報、迷因圖這種一次性的嚇人場合。不滿意可以按「換一種」重新隨機組合。"
-      },
-      {
-        "h": "貼上後被裁掉或變方框？先貼到目標 App 預覽",
-        "p": "同一段恐怖文字，在你的手機和朋友的手機上可能長得不一樣：Android、iOS、Windows 各自的文字渲染引擎處理疊加符號的方式不同，溢出上下行的量也不同。貼到 IG 自介或限動時，超出格子的部分會被直接裁掉——解決方法永遠是「降強度重貼」，不要反向加碼。如果看到方框 □，代表那支手機的字型缺了某些組合符號，通常是舊裝置，換輕微強度或換台新手機看就正常了。"
-      },
-      {
-        "h": "搜尋冷知識：恐怖文字會被當成亂碼",
-        "p": "把恐怖文字貼到 LINE 群組或記事本之後，用普通關鍵字搜尋是找不到它的——搜尋引擎和 App 內搜尋認不出組合符號底下的原字，會把它當成亂碼處理。所以：重要資訊（地址、價格、聯絡方式、約定時間）永遠用普通字寫，恐怖文字只負責嚇人；檔案名也不要用恐怖文字，某些系統會拒絕儲存。想把被「詛咒」的文字還原？做一次 Unicode 正規化、去掉組合符號區段的字元，原字就會回來。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "恐怖文字在手機上看得到嗎？",
-        "a": "大部分新手機都支援組合符號顯示。強度開到重度時，極少數舊手機可能顯示不全，正式使用前先貼到目標 App 看一眼。"
-      },
-      {
-        "q": "會影響無障礙閱讀嗎？",
-        "a": "會。螢幕報讀軟體會把每個組合符號都念出來，視障朋友會聽到一堆雜音，所以只適合裝飾娛樂用途。"
-      },
-      {
-        "q": "貼到 IG、Threads、X 會不會被擋掉？",
-        "a": "大部分情況貼得上去。X（Twitter）對組合符號數量最敏感，強度開太高可能被過濾或還原；IG、Threads 通常能貼，但重度強度超出自介格子時會被裁掉。建議一律先用「輕微」或「中度」在目標 App 預覽，確認顯示正常再用。重要資訊不要只用恐怖文字寫。"
-      },
-      {
-        "q": "為什麼同一段文字在我的手機和朋友手機上看起來不一樣？",
-        "a": "這是正常的。Android、iOS、Windows 的文字渲染引擎疊加組合符號的方式各不相同，同樣的文字在不同裝置上溢出的高度、裁掉的位置都會有差異。想讓所有人看到差不多的樣子，就用「輕微」或「中度」，重度強度的差異會被放大。"
-      },
-      {
-        "q": "恐怖文字可以用搜尋找到嗎？",
-        "a": "不行。用普通關鍵字搜尋時，搜尋引擎和 App 內搜尋都認不出組合符號底下的原字，會把它當亂碼。所以貼在群組裡的恐怖文字，別人用搜尋是找不到的；寫在貼文裡也不會被當成關鍵字收錄。只拿它做裝飾，別指望它被搜到。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "How does glitch text work?",
-        "p": "It stacks Unicode combining marks (U+0300–U+036F) above and below each character for a corrupted, haunted look. Pure text — pastes anywhere."
-      },
-      {
-        "h": "What are the intensity levels?",
-        "p": "Light adds subtle corruption, Medium looks properly eerie, Heavy is barely readable. Hit shuffle to re-roll the combination."
-      },
-      {
-        "h": "Platform playbook: start at Light if you need it to post",
-        "p": "The three intensity levels aren't just about scariness — they decide whether your text survives. X (Twitter) is famous for filtering text with too many combining marks, and heavy glitch may get stripped or flattened back to plain text. Play it safe: bios, Threads posts and game names should start at Light or Medium, preview them in the target app, and only then dial up. Save Heavy for one-off scares like Halloween posters and memes. Hit shuffle to re-roll the combination if you don't like the look."
-      },
-      {
-        "h": "Clipped or boxed? Troubleshoot before you panic",
-        "p": "The same glitch string can look different on your phone and your friend's: Android, iOS and Windows each render stacked marks their own way, and the amount of overflow differs. If Instagram crops the top or bottom of your bio, the fix is always to lower the intensity and repost — never raise it. Seeing boxes □ means the device's fonts are missing some combining marks (usually an old phone); switch to Light or view it on a newer device."
-      },
-      {
-        "h": "Shuffle is your best friend: re-roll until it looks right",
-        "p": "The marks are picked at random for every letter, so the same word at the same intensity looks different every time you press Shuffle (🎲). If a stack looks ugly, clips into the line above, or turns into boxes on your phone, don't rewrite your text — hit Shuffle a few times and pick the roll that reads best. Light has the fewest marks, so it re-rolls into something clean fastest."
-      },
-      {
-        "h": "Glitch text eats your character budget: count the marks",
-        "p": "Every mark is a character that counts toward the limit. Light adds 2 marks per letter, Medium adds 7, Heavy adds 14 — so a 10-letter word becomes about 30 characters at Light, 80 at Medium and 150 at Heavy (spaces stay clean). A Heavy nickname will blow past Discord's 32-character nickname limit and eat a big chunk of X's 280. Keep the phrase short, and check the length with this site's character counter before you paste."
-      },
-      {
-        "h": "Where glitch text shines: Halloween, horror games and creepypasta",
-        "p": "The tool's default example is “Happy Halloween” for a reason — Halloween captions, party invites and spooky profile names are the number-one use. It also works for horror game names, Discord spooky roles, creepypasta and ARG stories, and scary chat messages where the corrupted look is the point. For anything people need to read quickly or search later — an address, a price, a contact — keep it in plain text and save the glitch for the decoration."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Will it display on phones?",
-        "a": "Most modern phones render combining marks fine. On very old devices heavy glitch may break — preview in your target app first."
-      },
-      {
-        "q": "Can people search for glitch text?",
-        "a": "No. Search engines and in-app search can't match the base words under the combining marks, so a zalgo string reads as gibberish to them. Glitch text pasted in a chat can't be found with a normal keyword search, and it won't be indexed as keywords in posts. Use it for decoration only."
-      },
-      {
-        "q": "Can screen readers read glitch text?",
-        "a": "No. Screen readers announce every combining mark one by one, so visually impaired readers hear a wall of noise instead of your message. Keep addresses, prices, contact details and anything important in plain text — glitch text is decoration, not communication."
-      },
-      {
-        "q": "Can I use glitch text in my Discord nickname or game username?",
-        "a": "Usually yes for a Discord display name or server nickname — Light works best, and Heavy may get clipped. Your Discord username (the @handle) is different: it only allows letters, numbers, underscores and periods, so glitch marks get rejected. Game usernames vary a lot — many games strip or reject combining marks — so test the name in the game's chat box before you spend a rename card."
-      },
-      {
-        "q": "I lost the original text — how do I remove the glitch marks?",
-        "a": "The tool doesn't save your original text, so keep a copy before you copy the glitched version. If it's already lost, strip the combining marks (Unicode U+0300–U+036F) with a regex in an editor, or paste the text into a zalgo-remover / remove-diacritics tool — the base letters underneath are untouched, so the clean text comes back exactly."
-      },
-      {
-        "q": "Can I glitch Chinese or Japanese text?",
-        "a": "Yes — the tool adds marks to any character except spaces, including Chinese and Japanese. CJK glyphs are wider, so the marks can overlap the neighbouring character and look messier than on Latin letters; Light is usually the cleanest choice. As always, preview it in the app where you'll post it, because rendering varies by device."
-      }
-    ]
-  },
-  "limbs": {
-    "nameZh": "手腳文字產生器",
-    "nameEn": "Limb Text Generator",
-    "titleZh": "手腳文字產生器｜給每個字加上舉手小手 ୧୨｜字研所 TextLab",
-    "descriptionZh": "免費把文字變成手腳文字，用 ୧ ୨ 幫每個字加上舉起的小手，遊戲暱稱、IG 簡介裝可愛專用，一鍵複製。",
-    "titleEn": "Limb Text Generator | Cute Dancing Text ୧୨ | TextLab",
-    "descriptionEn": "Add little raised arms ୧୨ to every character. Free cute dancing text for game names and bios, one-click copy.",
-    "guideZh": [
-      {
-        "h": "手腳文字是什麼？",
-        "p": "概念來自韓國 SNS 的 팔다리 글씨（原版是韓文子音替換，只支援韓文）。中文版用看起來像舉起小手的符號 ୧ ୨，把每個字框起來，整句話像在跳舞一樣。"
-      },
-      {
-        "h": "兩種模式差在哪？",
-        "p": "「每字舉手」是每個字都長出手，適合短暱稱；「整句擁抱」是整句話被一雙手抱住，適合較長的句子或簽名檔。"
-      },
-      {
-        "h": "適合用在哪？",
-        "p": "遊戲暱稱、IG / Threads 簡介、留言裝可愛、朋友生日祝福。因為是純文字，各平台顯示都沒問題。"
-      },
-      {
-        "h": "長名字該用哪種模式？",
-        "p": "「每字舉手」會讓每個字都多出 2 個符號：3 字的暱稱會從 3 個字元變成 9 個。2–4 字的短暱稱用每字舉手最可愛；5 字以上、簽名檔或生日祝福這種長句子，改用「整句擁抱」——只在頭尾各加一隻手，整句只多 2 個字元，不會爆掉字數上限。"
-      },
-      {
-        "h": "空格會被手包起來嗎？",
-        "p": "不會。工具會保留空格原樣，只有真正的文字才會長出手。例如「加油 你好」會變成「୧加୨୧油୨ ୧你୨୧好୨」，中間的空格還在，方便你排版斷句。"
-      }
-    ],
-    "faqZh": [
-      {
-        "q": "୧ ୨ 是什麼符號？",
-        "a": "是 Oriya 文的數字符號，長得像舉起的手臂，在顏文字圈（例如 ୧(•̀ᴗ•́)୨）已經用很久了，幾乎所有裝置都支援顯示。"
-      },
-      {
-        "q": "跟韓國原版一樣嗎？",
-        "a": "不一樣。韓國原版 팔다리 글씨是把韓文字母換成埃及象形文字，只支援韓文；這是專為中文設計的版本。"
-      },
-      {
-        "q": "貼到遊戲暱稱變成方框 □ 怎麼辦？",
-        "a": "୧ ୨ 屬於 Oriya 文區塊，手機和電腦的系統字型大多支援，但有些遊戲的內建字型沒有這個區塊，就會顯示方框。解法：先改用「整句擁抱」，把手臂從每字一對降到整句一對；或者先把結果貼到該遊戲的聊天欄測試，確認顯示正常再改名——遊戲改名多半要花錢，先測試比較保險。"
-      },
-      {
-        "q": "為什麼字數一下就爆了？",
-        "a": "平台算的是「字元數」不是「字數」：୧加油୨ 其實是 4 個字元；每字舉手的「加油」會變成 ୧加୨୧油୨，共 6 個字元。IG 簡介上限 150 字元、遊戲暱稱多半只有 8–12 字元，字數吃緊時就用「整句擁抱」。"
-      }
-    ],
-    "guideEn": [
-      {
-        "h": "What is limb text?",
-        "p": "Inspired by Korea's 팔다리 글씨 (the original swaps Korean consonants, Korean-only). This version wraps each character in ୧ ୨ — little raised arms."
-      },
-      {
-        "h": "Per-char or whole sentence?",
-        "p": "Per-char arms suit short nicknames; hugging the whole sentence suits longer lines and signatures."
-      },
-      {
-        "h": "Per-char or whole sentence for long names?",
-        "p": "Per-char arms add 2 symbols per character: a 3-character name becomes 9 code points. Use per-char for short 2–4 character nicknames where cuteness matters; use whole-sentence hug for anything longer — it adds only 2 code points total, so you won't blow past character limits."
-      },
-      {
-        "h": "What happens to spaces?",
-        "p": "Spaces are left alone — only real characters grow arms. \"Fighting go\" becomes \"୧F୨୧i୨୧g୨୧h୨୧t୨୧i୨୧n୨୧g୨ ୧g୨୧o୨\", keeping the space so you can still break lines naturally."
-      }
-    ],
-    "faqEn": [
-      {
-        "q": "Will ୧ ୨ display everywhere?",
-        "a": "Yes — they are long-used kaomoji arms with near-universal device support."
-      },
-      {
-        "q": "Shows as boxes □ in my game?",
-        "a": "୧ ୨ live in the Oriya Unicode block. Phones and computers render them fine, but some games ship with minimal fonts that lack this block. Fix: switch to whole-sentence hug (one pair of arms instead of one per character), or paste the result into that game's chat box first to test before spending money on a rename."
-      },
-      {
-        "q": "Why did I hit the character limit so fast?",
-        "a": "Platforms count code points, not words: ୧加油୨ is 4 characters, and per-char \"加油\" becomes ୧加୨୧油୨ — 6 code points. IG bios cap at 150 characters and most game names allow only 8–12, so use whole-sentence hug when space is tight."
-      },
-      {
-        "q": "Does it work with English letters?",
-        "a": "Yes. Each letter gets its own arms: \"Hi\" becomes ୧H୨୧i୨. Short English words and names look great in per-char mode."
+        "q": "My nickname looks fine on my phone but different on another device. Why?",
+        "a": "That is a font difference, not a broken name. Kaomoji and rare decorations render differently across phones and game fonts. Before finalizing, check it on another device or ask a friend for a screenshot; for the safest result, use common symbols and styles like bold, italic, or fullwidth that almost never go missing."
       }
     ]
   }

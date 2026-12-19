@@ -123,15 +123,15 @@ const buildPage = (id, language) => {
 };
 
 const buildHome = (language) => {
-  const localized = buildPage("layout", language);
+  const localized = buildPage("blank", language);
   const isEnglish = language === "en";
   const homeUrl = `${siteUrl}${isEnglish ? "/en" : "/"}`;
   const zhUrl = `${siteUrl}/`;
   const enUrl = `${siteUrl}/en`;
   return localized
-    .replaceAll(`${siteUrl}${isEnglish ? "/en/layout" : "/layout"}`, homeUrl)
-    .replaceAll(`href="${zhUrl}layout"`, `href="${zhUrl}"`)
-    .replaceAll(`href="${enUrl}/layout"`, `href="${enUrl}"`);
+    .replaceAll(`${siteUrl}${isEnglish ? "/en/blank" : "/blank"}`, homeUrl)
+    .replaceAll(`href="${zhUrl}blank"`, `href="${zhUrl}"`)
+    .replaceAll(`href="${enUrl}/blank"`, `href="${enUrl}"`);
 };
 
 for (const id of toolIds) {
@@ -157,7 +157,7 @@ const homeEntries = [`<url><loc>${siteUrl}/</loc><lastmod>${lastmod}</lastmod><x
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...homeEntries, ...sitemapUrls].map((entry) => `  ${entry}`).join("\n")}\n</urlset>\n`;
 await writeFile(path.join(distDir, "sitemap.xml"), sitemap);
 
-const notFound = `<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>找不到頁面｜字研所 TextLab</title></head><body><main><h1>找不到這個頁面</h1><p><a href="/layout">返回 IG／Threads 排版工具</a></p></main></body></html>`;
+const notFound = `<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>找不到頁面｜字研所 TextLab</title></head><body><main><h1>找不到這個頁面</h1><p><a href="/blank">返回空白文字工具</a></p></main></body></html>`;
 await writeFile(path.join(distDir, "404.html"), notFound);
 
 console.log(`Generated ${toolIds.length * 2 + 2} localized SEO pages and sitemap.xml`);
