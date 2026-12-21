@@ -3,8 +3,9 @@ import { trackPageView, trackCopyAction } from "./services/analytics";
 import seoPages from "./data/seo-pages.json";
 import { analyzeDeai, scoreBand } from "./lib/deai";
 import AffiliateShelf from "./components/AffiliateShelf";
+import FoodDetective from "./components/FoodDetective";
 
-type ToolId = "blank" | "kaomoji" | "blank-id" | "nickname" | "deai";
+type ToolId = "food" | "blank" | "kaomoji" | "blank-id" | "nickname" | "deai";
 type Language = "zh-TW" | "en";
 type ThemeMode = "system" | "light" | "dark";
 
@@ -18,6 +19,7 @@ type Tool = {
 };
 
 const tools: Tool[] = [
+  { id: "food", name: "食光偵探", nameEn: "Food Detective", short: "便當熱量・毒舌評論", shortEn: "Meal calories & roast", icon: "食" },
   { id: "blank", name: "空白文字", nameEn: "Invisible Text", short: "隱形空白字元複製", shortEn: "Invisible blank character", icon: "□" },
   { id: "kaomoji", name: "日系顏文字", nameEn: "Kaomoji", short: "精選日系顏文字庫", shortEn: "Japanese emoticons", icon: "◡̈" },
   { id: "blank-id", name: "空白ID產生器", nameEn: "Invisible Name Generator", short: "遊戲隱形名字一鍵產生", shortEn: "Blank game name maker", icon: "◌" },
@@ -388,6 +390,7 @@ const RELATED_TOOLS: Record<string, string[]> = {
   "blank-id": ["blank", "nickname"],
   nickname: ["kaomoji", "blank-id"],
   deai: ["kaomoji", "nickname"],
+  food: ["blank", "kaomoji"],
 };
 
 function RelatedTools({ toolId, language, onSelect }: { toolId: string; language: Language; onSelect: (id: ToolId) => void }) {
@@ -865,7 +868,7 @@ function BrandLogo() {
 
 export default function App() {
   const parseCurrentTool = (): ToolId => {
-    if (typeof window === "undefined") return "blank";
+    if (typeof window === "undefined") return "food";
     if (window.location.hash) {
       const hashParts = window.location.hash.replace("#", "").split("/");
       const hashTool = hashParts[0] as ToolId;
@@ -882,7 +885,7 @@ export default function App() {
     if (tools.some((t) => t.id === pathTool)) {
       return pathTool;
     }
-    return "blank";
+    return "food";
   };
 
   const [active, setActive] = useState<ToolId>(parseCurrentTool);
@@ -956,14 +959,14 @@ export default function App() {
     setLanguage(next);
     safeSet("textlab.language", next);
     const url = new URL(window.location.href);
-    const isHome = current.id === "blank" && ["/", "/en", "/en/"].includes(url.pathname);
+    const isHome = current.id === "food" && ["/", "/en", "/en/"].includes(url.pathname);
     url.pathname = isHome ? (next === "en" ? "/en" : "/") : `${next === "en" ? "/en" : ""}/${current.id}`;
     url.searchParams.delete("lang");
     window.history.replaceState(null, "", `${url.pathname}${url.search}`);
   };
   useEffect(() => {
     document.documentElement.lang = language;
-    const isHome = current.id === "blank" && ["/", "/en", "/en/"].includes(window.location.pathname);
+    const isHome = current.id === "food" && ["/", "/en", "/en/"].includes(window.location.pathname);
     const routePath = isHome ? (language === "en" ? "/en" : "/") : `${language === "en" ? "/en" : ""}/${current.id}`;
     const canonicalUrl = `https://cooklabai.com${routePath}`;
     const zhUrl = isHome ? "https://cooklabai.com/" : `https://cooklabai.com/${current.id}`;
@@ -1005,7 +1008,7 @@ export default function App() {
   const toolProps = { copied, setCopied: handleCopied, language };
   return <div className="app-shell">
     <header className="topbar">
-      <a className="brand" href="/blank" onClick={(e) => { e.preventDefault(); selectTool("blank"); }}>
+      <a className="brand" href="/" onClick={(e) => { e.preventDefault(); selectTool("food"); }}>
         <BrandLogo />
         <span><strong>{t(language, "字研所", "TextLab")}</strong><small>TEXT LAB</small></span>
       </a>
@@ -1090,7 +1093,7 @@ export default function App() {
             {
               title: "熱門工具",
               titleEn: "POPULAR TOOLS",
-              ids: ["blank", "kaomoji", "blank-id", "nickname", "deai"] as ToolId[]
+              ids: ["food", "blank", "kaomoji", "blank-id", "nickname", "deai"] as ToolId[]
             }
           ].map((sec) => (
             <div key={sec.title}>
@@ -1132,6 +1135,7 @@ export default function App() {
           </select>
         </div>
         <div className="tool-surface">
+          {active === "food" && <FoodDetective copied={copied} setCopied={setCopied} />}
           {active === "kaomoji" && <KaomojiTool {...toolProps} />}
           {active === "blank" && <BlankTool {...toolProps} />}
           {active === "blank-id" && <BlankIdTool {...toolProps} />}

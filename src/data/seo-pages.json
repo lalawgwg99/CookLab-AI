@@ -718,5 +718,45 @@
         "a": "Yes — it checks Traditional Chinese text no matter who wrote it. It is useful before posting AI-drafted Chinese to Instagram, Threads or LINE, and for students, marketers and overseas Chinese writing for a Taiwan audience. It does not check English: English AI writing has its own patterns (such as em-dash overuse and “delve into”), which are outside this tool's 14 Chinese rules."
       }
     ]
+  },
+  "food": {
+    "nameZh": "食光偵探",
+    "nameEn": "Food Detective",
+    "titleZh": "食光偵探｜便當熱量計算・拍照算熱量・毒舌評論 - CookLab",
+    "descriptionZh": "這一餐多少熱量？組便當點選菜色立刻算熱量與健康分數，超商食品掃條碼查營養，拍照辨識一餐熱量，附毒舌與營養師雙評論。免費免登入。",
+    "titleEn": "Food Detective | Meal Calorie Calculator - CookLab",
+    "descriptionEn": "Build your bento and get calories, macros, a health score and a roast. Scan barcodes or snap a photo of your meal. Free, no sign-up.",
+    "guideZh": [
+      {
+        "h": "組便當算熱量",
+        "p": "點選主菜、配菜、主食與飲料，右邊即時顯示總熱量、蛋白質碳水脂肪比例與健康分數，附毒舌與營養師雙評論。"
+      },
+      {
+        "h": "掃條碼與拍照",
+        "p": "超商食品掃條碼查每100克營養；整餐拍照上傳，AI辨識菜色與熱量，每人每天免費3次。"
+      }
+    ],
+    "faqZh": [
+      {
+        "q": "熱量準確嗎？",
+        "a": "以台灣常見便當份量與衛福部食品營養成分資料估算，實際依店家份量與烹調方式不同，適合抓大方向。"
+      },
+      {
+        "q": "拍照辨識免費嗎？",
+        "a": "免費，每人每天 3 次，額度用完隔天恢復。組便當與掃條碼不限次數。"
+      }
+    ],
+    "guideEn": [
+      {
+        "h": "Build your bento",
+        "p": "Pick a main, sides, staple and drink to see calories, macros and a health score instantly."
+      }
+    ],
+    "faqEn": [
+      {
+        "q": "Is it free?",
+        "a": "Yes. Photo analysis is limited to 3 free uses per day."
+      }
+    ]
   }
 }

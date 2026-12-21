@@ -1,15 +1,9 @@
-# 字研所 TextLab｜免費文字工具
-
-> 免費、不需登入，全部工具在瀏覽器完成：隱形空白文字、日系顏文字、空白 ID、風格暱稱產生，複製後直接貼上。
-> 官方網站：https://cooklabai.com
-
-## 工具簡介
-
-- 空白字元複製: https://cooklabai.com/blank
-- 顏文字產生器: https://cooklabai.com/kaomoji
-- 空白 ID 產生器: https://cooklabai.com/blank-id
-- 花式暱稱產生器: https://cooklabai.com/nickname
-
-## 技術與隱私承諾
-- 100% 免費開放使用，無需登入、無需綁定信用卡。
-- 所有工具在瀏覽器本機端處理，不上傳使用者輸入的內容。
+# 食光偵探 CookLab (cooklabai.com)
+台灣便當熱量工具：組便當點選菜色算熱量與健康分數、超商食品掃條碼查營養、拍照辨識一餐熱量，附毒舌與營養師雙評論。
+另有免費文字工具：空白文字、顏文字、空白ID、暱稱產生器、去AI味檢查器。
+- / 食光偵探
+- /blank 空白文字
+- /kaomoji 顏文字
+- /blank-id 空白ID
+- /nickname 暱稱產生器
+- /deai 去AI味檢查器
