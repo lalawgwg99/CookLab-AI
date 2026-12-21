@@ -1,4 +1,4 @@
-const CACHE_NAME = "cooklab-v10";
+const CACHE_NAME = "textlab-v8";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
