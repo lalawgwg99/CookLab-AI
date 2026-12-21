@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { trackPageView, trackCopyAction } from "./services/analytics";
 import seoPages from "./data/seo-pages.json";
+import { analyzeDeai, scoreBand } from "./lib/deai";
+import AffiliateShelf from "./components/AffiliateShelf";
 
-type ToolId = "blank" | "kaomoji" | "blank-id" | "nickname";
+type ToolId = "blank" | "kaomoji" | "blank-id" | "nickname" | "deai";
 type Language = "zh-TW" | "en";
 type ThemeMode = "system" | "light" | "dark";
 
@@ -20,6 +22,7 @@ const tools: Tool[] = [
   { id: "kaomoji", name: "日系顏文字", nameEn: "Kaomoji", short: "精選日系顏文字庫", shortEn: "Japanese emoticons", icon: "◡̈" },
   { id: "blank-id", name: "空白ID產生器", nameEn: "Invisible Name Generator", short: "遊戲隱形名字一鍵產生", shortEn: "Blank game name maker", icon: "◌" },
   { id: "nickname", name: "風格暱稱產生器", nameEn: "Nickname Generator", short: "快速找到專屬風格", shortEn: "Find your online style", icon: "@" },
+  { id: "deai", name: "去 AI 味檢查器", nameEn: "De-AI Writing Checker", short: "掃 AI 寫作壞習慣・逐處標註", shortEn: "Spot AI writing habits", icon: "味" },
 ];
 
 const t = (language: Language, zh: string, en: string) => language === "zh-TW" ? zh : en;
@@ -384,6 +387,7 @@ const RELATED_TOOLS: Record<string, string[]> = {
   kaomoji: ["nickname", "blank"],
   "blank-id": ["blank", "nickname"],
   nickname: ["kaomoji", "blank-id"],
+  deai: ["kaomoji", "nickname"],
 };
 
 function RelatedTools({ toolId, language, onSelect }: { toolId: string; language: Language; onSelect: (id: ToolId) => void }) {
@@ -631,6 +635,205 @@ function BlankIdTool({ copied, setCopied, language }: { copied: string; setCopie
     <section className="blank-tester"><div><span className="section-kicker">PASTE TEST</span><h2>{t(language, "貼上測試區", "Paste test")}</h2><p>{t(language, "把複製的隱形名字貼到下方，字元數會顯示出來。", "Paste the generated name below; the character count will show.")}</p></div>
       <input value={testName} onChange={(event) => setTestName(event.target.value)} aria-label={t(language, "在這裡貼上隱形名字測試…", "Paste the invisible name here to test…")} placeholder={t(language, "在這裡貼上隱形名字測試…", "Paste the invisible name here to test…")} /><span>{`${Array.from(testName).length} ${t(language, "個字元", "characters")}`}</span></section>
   </>;
+}
+
+
+function downloadTextFile(filename: string, content: string) {
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+
+function DeaiTool({ copied, setCopied, language }: { copied: string; setCopied: (v: string) => void; language: Language }) {
+  const [input, setInput] = useState("在當今數位化的時代，隨著人工智慧技術的發展，寫作方式正在發生深刻的變化。值得一提的是，AI 寫作不僅速度快，更是能夠在短時間內產出大量內容——而且品質穩定——讓許多寫作者感到驚訝。總而言之，深入探討 AI 寫作的影響是至關重要的：首先，它提高了效率；其次，它降低了門檻；最後，它改變了整個產業。毫無疑問，這是一個值得深入了解的課題。");
+  const [checkedText, setCheckedText] = useState("");
+  const [result, setResult] = useState<ReturnType<typeof analyzeDeai> | null>(null);
+  const [showCleaned, setShowCleaned] = useState(false);
+
+  const handleCheck = () => {
+    if (!input.trim()) {
+      setCheckedText("");
+      setResult(null);
+      setShowCleaned(false);
+      return;
+    }
+    setCheckedText(input);
+    setResult(analyzeDeai(input));
+    setShowCleaned(false);
+  };
+
+  // 逐處標註：把檢查當下的原文按命中位置切段，命中處用醒目底色標出
+  const renderHighlighted = () => {
+    if (!result) return null;
+    const segments: { text: string; hit: boolean }[] = [];
+    let cursor = 0;
+    for (const f of displayFindings) {
+      if (f.start > cursor) segments.push({ text: checkedText.slice(cursor, f.start), hit: false });
+      segments.push({ text: checkedText.slice(f.start, f.end), hit: true });
+      cursor = f.end;
+    }
+    if (cursor < checkedText.length) segments.push({ text: checkedText.slice(cursor), hit: false });
+    return (
+      <p style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontSize: "13px", color: "var(--ink)", lineHeight: 1.8, margin: 0 }}>
+        {segments.map((s, i) =>
+          s.hit ? (
+            <mark key={i} style={{ background: "#fde68a", color: "var(--ink)", borderRadius: "3px", padding: "0 1px" }}>{s.text}</mark>
+          ) : (
+            <span key={i}>{s.text}</span>
+          ),
+        )}
+      </p>
+    );
+  };
+
+  const band = result ? scoreBand(result.score) : null;
+  // 命中太多時只渲染前 100 處，避免上萬張建議卡卡死瀏覽器
+  const displayFindings = result ? result.findings.slice(0, 100) : [];
+  // 規則全是中文：純英文輸入拿 0 分是假合格，要明講不支援英文
+  const isEnglishOnly =
+    !!result &&
+    result.findings.length === 0 &&
+    !/[\u4e00-\u9fff]/.test(checkedText) &&
+    /[a-zA-Z]{10,}/.test(checkedText);
+
+  return (
+    <div className="tool-card">
+      <div className="tool-header">
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <span className="tool-icon">味</span>
+          <div>
+            <h2>{t(language, "去 AI 味檢查器", "De-AI Writing Checker")}</h2>
+            <p>{t(language, "貼上 AI 生成的中文，規則式掃出破折號濫用、「不僅…更是…」、「值得一提的是」、「總而言之」、三連排比與「深入探討」等寫作壞習慣，逐處標註並給改寫建議。處理都在你的瀏覽器完成。", "Paste AI-generated Chinese text to flag em-dash overuse, stock phrases, triple parallelism and other AI writing habits, with a rewrite suggestion for each hit. Runs entirely in your browser.")}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ padding: "12px 14px", borderRadius: "10px", background: "#fef3c7", border: "1px solid var(--line)", margin: "14px 0" }}>
+        <span style={{ fontSize: "12px", color: "var(--ink)", lineHeight: 1.6 }}>
+          {t(language, "先說清楚：這是規則式檢查，不是 AI 偵測模型，一定有誤判（例如正常的「首先、其次」列舉也會被標記）。請把結果當提醒，不是定罪；改不改由你決定。", "Honest note: this is rule-based checking, not an AI detector — false positives happen (e.g. a normal “firstly, secondly” list gets flagged). Treat results as reminders, not verdicts.")}
+        </span>
+      </div>
+
+      <div style={{ marginBottom: "12px" }}>
+        <label style={{ fontSize: "12px", color: "var(--ink)", fontWeight: 600, display: "block", marginBottom: "6px" }}>
+          {t(language, "貼上要檢查的文字（AI 生成的報告、論文、部落格草稿都行）：", "Paste text to check (AI-generated reports, papers, blog drafts):")}
+        </label>
+        <textarea
+          rows={8}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          aria-label={t(language, "貼上文字…", "Paste text...")} placeholder={t(language, "貼上文字…", "Paste text...")}
+          style={{ width: "100%", padding: "12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "13px", color: "var(--ink)", lineHeight: 1.6 }}
+        />
+      </div>
+
+      <button
+        onClick={handleCheck}
+        style={{ width: "100%", padding: "12px", borderRadius: "10px", background: "var(--purple)", color: "var(--paper)", border: "none", fontSize: "14px", fontWeight: 650, cursor: "pointer", marginBottom: "16px" }}
+      >
+        {t(language, "開始檢查", "Check AI flavor")}
+      </button>
+
+      {!!result && (
+        <div className="inline-result" style={{ padding: "14px", borderRadius: "12px", background: "var(--paper)", border: "1px solid var(--line)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
+            <span style={{ fontSize: "12px", fontWeight: 700, color: result.score > 50 ? "#dc2626" : "#16a34a" }}>
+              {result.findings.length > 0
+                ? t(language, `AI 味分數 ${result.score} 分（${band?.zh}）・共命中 ${result.findings.length} 處`, `AI flavor score ${result.score} (${band?.en}) · ${result.findings.length} hits`)
+                : isEnglishOnly
+                  ? t(language, "目前僅支援中文檢查：這段是英文，0 分不代表沒有 AI 味", "Chinese only for now: this text is in English, so a score of 0 does not mean it is AI-free")
+                  : t(language, "沒有命中任何 AI 寫作壞習慣", "No AI writing habits found")}
+            </span>
+          </div>
+          <p style={{ fontSize: "11px", color: "var(--muted)", margin: "0 0 10px", lineHeight: 1.6 }}>
+            {t(language, "分數是命中密度換算，僅供參考；請以逐條建議為主、分數為輔。短文的分數波動比較大。", "The score is converted from hit density and is only a hint; read the per-hit suggestions first. Short texts swing more.")}
+          </p>
+          {result.perRule.length > 0 && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "10px" }}>
+              {result.perRule.map((r) => (
+                <span key={r.ruleId} style={{ fontSize: "11px", padding: "3px 8px", borderRadius: "999px", background: "var(--canvas)", border: "1px solid var(--line)", color: "var(--ink)" }}>
+                  {language === "zh-TW" ? r.label : r.labelEn} ×{r.count}
+                </span>
+              ))}
+            </div>
+          )}
+          {result.findings.length > 0 && (
+            <div style={{ marginBottom: "12px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, marginBottom: "6px" }}>{t(language, "逐處標註", "Highlighted hits")}</div>
+              {renderHighlighted()}
+            </div>
+          )}
+          {result.findings.length > 100 && (
+            <p style={{ fontSize: "11px", color: "var(--muted)", margin: "0 0 10px", lineHeight: 1.6 }}>
+              {t(language, `命中太多，僅顯示前 100 處（共 ${result.findings.length} 處）。`, `Too many hits — showing the first 100 of ${result.findings.length}.`)}
+            </p>
+          )}
+          {result.findings.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "12px" }}>
+              {displayFindings.map((f, i) => (
+                <div key={`${f.ruleId}-${f.start}`} style={{ padding: "10px 12px", borderRadius: "8px", background: "var(--canvas)", border: "1px solid var(--line)" }}>
+                  <div style={{ fontSize: "12px", fontWeight: 700, marginBottom: "4px" }}>
+                    {i + 1}. {language === "zh-TW" ? f.label : f.labelEn}
+                  </div>
+                  <div style={{ fontSize: "12px", color: "var(--ink)", lineHeight: 1.6 }}>
+                    {t(language, "原文：", "Found: ")}「{f.text}」
+                  </div>
+                  <div style={{ fontSize: "12px", color: "var(--muted)", lineHeight: 1.6 }}>
+                    {t(language, "建議：", "Suggestion: ")}{language === "zh-TW" ? f.suggestion : f.suggestionEn}
+                    {f.safeDelete ? t(language, "（可一鍵刪除）", " (one-click deletable)") : ""}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {result.appliedDeletions > 0 && !showCleaned && (
+            <button
+              onClick={() => setShowCleaned(true)}
+              style={{ width: "100%", padding: "10px", borderRadius: "10px", background: "var(--canvas)", color: "var(--ink)", border: "1px solid var(--line)", fontSize: "13px", fontWeight: 650, cursor: "pointer", marginBottom: "10px" }}
+            >
+              {t(language, `套用建議改寫（僅刪除 ${result.appliedDeletions} 處可安全刪除的套話）`, `Apply safe rewrites (delete ${result.appliedDeletions} removable phrases)`)}
+            </button>
+          )}
+          {showCleaned && result.cleaned !== checkedText && (
+            <div style={{ marginBottom: "10px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, marginBottom: "6px" }}>{t(language, "套用建議改寫後（請再人工校對一次）", "After applying safe rewrites (please proofread once more)")}</div>
+              <textarea
+                readOnly
+                rows={8}
+                value={result.cleaned}
+                style={{ width: "100%", padding: "12px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--canvas)", fontSize: "13px", color: "var(--ink)", lineHeight: 1.6 }}
+              />
+              <div style={{ display: "flex", gap: "8px", justifyContent: "flex-end", marginTop: "10px", flexWrap: "wrap" }}>
+                <button
+                  onClick={() => downloadTextFile("deai.txt", result.cleaned)}
+                  style={{ padding: "8px 18px", borderRadius: "8px", border: "1px solid var(--line)", background: "var(--canvas)", color: "var(--ink)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+                >
+                  {t(language, "下載 .txt", "Download .txt")}
+                </button>
+                <button
+                  onClick={() => copyText(result.cleaned, setCopied, "deai")}
+                  style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--purple)", color: "var(--paper)", fontSize: "13px", fontWeight: 650, cursor: "pointer" }}
+                >
+                  {copied === result.cleaned ? t(language, "已複製 ✓", "Copied ✓") : t(language, "複製結果", "Copy result")}
+                </button>
+              </div>
+            </div>
+          )}
+          <p style={{ fontSize: "11px", color: "var(--muted)", marginTop: "10px", lineHeight: 1.6 }}>
+            {t(language, "提醒：破折號要出現 2 處以上才算濫用；「套用建議改寫」只處理可安全刪除的開場套話，其他命中請照建議手動改寫。改完可以再檢查一次。", "Note: em dashes count as overuse only with 2+ occurrences. “Apply safe rewrites” only removes deletable openers; rewrite other hits manually, then check again.")}
+          </p>
+          <AffiliateShelf toolId="deai" language={language} />
+        </div>
+      )}
+    </div>
+  );
 }
 
 
@@ -887,7 +1090,7 @@ export default function App() {
             {
               title: "熱門工具",
               titleEn: "POPULAR TOOLS",
-              ids: ["blank", "kaomoji", "blank-id", "nickname"] as ToolId[]
+              ids: ["blank", "kaomoji", "blank-id", "nickname", "deai"] as ToolId[]
             }
           ].map((sec) => (
             <div key={sec.title}>
@@ -933,6 +1136,7 @@ export default function App() {
           {active === "blank" && <BlankTool {...toolProps} />}
           {active === "blank-id" && <BlankIdTool {...toolProps} />}
           {active === "nickname" && <NicknameTool {...toolProps} />}
+          {active === "deai" && <DeaiTool {...toolProps} />}
           <RelatedTools toolId={active} language={language} onSelect={selectTool} />
         </div>
         <footer>
