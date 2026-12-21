@@ -42,6 +42,6 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     ]);
     return json(parsed);
   } catch (e) {
-    return json({ error: "分析失敗，稍後再試。", detail: String(e).slice(0, 200) }, 500);
+    return json({ error: "拍照辨識還在準備中，先用組便當或掃條碼，一樣算得出來。" }, 503);
   }
 };
