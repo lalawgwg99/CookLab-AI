@@ -26,7 +26,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     if (!image || image.length > 2_000_000) return json({ error: "照片太大或讀不到，換一張試試。" }, 400);
     const bytes = Uint8Array.from(atob(image), (ch) => ch.charCodeAt(0));
 
-    const result = await env.AI.run("@cf/meta/llama-3.2-11b-vision-instruct", {
+    const result = await env.AI.run("@cf/llava-hf/llava-1.5-7b-hf", {
       prompt: PROMPT,
       image: [...bytes],
       max_tokens: 700,
@@ -41,7 +41,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
       env.AI_RATE_LIMITS.put(allKey, String(allCount + 1), { expirationTtl: 90000 }),
     ]);
     return json(parsed);
-  } catch {
-    return json({ error: "分析失敗，稍後再試。" }, 500);
+  } catch (e) {
+    return json({ error: "分析失敗，稍後再試。", detail: String(e).slice(0, 200) }, 500);
   }
 };
