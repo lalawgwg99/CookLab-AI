@@ -1328,3 +1328,29 @@ footer small { text-align: right; color: var(--subtle); }
   }
   .stepper button, .slot-options button, .guide-close, .heart-button { min-width: 44px; }
 }
+
+/* 網域到期倒數 */
+.countdown-page { min-height: 100dvh; background: #fff; color: #1d1d1f; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; text-align: center; overflow: hidden; }
+.countdown-page h1 { font-size: clamp(30px, 7vw, 48px); margin: 28px 0 8px; letter-spacing: -.01em; }
+.countdown-sub { color: #6e6e73; font-size: 16px; margin: 0 0 34px; }
+.countdown-numbers { display: flex; gap: clamp(14px, 5vw, 40px); }
+.countdown-numbers div { display: flex; flex-direction: column; align-items: center; }
+.countdown-numbers strong { font-size: clamp(48px, 13vw, 88px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.countdown-numbers span { color: #6e6e73; font-size: 14px; margin-top: 8px; }
+.countdown-date { color: #6e6e73; margin-top: 36px; font-size: 14px; }
+.monster-track { width: min(680px, 92vw); height: 130px; position: relative; }
+.monster { position: absolute; bottom: 14px; left: 0; animation: monster-run 7s ease-in-out infinite; will-change: left, transform; }
+.monster svg { display: block; animation: monster-bob .38s ease-in-out infinite alternate; }
+.monster-legs { display: flex; justify-content: center; gap: 22px; margin-top: -6px; }
+.monster-legs i { width: 13px; height: 20px; border-radius: 7px; background: #4c3699; display: block; transform-origin: top center; }
+.monster-legs .leg-a { animation: leg-swing .38s ease-in-out infinite alternate; }
+.monster-legs .leg-b { animation: leg-swing .38s ease-in-out infinite alternate-reverse; }
+@keyframes monster-run {
+  0% { left: 0; transform: scaleX(1); }
+  46% { left: calc(100% - 110px); transform: scaleX(1); }
+  50% { left: calc(100% - 110px); transform: scaleX(-1); }
+  96% { left: 0; transform: scaleX(-1); }
+  100% { left: 0; transform: scaleX(1); }
+}
+@keyframes monster-bob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-9px) rotate(2deg); } }
+@keyframes leg-swing { from { transform: rotate(28deg); } to { transform: rotate(-28deg); } }
